@@ -76,6 +76,10 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 @media(max-width:600px){.vs,.why .items{grid-template-columns:minmax(0,1fr)}.rep .what{min-height:0}.four td:last-child{padding:8px!important}.four td:nth-child(n+2),.three td:nth-child(n+2){width:auto}.nums{grid-template-columns:minmax(0,1fr)}.fields label{grid-template-columns:minmax(0,1fr) 104px}}
 .shots{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.shots figure:first-child{grid-column:auto}.four th:last-child{font-weight:700}footer p{margin:0}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.cmp.four td:first-child,.cmp.three td:first-child{width:auto}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}.plans>div{border:2px solid var(--blue);border-radius:10px;padding:clamp(18px,2vw,30px);display:grid;gap:14px;align-content:start}.plans .key{background:var(--blue);color:#fff}.plans .n{font-size:clamp(30px,3.2vw,42px);font-weight:800;line-height:1.1}
+h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color:var(--navy);border-radius:10px;padding:clamp(18px,2vw,28px);font-weight:700;font-size:clamp(18px,1.8vw,22px);max-width:none}.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}.ways>div{border-top:4px solid var(--y);padding-top:14px;display:grid;gap:6px;align-content:start}
+.talk{justify-self:start;background:var(--ink);color:#fff}.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}.ag>div{display:grid;gap:18px}.ag pre{background:#060b33;border:1px solid #33408f;color:var(--mint)}.ag>div>div{display:grid;gap:4px;border-left:4px solid var(--mint);padding-left:16px}.soon{color:var(--y);font-weight:700;max-width:none}.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}.rules li{border-top:1px solid #3b489c;padding-top:12px}
+@media(max-width:900px){.plans,.ag{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ways,.rules{grid-template-columns:minmax(0,1fr)}.ag pre{font-size:12.5px;padding:14px}}
 @media(prefers-reduced-motion:reduce){.rep .chart i{transition:none}}
 </style>
 </head>
@@ -89,8 +93,10 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 <section class="band grey" id="comprar"></section>
 <section class="band" id="comparar"></section>
 <section class="band grey" id="ahorro"></section>
-<section class="band" id="instalar"></section>
-<section class="band grey" id="ingenieros"></section>
+<section class="band" id="precios"></section>
+<section class="band grey" id="instalar"></section>
+<section class="band" id="ingenieros"></section>
+<section class="band night" id="agentes"></section>
 <section class="band" id="pruebas"></section>
 <section class="band grey" id="faq"></section>
 <section class="band end" id="end"></section>
@@ -136,13 +142,14 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
   25355,
   33354
  ],
+ "contact": "https://www.linkedin.com/in/joaqu%C3%ADn-molina-180170166",
  "roi": [
   3,
-  66000,
+  49464,
   44,
   30,
-  15000,
-  6000
+  9600,
+  7000
  ],
  "yaml": "kind: QualityPolicy\nmetadata:\n  name: orders\nspec:\n  min_rows: 1\n  unique_key: true\n  columns:\n    status: {allowed: [placed, shipped, cancelled]}\n    item_count: {min: 1}\n    gross_amount: {min: 0}\n    discount_amount: {min: 0}",
  "run": "make install\nmake demo\nmake panel TARGET=PROD",
@@ -173,9 +180,19 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
    "https://www.getdbt.com/pricing"
   ],
   [
-   "Revelo: salarios en América Latina",
-   "Revelo: salaries in Latin America",
-   "https://www.revelo.com/salaries/data-engineer-salary"
+   "Jobicy: salarios en Costa Rica",
+   "Jobicy: salaries in Costa Rica",
+   "https://jobicy.com/salaries/cr/data-engineer"
+  ],
+  [
+   "EY: cargas patronales 2026",
+   "EY: employer charges 2026",
+   "https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261"
+  ],
+  [
+   "Folder IT: tarifas por país, 2026",
+   "Folder IT: rates by country, 2026",
+   "https://folderit.net/nearshore-software-development-rates-by-country-2026/"
   ]
  ],
  "text": {
@@ -191,7 +208,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     ],
     [
      "metadata",
-     "Why metadata"
+     "Metadata"
     ],
     [
      "comparar",
@@ -202,12 +219,20 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      "Savings"
     ],
     [
+     "precios",
+     "Prices"
+    ],
+    [
      "instalar",
      "Installation"
     ],
     [
      "ingenieros",
-     "For engineers"
+     "Engineers"
+    ],
+    [
+     "agentes",
+     "Agents"
     ],
     [
      "pruebas",
@@ -218,7 +243,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     "h": "Know every morning if you can trust your reports",
     "p": "We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page. You run it with short description files, not by programming each case.",
     "cta": "See the demo",
-    "cta2": "Work out the savings",
+    "cta2": "See prices",
     "cap": "The panel for directors, with sample data. Open it in full.",
     "alt": "Panel that answers: Yes, every source is up to date"
    },
@@ -428,9 +453,9 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "What it costs",
-      "Six months of one person are about 33,000 USD, and then it must be maintained",
+      "Six months of one person are about 24,700 USD, and then it must be maintained",
       "Per year, the median is 48,261 USD for Fivetran and 53,688 for Monte Carlo. dbt starts at 100 USD per user per month",
-      "The installation, with the price in writing before we start. Support is optional"
+      "9,600 USD, only once. Support is optional: 450 USD a month"
      ],
      [
       "If your data grows",
@@ -457,7 +482,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
       "You want checked data without building it or adding fees"
      ]
     ],
-    "note": "Do you already pay for a loading tool? You can keep it: the system watches the data it brings. Fivetran and Monte Carlo: what their customers pay according to Vendr, many of them medium or large companies; a small company may pay much less. The six months are our own calculation with a salary of 66,000 USD a year."
+    "note": "Do you already pay for a loading tool? You can keep it: the system watches the data it brings. Fivetran and Monte Carlo: what their customers pay according to Vendr, many of them medium or large companies; a small company may pay much less. The six months are our own calculation: the average salary in Costa Rica, 39,000 USD a year, plus 26.83% of charges."
    },
    "roi": {
     "h": "Work out the savings with your numbers",
@@ -469,7 +494,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "Cost of each one per year (USD)",
-      "Median in Latin America, according to Revelo"
+      "Average salary in Costa Rica plus charges"
      ],
      [
       "Time spent loading and repairing data (%)",
@@ -481,11 +506,11 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "Installation, only once (USD)",
-      "Example figure, not our price"
+      "Our price, up to five sources"
      ],
      [
       "Snowflake, server and support per year (USD)",
-      "Example figure"
+      "Support, 5,400, and an estimated 1,600 for the rest"
      ]
     ],
     "out": [
@@ -500,6 +525,96 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     "no": "With these numbers it does not suit you. Better to know now.",
     "how": "How it is calculated",
     "howP": "Work avoided = people × cost × time × part avoided. The yearly spending is taken from it, and what is left pays the installation. Decisions made with bad data are not counted, because nobody can put a serious price on them."
+   },
+   "price": {
+    "h": "Clear prices, before the first meeting",
+    "p": "In US dollars, without taxes. The pilot is taken off the installation.",
+    "items": [
+     [
+      "Pilot",
+      "2,400 USD",
+      "One source, in your account. Two weeks from the day we have access.",
+      [
+       "Rules agreed with you",
+       "The source loads by itself",
+       "A test with a bad file",
+       "Report compared with the origin"
+      ]
+     ],
+     [
+      "Installation",
+      "9,600 USD",
+      "Only once. It includes the 2,400 of the pilot.",
+      [
+       "Up to five sources and three tables for reports",
+       "Test copies and production",
+       "Panel for directors, and alerts",
+       "Handed over to your team, with guides"
+      ]
+     ],
+     [
+      "Support",
+      "450 USD a month",
+      "Optional. Cancel whenever you want.",
+      [
+       "Eight hours a month for failures and changes",
+       "An answer on the next working day",
+       "New versions installed",
+       "One more source costs 480 USD"
+      ]
+     ]
+    ],
+    "wayH": "Choose how to pay",
+    "ways": [
+     [
+      "By results",
+      "40% at the start, 30% when the test copy works and 30% when the report in production matches the origin."
+     ],
+     [
+      "In twelve payments",
+      "1,250 USD a month. It includes the installation and a year of support. It adds up to 15,000 USD, the same as apart."
+     ],
+     [
+      "Fixed plus success",
+      "6,400 USD for the installation, and 4,800 more only if, after 90 days, the hours of work fall as agreed in writing. The starting point is measured in the pilot."
+     ],
+     [
+      "First three companies",
+      "20% less: 7,680 USD. In return, if you are satisfied, you tell your case under your name."
+     ]
+    ],
+    "risk": "In the pilot you pay half at the start. The other half, only if the three results are met: it loads by itself, it stops the bad file and the report matches.",
+    "note": "Ways to pay cannot be combined. An unusual source or more volume is quoted before we start. Worked out at about 55 USD an hour; in Costa Rica, software development costs between 40 and 75 USD an hour. Snowflake and the server are paid to their vendors."
+   },
+   "agent": {
+    "h": "Agents: the exact cause first, AI second",
+    "p": "When something fails, the system already says why, which report it affects, whom to ask and what to do. It uses no artificial intelligence: you pay for no model and get no invented causes.",
+    "outH": "Today: diagnosis included",
+    "out": "orders-files, day 2026-12-21\nThe data breaks a rule, so it was\nkept out of the reports\n\nDetail   gross_amount: 1 of 154 rows,\n         the first in line 6\nAffects  Daily store sales report\nAsk      Sales data team\nNext     Correct that line and load\n         the day again",
+    "cap": "Summary of a failure that we caused in Airflow, with sample data.",
+    "nextH": "Next step: agents with AI, made to measure",
+    "next": [
+     [
+      "Connect a new source",
+      "It reads the sample file that you give it and writes the description. The system checks it and a person approves it."
+     ],
+     [
+      "Solve what the diagnosis does not know",
+      "It looks into the failure and proposes the correction for someone to approve."
+     ],
+     [
+      "Answer questions",
+      "“Where does this figure come from?” or “what breaks if I change this?”."
+     ]
+    ],
+    "state": "They are not built yet. They are quoted after the pilot, and delivered when they pass a test with prepared failures in your account.",
+    "ruleH": "Limits that are not negotiable",
+    "rules": [
+     "It has no access to your tables",
+     "It proposes; a person approves",
+     "It does not install, load or change data",
+     "It has a spending cap and can be turned off"
+    ]
    },
    "inst": {
     "h": "How it is installed",
@@ -664,7 +779,8 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
    },
    "end": {
     "h": "Which source gives you most trouble today?",
-    "p": "We start with that one. Bring a sample file and we show you how it is checked."
+    "p": "We start with that one. Bring a sample file and we show you how it is checked.",
+    "cta": "Write to Joaquín Molina on LinkedIn"
    },
    "srcH": "Sources, consulted in December 2026",
    "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo and Kubernetes are trademarks of their owners. This product is not affiliated with them."
@@ -680,7 +796,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     ],
     [
      "metadata",
-     "Por qué metadata"
+     "Metadata"
     ],
     [
      "comparar",
@@ -691,12 +807,20 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      "Ahorro"
     ],
     [
+     "precios",
+     "Precios"
+    ],
+    [
      "instalar",
      "Instalación"
     ],
     [
      "ingenieros",
-     "Para ingenieros"
+     "Ingenieros"
+    ],
+    [
+     "agentes",
+     "Agentes"
     ],
     [
      "pruebas",
@@ -707,7 +831,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     "h": "Sepa cada mañana si puede fiarse de sus informes",
     "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa, detiene los que están mal y se lo dice en una página. Se maneja con fichas cortas, no programando cada caso.",
     "cta": "Ver la demo",
-    "cta2": "Calcular el ahorro",
+    "cta2": "Ver precios",
     "cap": "El panel para dirección, con datos de ejemplo. Ábralo completo.",
     "alt": "Panel que responde: Sí, todas las fuentes están al día"
    },
@@ -917,9 +1041,9 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "Qué cuesta",
-      "Seis meses de una persona son unos 33.000 USD, y después hay que mantenerlo",
+      "Seis meses de una persona son unos 24.700 USD, y después hay que mantenerlo",
       "Al año, la mediana es de 48.261 USD en Fivetran y 53.688 en Monte Carlo. dbt cuesta desde 100 USD por usuario al mes",
-      "La instalación, con el precio por escrito antes de empezar. El soporte es opcional"
+      "9.600 USD, una sola vez. El soporte es opcional: 450 USD al mes"
      ],
      [
       "Si sus datos crecen",
@@ -946,7 +1070,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
       "Quiere datos revisados sin construirlo ni sumar cuotas"
      ]
     ],
-    "note": "¿Ya paga una herramienta de carga? Puede conservarla: el sistema vigila los datos que ella trae. Fivetran y Monte Carlo: lo que pagan sus clientes según Vendr, muchos de ellos empresas medianas o grandes; una empresa pequeña puede pagar bastante menos. Los seis meses son un cálculo nuestro con un salario de 66.000 USD al año."
+    "note": "¿Ya paga una herramienta de carga? Puede conservarla: el sistema vigila los datos que ella trae. Fivetran y Monte Carlo: lo que pagan sus clientes según Vendr, muchos de ellos empresas medianas o grandes; una empresa pequeña puede pagar bastante menos. Los seis meses son un cálculo nuestro: salario medio en Costa Rica, 39.000 USD al año, más 26,83 % de cargas."
    },
    "roi": {
     "h": "Calcule el ahorro con sus números",
@@ -958,7 +1082,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "Costo de cada una al año (USD)",
-      "Mediana en América Latina, según Revelo"
+      "Salario medio en Costa Rica más cargas"
      ],
      [
       "Tiempo dedicado a cargar y arreglar datos (%)",
@@ -970,11 +1094,11 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ],
      [
       "Instalación, una sola vez (USD)",
-      "Cifra de ejemplo, no es nuestro precio"
+      "Nuestro precio, hasta cinco fuentes"
      ],
      [
       "Snowflake, servidor y soporte al año (USD)",
-      "Cifra de ejemplo"
+      "Soporte, 5.400, y 1.600 estimados para lo demás"
      ]
     ],
     "out": [
@@ -989,6 +1113,96 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     "no": "Con estos números no le conviene. Mejor saberlo ahora.",
     "how": "Cómo se calcula",
     "howP": "Trabajo evitado = personas × costo × tiempo × parte evitada. A eso se le resta el gasto anual; con lo que queda se paga la instalación. No se cuentan las decisiones tomadas con un dato malo, porque nadie puede ponerles un precio serio."
+   },
+   "price": {
+    "h": "Precios claros, antes de la primera reunión",
+    "p": "En dólares y sin impuestos. El piloto se descuenta de la instalación.",
+    "items": [
+     [
+      "Piloto",
+      "2.400 USD",
+      "Una fuente, en su cuenta. Dos semanas desde que tenemos los accesos.",
+      [
+       "Reglas acordadas con usted",
+       "La fuente carga sola",
+       "Prueba con un archivo malo",
+       "Informe comparado con el origen"
+      ]
+     ],
+     [
+      "Instalación",
+      "9.600 USD",
+      "Una sola vez. Incluye los 2.400 del piloto.",
+      [
+       "Hasta cinco fuentes y tres tablas para informes",
+       "Copias de pruebas y producción",
+       "Panel para dirección y avisos",
+       "Entrega a su equipo, con guías"
+      ]
+     ],
+     [
+      "Soporte",
+      "450 USD al mes",
+      "Opcional. Se cancela cuando quiera.",
+      [
+       "Ocho horas al mes para fallos y cambios",
+       "Respuesta el siguiente día laborable",
+       "Versiones nuevas instaladas",
+       "Una fuente más cuesta 480 USD"
+      ]
+     ]
+    ],
+    "wayH": "Elija cómo pagar",
+    "ways": [
+     [
+      "Por resultados",
+      "40 % al empezar, 30 % cuando funcione la copia de pruebas y 30 % cuando el informe de producción coincida con el origen."
+     ],
+     [
+      "En doce cuotas",
+      "1.250 USD al mes. Incluye la instalación y un año de soporte. Suma 15.000 USD, lo mismo que por separado."
+     ],
+     [
+      "Fijo más éxito",
+      "6.400 USD por la instalación y 4.800 más solo si, a los 90 días, las horas de trabajo bajan lo acordado por escrito. El punto de partida se mide en el piloto."
+     ],
+     [
+      "Primeras tres empresas",
+      "20 % menos: 7.680 USD. A cambio, si queda satisfecha, cuenta su caso con su nombre."
+     ]
+    ],
+    "risk": "En el piloto paga la mitad al empezar. La otra mitad, solo si se cumplen los tres resultados: carga sola, detiene el archivo malo y el informe coincide.",
+    "note": "Las formas de pago no se suman entre sí. Una fuente fuera de lo común o más volumen se cotiza antes de empezar. Calculado a unos 55 USD la hora; en Costa Rica se cobra entre 40 y 75 USD la hora por desarrollo de software. Snowflake y el servidor se pagan a sus proveedores."
+   },
+   "agent": {
+    "h": "Agentes: primero la causa exacta, después la IA",
+    "p": "Cuando algo falla, el sistema ya dice por qué, a qué informe afecta, con quién hablar y qué hacer. No usa inteligencia artificial: no paga por un modelo ni recibe causas inventadas.",
+    "outH": "Hoy: diagnóstico incluido",
+    "out": "orders-files, día 2026-12-21\nLos datos incumplen una regla y se\nquedaron fuera de los informes\n\nDetalle    gross_amount: 1 de 154 filas,\n           la primera en la línea 6\nAfecta a   Informe diario de ventas\nHable con  Equipo de datos de ventas\nSiguiente  Corrija esa línea y cargue\n           el día otra vez",
+    "cap": "Resumen de un fallo que provocamos en Airflow, con datos de ejemplo.",
+    "nextH": "Siguiente paso: agentes con IA, a medida",
+    "next": [
+     [
+      "Conectar una fuente nueva",
+      "Lee el archivo de ejemplo que usted le dé y escribe la ficha. El sistema la comprueba y una persona la aprueba."
+     ],
+     [
+      "Resolver lo que el diagnóstico no conoce",
+      "Investiga el fallo y propone la corrección para que alguien la apruebe."
+     ],
+     [
+      "Responder preguntas",
+      "«¿De dónde sale esta cifra?» o «¿qué se rompe si cambio esto?»."
+     ]
+    ],
+    "state": "Todavía no están construidos. Se cotizan después del piloto y se entregan cuando pasan una prueba con fallos preparados en su cuenta.",
+    "ruleH": "Límites que no se negocian",
+    "rules": [
+     "No entra en sus tablas",
+     "Propone; una persona aprueba",
+     "No instala, no carga y no cambia datos",
+     "Tiene un tope de gasto y se puede apagar"
+    ]
    },
    "inst": {
     "h": "Cómo se instala",
@@ -1153,7 +1367,8 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
    },
    "end": {
     "h": "¿Qué fuente le da más problemas hoy?",
-    "p": "Con esa empezamos. Traiga un archivo de ejemplo y le mostramos cómo se revisa."
+    "p": "Con esa empezamos. Traiga un archivo de ejemplo y le mostramos cómo se revisa.",
+    "cta": "Escribir a Joaquín Molina en LinkedIn"
    },
    "srcH": "Fuentes, consultadas en diciembre de 2026",
    "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo y Kubernetes son marcas de sus titulares. Este producto no está afiliado a ellos."
@@ -1179,23 +1394,26 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const meta=()=>{const t=D.text[lang].meta,c=D.changes[change],bad=change===3,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 $("mtabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="mtab${i}" data-i="${i}" aria-pressed="${i===change}">${x}</button>`).join("");
 $("lab").innerHTML=`<div class="ed"><p class="small">${t.file[change]}</p><pre>${c.code.split("\n").map(l=>`<span class="${l[0]==="+"?"add":l[0]==="-"?"del":""}">${esc(l)}</span>`).join("")}</pre></div><div class="was"><h3>${t.old}</h3><p class="big">${c.old}</p><p>${t.unitOld[change]}</p>${li(t.pieces[change])}${bad?"":`<p class="small" style="color:var(--mute)">${t.x3}</p>`}</div><div class="now"><h3>${t.new}</h3><p class="big">${c.new}</p><p>${t.unitNew[change]}</p>${bad?`<p><b>${t.auto[3]}.</b> ${t.stop}</p>`:`<p><b>${t.auto[change]}:</b></p>${li(t.pieces[change])}<p style="font-size:14px">${t.x3}</p>`}</div>`};
+const talk=x=>`<a class="cta talk" href="${D.contact}" rel="noopener noreferrer">${x}</a>`;
 const roi=()=>{const t=D.text[lang].roi,[p,c,h,a,once,year]=V,work=p*c*h/100,save=work*a/100,net=save-year,cost=once+3*year,gain=3*save-cost,even=work?Math.ceil(cost/3/work*100):0;
 const vals=[num(save)+" USD",net>0?num(Math.max(1,Math.ceil(once/net*12)))+" "+t.months:t.never,(gain<0?"−":"")+num(Math.abs(gain))+" USD",cost?(gain<0?"−":"")+num(Math.abs(gain/cost*100))+(lang==="es"?" %":"%"):"–"];
 $("res").innerHTML=t.out.map((o,i)=>`<p>${o}<b>${vals[i]}</b></p>`).join("")+`<p>${gain>0?t.even.replace("{n}",even):t.no}</p>`};
 const draw=()=>{const t=D.text[lang];
 document.documentElement.lang=lang;document.title=t.title;$("skip").textContent=t.skip;$("brand").textContent=t.brand;$("langs").setAttribute("aria-label",t.lang);
 $("nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");for(const b of $("langs").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
-const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="#ahorro">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a>`;
+const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="#precios">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a>`;
 $("demoH").textContent=t.demo.h;$("demoP").textContent=t.demo.p;$("demoSrc").textContent=t.demo.src;demo();
 const k=t.meta;$("metaH").textContent=k.h;$("metaP").textContent=k.p;$("mtabs").setAttribute("aria-label",k.pick);$("metaSrc").textContent=k.src;$("metaT").innerHTML=table(k,"three")+`<p class="punch">${k.money}</p><p class="small">${k.but}</p>`;meta();
 const w=t.why;sec("comprar",w.h,`<div class="why"><p class="stat"><b>${w.stat}</b><span>${w.statP}</span><span class="small">${w.statS}</span></p>${items(w.items)}</div>`);
 sec("comparar",t.cmp.h,table(t.cmp,"four")+`<p class="small" style="max-width:95ch">${t.cmp.note}</p>`);
 const r=t.roi;sec("ahorro",r.h,`<p class="lead">${r.p}</p><div class="calc"><div class="fields">${r.f.map((f,i)=>`<label>${f[0]}<small>${f[1]}</small><input type="number" min="0" ${i===2||i===3?'max="100"':""} id="v${i}" data-i="${i}" value="${V[i]}" inputmode="numeric"></label>`).join("")}</div><div class="res" id="res" aria-live="polite"></div></div><details><summary>${r.how}</summary><p>${r.howP}</p></details>`);roi();
+const c=t.price;sec("precios",c.h,`<p class="lead">${c.p}</p><div class="plans">${c.items.map((x,i)=>`<div class="${i===1?"key":""}"><h3>${x[0]}</h3><p class="n">${x[1]}</p><p>${x[2]}</p>${ul(x[3])}</div>`).join("")}</div><p class="punch2">${c.risk}</p><h3>${c.wayH}</h3><div class="ways">${c.ways.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>${talk(t.end.cta)}<p class="small" style="max-width:95ch">${c.note}</p>`);
+const a=t.agent;sec("agentes",a.h,`<p class="lead">${a.p}</p><div class="ag"><div><h3>${a.outH}</h3><pre tabindex="0">${a.out}</pre><p class="small">${a.cap}</p></div><div><h3>${a.nextH}</h3>${a.next.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}<p class="soon">${a.state}</p></div></div><h3>${a.ruleH}</h3><ul class="rules">${a.rules.map(x=>`<li>${x}</li>`).join("")}</ul>`);
 const n=t.inst;sec("instalar",n.h,`<p class="lead">${n.p}</p>${table(n,"three")}<div class="two"><div><h3>${n.needH}</h3>${ul(n.need)}</div><div><h3>${n.notH}</h3>${ul(n.not)}</div></div>`);
 const g=t.eng;sec("ingenieros",g.h,`<p class="lead">${g.p}</p><div class="codes"><div><h3>${g.code}</h3><pre tabindex="0">${D.yaml}</pre></div><div><h3>${g.run}</h3><pre tabindex="0">${D.run}</pre></div></div>${items(g.items)}`);
 const p=t.proof;sec("pruebas",p.h,`<p class="lead">${p.p}</p><div class="nums">${p.nums.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join("")}</div><div class="shots">${p.shots.map(s=>`<figure><img src="img/${s[0]}.webp" loading="lazy" alt="${s[1]}"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join("")}</div><div class="lim"><h3>${p.limH}</h3>${ul(p.lim)}<p><b>${p.limEnd}</b></p></div>`);
 sec("faq",t.faq.h,`<div>${t.faq.items.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>`);
-sec("end",t.end.h,`<p class="lead">${t.end.p}</p>`);
+sec("end",t.end.h,`<p class="lead">${t.end.p}</p>${talk(t.end.cta)}`);
 $("srcH").textContent=t.srcH;$("sources").innerHTML=D.sources.map(s=>`<li><a href="${s[2]}" rel="noopener noreferrer">${s[lang==="es"?0:1]}</a></li>`).join("");$("foot").textContent=t.foot};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.i;fixed=false;demo();$("tab"+tab).focus()});
 $("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;change=+b.dataset.i;meta();$("mtab"+change).focus()});
