@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Know every morning if you can trust your reports</title>
-<meta name="description" content="We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page.">
+<meta name="description" content="We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page. You run it with short description files, not by programming each case.">
 <style>
-:root{color-scheme:light;--ink:#101418;--mute:#4c5661;--line:#d9dde1;--y:#ffd84a;--bad:#c4161c;--ok:#0b7a35}
+:root{color-scheme:light;--ink:#0d1433;--mute:#4c5661;--line:#d9dde1;--y:#ffc72e;--bad:#cf1f3d;--ok:#08804c;--blue:#1c39e0;--navy:#0b1450;--sky:#e8eeff;--mint:#4df2b4;--coral:#ff6a4d}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,dl{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .msg{border-radius:6px;padding:12px 14px;background:#e3f3e8;font-size:15px}.msg.no{background:#fbdcdc}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0}.flow li{border:2px solid var(--ink);border-radius:8px;padding:18px;position:relative;display:grid;gap:6px;align-content:start}.flow li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--ink);clip-path:polygon(0 35%,50% 35%,50% 0,100% 50%,50% 100%,50% 65%,0 65%)}.flow .key{background:var(--y)}.flow p{font-size:15px}.flow .rej{color:var(--bad);font-weight:700}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}.items div{display:grid;gap:6px;align-content:start}
-.grey{background:#f2f3f4}
+.grey{background:var(--sky)}
 .cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid #c5cacf}.cmp td:first-child{font-weight:700;width:27%}.cmp td:nth-child(2){color:var(--mute);width:33%}.cmp td:last-child{font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.nums p{display:grid;gap:4px;align-content:start}.nums b{font-size:clamp(26px,2.9vw,36px);line-height:1.1;font-weight:800}
 .bars{display:flex;align-items:flex-end;gap:3px;height:220px;border-bottom:2px solid var(--ink)}.bars i{flex:1;background:var(--ink);display:block}.bars i:nth-child(22){background:#e0a800}.axis{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
@@ -59,9 +59,21 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
 .res{background:var(--ink);color:#fff;border-radius:8px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.res b{display:block;font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--y);font-variant-numeric:tabular-nums}.res p:last-child{grid-column:1/-1;border-top:1px solid #56606a;padding-top:18px}
 pre{margin:0;background:var(--ink);color:#f2f3f4;border-radius:8px;padding:20px;overflow-x:auto;font:14px/1.6 Consolas,ui-monospace,Menlo,monospace}.codes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}.codes div{display:grid;gap:10px}
 footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}footer a{display:inline-block;padding:6px 0}
-@media(max-width:1020px){header nav{display:none}}
+.hero{background:var(--blue);color:#fff}.hero .lead,.hero .small{color:#fff}.hero .cta{background:var(--y);color:var(--ink)}.hero .cta.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.peek{color:#fff}.peek img{box-shadow:0 24px 60px #0b145080}
+.tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue)}.langs [aria-pressed=true]{background:var(--blue)}.langs button{border-color:var(--blue)}
+.rep{background:#fff5f6}.rep.ok{background:#effbf5}.rep .chart i{background:#9aa6d6}.why .stat b{color:var(--blue)}
+.night{background:var(--navy);color:#fff}.night .lead{color:#d5dcff}.night .small{color:#b9c3f3}.night .tabs button{background:none;border-color:#8493e6;color:#fff}.night .tabs [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.lab3{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:20px}.lab3>div{border-radius:10px;padding:clamp(18px,2vw,28px);display:grid;gap:14px;align-content:start}
+.lab3 .ed{background:#060b33;border:1px solid #33408f}.lab3 pre{background:none;padding:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}.lab3 pre span{display:block;padding:0 6px;border-radius:3px}.lab3 .add{background:#4df2b426;color:var(--mint)}.lab3 .del{color:#ff9d9d;text-decoration:line-through}
+.lab3 .was{background:#fff;color:var(--ink)}.lab3 .now{background:var(--mint);color:var(--navy)}.lab3 .big{font-size:clamp(64px,7vw,104px);font-weight:800;line-height:.9;letter-spacing:-.04em}.lab3 .was .big{color:var(--bad)}.lab3 .big+p{font-weight:700}
+.lab3 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}.lab3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}.lab3 li::before{content:"✎";font-weight:700}.lab3 .now li::before{content:"✓"}
+.night .cmp th,.night .cmp td{border-color:#3b489c}.night .cmp td:nth-child(2){color:#b9c3f3}.night .cmp td:last-child{color:var(--mint)}.night .cmp td::before{color:#b9c3f3!important}.punch{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.25;max-width:32em;color:var(--y)}
+.four td:last-child,.four th:last-child{background:#dfe7ff}#ahorro{background:var(--y)}#ahorro .lead,#ahorro .fields small{color:var(--ink)}#ahorro details{border-color:#0d143355}.res{background:var(--navy)}.res b{color:var(--mint)}.fields input{background:#fff}
+#ingenieros pre{background:var(--navy)}.nums b{color:var(--blue)}.end{background:var(--coral);color:var(--ink)}.end .lead{color:var(--ink)}footer{background:#fff}
+@media(max-width:1000px){.lab3{grid-template-columns:repeat(2,minmax(0,1fr))}.lab3 .ed{grid-column:1/-1}}@media(max-width:600px){.lab3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){header nav{display:none}}
 @media(max-width:900px){.hero .in,.why,.calc,.codes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.vs,.why .items{grid-template-columns:minmax(0,1fr)}.rep .what{min-height:0}.four td:last-child{background:#fff3bf;padding:8px!important}.four td:nth-child(n+2),.three td:nth-child(n+2){width:auto}.nums{grid-template-columns:minmax(0,1fr)}.fields label{grid-template-columns:minmax(0,1fr) 104px}}
+@media(max-width:600px){.vs,.why .items{grid-template-columns:minmax(0,1fr)}.rep .what{min-height:0}.four td:last-child{padding:8px!important}.four td:nth-child(n+2),.three td:nth-child(n+2){width:auto}.nums{grid-template-columns:minmax(0,1fr)}.fields label{grid-template-columns:minmax(0,1fr) 104px}}
 .shots{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.shots figure:first-child{grid-column:auto}.four th:last-child{font-weight:700}footer p{margin:0}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.cmp.four td:first-child,.cmp.three td:first-child{width:auto}}
 @media(prefers-reduced-motion:reduce){.rep .chart i{transition:none}}
@@ -72,7 +84,8 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 <header><div><b id="brand"></b><nav id="nav"></nav><span class="langs" id="langs" role="group"><button type="button" id="lang-en" data-l="en">EN</button><button type="button" id="lang-es" data-l="es">ES</button></span></div></header>
 <main id="main">
 <section class="band hero"><div class="in" id="hero"></div></section>
-<section class="band" id="demo"><div class="in"><h2 id="demoH"></h2><p class="lead" id="demoP"></p><div class="tabs" id="tabs"></div><div class="vs" id="vs" aria-live="polite"></div><p class="small" id="demoSrc" style="max-width:95ch"></p></div></section>
+<section class="band" id="demo"><div class="in"><h2 id="demoH"></h2><p class="lead" id="demoP"></p><div class="tabs" id="tabs" role="group"></div><div class="vs" id="vs" aria-live="polite"></div><p class="small" id="demoSrc" style="max-width:95ch"></p></div></section>
+<section class="band night" id="metadata"><div class="in"><h2 id="metaH"></h2><p class="lead" id="metaP"></p><div class="tabs" id="mtabs" role="group"></div><div class="lab3" id="lab" aria-live="polite"></div><p class="small" id="metaSrc" style="max-width:95ch"></p><div id="metaT" style="display:grid;gap:28px"></div></div></section>
 <section class="band grey" id="comprar"></section>
 <section class="band" id="comparar"></section>
 <section class="band grey" id="ahorro"></section>
@@ -85,6 +98,28 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 <footer><div><h3 id="srcH"></h3><ul id="sources"></ul><p class="small" id="foot"></p></div></footer>
 <script type="application/json" id="site-data">
 {
+ "changes": [
+  {
+   "code": "columns:\n  - name: status\n    type: string\n    nullable: false\n+ - name: channel\n+   type: string\n+   nullable: true\n+   description: Shop, web or app",
+   "old": 15,
+   "new": 1
+  },
+  {
+   "code": "+kind: Source\n+metadata:\n+  name: returns-files\n+  domain: sales\n+spec:\n+  connector: files\n+  schedule: daily-0600\n+  entities:\n+    - name: returns\n+      contract: returns-v1\n+      quality: returns\n+      file_pattern: \"returns_{date}.csv\"",
+   "old": 45,
+   "new": 3
+  },
+  {
+   "code": "columns:\n  item_count: {min: 1}\n- gross_amount: {min: 0}\n+ gross_amount: {min: 0, max: 50000}\n  discount_amount: {min: 0}",
+   "old": 3,
+   "new": 1
+  },
+  {
+   "code": "columns:\n  item_count: {min: 1}\n- gross_amount: {min: 0}\n+ gross_amout: {min: 0}\n  discount_amount: {min: 0}",
+   "old": 1,
+   "new": 0
+  }
+ ],
  "pictures": [
   "panel-es",
   "panel-en",
@@ -155,6 +190,10 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      "Demo"
     ],
     [
+     "metadata",
+     "Why metadata"
+    ],
+    [
      "comparar",
      "Compare"
     ],
@@ -177,7 +216,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
    ],
    "hero": {
     "h": "Know every morning if you can trust your reports",
-    "p": "We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page.",
+    "p": "We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page. You run it with short description files, not by programming each case.",
     "cta": "See the demo",
     "cta2": "Work out the savings",
     "cap": "The panel for directors, with sample data. Open it in full.",
@@ -251,6 +290,102 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ]
     ],
     "src": "The rejection, the correction and the repeat ran on Snowflake with sample data. The alert for a missing file was tested on the local engine. The figures under “No control” are calculated from the same files."
+   },
+   "meta": {
+    "h": "Change one description. The system changes the rest",
+    "p": "That is metadata: a short file that describes your data, what it brings, when, and which rules it follows. In the traditional way, each piece of data is programmed by hand in many places, and forgetting one is enough to make it fail.",
+    "pick": "Choose a change",
+    "tabs": [
+     "Add a column",
+     "Add a source",
+     "Change a rule",
+     "Misspell a name"
+    ],
+    "file": [
+     "Description of the orders",
+     "Description of the returns, one of three",
+     "Rules of the orders",
+     "Rules of the orders"
+    ],
+    "old": "Traditional way",
+    "new": "With metadata",
+    "unitOld": [
+     "places to change by hand",
+     "pieces to create by hand",
+     "places to change by hand",
+     "error that nobody sees yet"
+    ],
+    "unitNew": [
+     "file, with 4 more lines",
+     "short files, 42 lines in total",
+     "file, with one line changed",
+     "changes installed"
+    ],
+    "pieces": [
+     [
+      "Landing table",
+      "Table with history",
+      "Loading program",
+      "dbt input",
+      "Data dictionary"
+     ],
+     [
+      "5 Snowflake objects",
+      "7 permissions",
+      "Loading flow with its checks",
+      "dbt input",
+      "Data dictionary"
+     ],
+     [
+      "Check inside the loading program"
+     ],
+     [
+      "Found when it runs, or in the report"
+     ]
+    ],
+    "auto": [
+     "Updated by itself",
+     "Created by itself",
+     "Updated by itself",
+     "Stopped before it is installed"
+    ],
+    "x3": "All of this in DEV, TEST and PROD",
+    "stop": "The column “gross_amout” is not in the description of the orders. The message names the file and the field.",
+    "src": "Counted on 24 December 2026 by generating the system before and after each change. The new source was loaded on the local engine without writing code: the good file got in and the bad one was rejected. “Traditional” assumes that each piece is written by hand in each environment; a team with its own templates will have fewer.",
+    "head": [
+     "In daily work",
+     "Traditional way",
+     "With metadata"
+    ],
+    "rows": [
+     [
+      "Going from 10 to 100 sources",
+      "A hundred programs to maintain, each in its own way",
+      "A hundred descriptions and one program. Creating the flows of 500 sources was tested without touching the code"
+     ],
+     [
+      "Knowing what a change breaks",
+      "You ask whoever built it",
+      "An automatic report says what changes and who must approve it"
+     ],
+     [
+      "Giving an improvement to every source",
+      "Repeated source by source",
+      "Done once, and all of them receive it"
+     ],
+     [
+      "Documentation",
+      "Written apart, and it ages",
+      "It comes from the same description"
+     ],
+     [
+      "The person who built it leaves",
+      "Someone must decipher their code",
+      "Every source reads the same"
+     ]
+    ],
+    "money": "This is where the savings come from: fewer places to touch in each change, and less code to maintain.",
+    "but": "An unusual source may need an adapter in Python. The rest of the system stays the same."
    },
    "why": {
     "h": "Why buy it",
@@ -421,7 +556,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     ]
    },
    "eng": {
-    "h": "For engineers: you describe it, you do not program it",
+    "h": "For engineers: try it before you judge it",
     "p": "A source is a few text files in Git. The tables, the schedule, the checks and the alerts come from them.",
     "code": "The real rules of the demo",
     "run": "Try it on your laptop, without a Snowflake account",
@@ -544,6 +679,10 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      "Demo"
     ],
     [
+     "metadata",
+     "Por qué metadata"
+    ],
+    [
      "comparar",
      "Comparar"
     ],
@@ -566,7 +705,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
    ],
    "hero": {
     "h": "Sepa cada mañana si puede fiarse de sus informes",
-    "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa, detiene los que están mal y se lo dice en una página.",
+    "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa, detiene los que están mal y se lo dice en una página. Se maneja con fichas cortas, no programando cada caso.",
     "cta": "Ver la demo",
     "cta2": "Calcular el ahorro",
     "cap": "El panel para dirección, con datos de ejemplo. Ábralo completo.",
@@ -640,6 +779,102 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
      ]
     ],
     "src": "El rechazo, la corrección y la repetición se ejecutaron en Snowflake con datos de ejemplo. El aviso por falta de un archivo se probó en el motor local. Las cifras de «Sin control» son un cálculo con esos mismos archivos."
+   },
+   "meta": {
+    "h": "Cambie una ficha. El sistema cambia todo lo demás",
+    "p": "Eso es la metadata: una ficha corta que describe sus datos, qué traen, a qué hora y qué reglas cumplen. En el método tradicional, cada dato se programa a mano en muchos sitios, y basta olvidar uno para que falle.",
+    "pick": "Elija un cambio",
+    "tabs": [
+     "Añadir una columna",
+     "Añadir una fuente",
+     "Cambiar una regla",
+     "Escribir mal un nombre"
+    ],
+    "file": [
+     "Ficha de los pedidos",
+     "Ficha de las devoluciones, una de tres",
+     "Reglas de los pedidos",
+     "Reglas de los pedidos"
+    ],
+    "old": "Método tradicional",
+    "new": "Con metadata",
+    "unitOld": [
+     "sitios que cambiar a mano",
+     "piezas que crear a mano",
+     "sitios que cambiar a mano",
+     "error que nadie ve todavía"
+    ],
+    "unitNew": [
+     "ficha, con 4 líneas más",
+     "fichas cortas, de 42 líneas en total",
+     "ficha, con una línea cambiada",
+     "cambios instalados"
+    ],
+    "pieces": [
+     [
+      "Tabla de llegada",
+      "Tabla con historial",
+      "Programa de carga",
+      "Entrada de dbt",
+      "Diccionario de datos"
+     ],
+     [
+      "5 objetos de Snowflake",
+      "7 permisos",
+      "Flujo de carga con sus controles",
+      "Entrada de dbt",
+      "Diccionario de datos"
+     ],
+     [
+      "Control dentro del programa de carga"
+     ],
+     [
+      "Se descubre al ejecutar, o en el informe"
+     ]
+    ],
+    "auto": [
+     "Se actualiza solo",
+     "Se crea solo",
+     "Se actualiza solo",
+     "Se detiene antes de instalar"
+    ],
+    "x3": "Todo esto en DEV, TEST y PROD",
+    "stop": "La columna «gross_amout» no existe en la ficha de los pedidos. El aviso dice el archivo y el campo.",
+    "src": "Contado el 24 de diciembre de 2026 generando el sistema antes y después de cada cambio. La fuente nueva se cargó en el motor local sin escribir código: entró el archivo bueno y se rechazó el malo. «Tradicional» supone que cada pieza se escribe a mano en cada ambiente; un equipo con plantillas propias tendrá menos.",
+    "head": [
+     "En el trabajo diario",
+     "Método tradicional",
+     "Con metadata"
+    ],
+    "rows": [
+     [
+      "Pasar de 10 a 100 fuentes",
+      "Cien programas que mantener, cada uno a su manera",
+      "Cien fichas y un solo programa. Se probó crear los flujos de 500 fuentes sin tocar el código"
+     ],
+     [
+      "Saber qué rompe un cambio",
+      "Se pregunta a quien lo hizo",
+      "Un informe automático dice qué cambia y quién debe aprobarlo"
+     ],
+     [
+      "Aplicar una mejora a todas las fuentes",
+      "Se repite fuente por fuente",
+      "Se hace una vez y la reciben todas"
+     ],
+     [
+      "Documentación",
+      "Se escribe aparte y envejece",
+      "Sale de la misma ficha"
+     ],
+     [
+      "Se va la persona que lo hizo",
+      "Hay que descifrar su código",
+      "Todas las fuentes se leen igual"
+     ]
+    ],
+    "money": "De aquí sale el ahorro: menos sitios que tocar en cada cambio, y menos código que mantener.",
+    "but": "Una fuente fuera de lo común puede necesitar un adaptador en Python. El resto del sistema sigue igual."
    },
    "why": {
     "h": "Por qué comprarlo",
@@ -810,7 +1045,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
     ]
    },
    "eng": {
-    "h": "Para ingenieros: se describe, no se programa",
+    "h": "Para ingenieros: pruébelo antes de opinar",
     "p": "Una fuente son unos pocos archivos de texto en Git. De ahí salen las tablas, el horario, los controles y los avisos.",
     "code": "Las reglas reales de la demo",
     "run": "Pruébelo en su portátil, sin cuenta de Snowflake",
@@ -927,7 +1162,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 }
 </script>
 <script>
-{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let tab=0,fixed=false,lang="";const V=[...D.roi];
+{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let tab=0,fixed=false,change=0,lang="";const V=[...D.roi];
 try{lang=localStorage.getItem("lang")||""}catch(e){}
 if(!D.text[lang])lang=(navigator.language||"en").toLowerCase().startsWith("es")?"es":"en";
 const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,lang==="es"?".":",");
@@ -940,6 +1175,10 @@ $("tabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="tab${i}" data-i
 const bad=[...d];if(tab===0)bad[6]=25229;if(tab===1)bad[7]=66709;if(tab===2)bad[7]=0;
 const wait=tab!==1&&!fixed,good=[...d];if(wait)good[7]=null;const m=fixed?t.done[tab]:t.good[tab];
 $("vs").innerHTML=rep(false,t.without,t.bad[tab],bad,tab===0?6:7)+rep(true,t.with,m,good,wait?-1:tab===0?6:7,tab===1?"":`<button type="button" class="fix" id="fix">${fixed?t.again:t.fix[tab]}</button>`)};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const meta=()=>{const t=D.text[lang].meta,c=D.changes[change],bad=change===3,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+$("mtabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="mtab${i}" data-i="${i}" aria-pressed="${i===change}">${x}</button>`).join("");
+$("lab").innerHTML=`<div class="ed"><p class="small">${t.file[change]}</p><pre>${c.code.split("\n").map(l=>`<span class="${l[0]==="+"?"add":l[0]==="-"?"del":""}">${esc(l)}</span>`).join("")}</pre></div><div class="was"><h3>${t.old}</h3><p class="big">${c.old}</p><p>${t.unitOld[change]}</p>${li(t.pieces[change])}${bad?"":`<p class="small" style="color:var(--mute)">${t.x3}</p>`}</div><div class="now"><h3>${t.new}</h3><p class="big">${c.new}</p><p>${t.unitNew[change]}</p>${bad?`<p><b>${t.auto[3]}.</b> ${t.stop}</p>`:`<p><b>${t.auto[change]}:</b></p>${li(t.pieces[change])}<p style="font-size:14px">${t.x3}</p>`}</div>`};
 const roi=()=>{const t=D.text[lang].roi,[p,c,h,a,once,year]=V,work=p*c*h/100,save=work*a/100,net=save-year,cost=once+3*year,gain=3*save-cost,even=work?Math.ceil(cost/3/work*100):0;
 const vals=[num(save)+" USD",net>0?num(Math.max(1,Math.ceil(once/net*12)))+" "+t.months:t.never,(gain<0?"−":"")+num(Math.abs(gain))+" USD",cost?(gain<0?"−":"")+num(Math.abs(gain/cost*100))+(lang==="es"?" %":"%"):"–"];
 $("res").innerHTML=t.out.map((o,i)=>`<p>${o}<b>${vals[i]}</b></p>`).join("")+`<p>${gain>0?t.even.replace("{n}",even):t.no}</p>`};
@@ -948,6 +1187,7 @@ document.documentElement.lang=lang;document.title=t.title;$("skip").textContent=
 $("nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");for(const b of $("langs").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
 const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="#ahorro">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a>`;
 $("demoH").textContent=t.demo.h;$("demoP").textContent=t.demo.p;$("demoSrc").textContent=t.demo.src;demo();
+const k=t.meta;$("metaH").textContent=k.h;$("metaP").textContent=k.p;$("mtabs").setAttribute("aria-label",k.pick);$("metaSrc").textContent=k.src;$("metaT").innerHTML=table(k,"three")+`<p class="punch">${k.money}</p><p class="small">${k.but}</p>`;meta();
 const w=t.why;sec("comprar",w.h,`<div class="why"><p class="stat"><b>${w.stat}</b><span>${w.statP}</span><span class="small">${w.statS}</span></p>${items(w.items)}</div>`);
 sec("comparar",t.cmp.h,table(t.cmp,"four")+`<p class="small" style="max-width:95ch">${t.cmp.note}</p>`);
 const r=t.roi;sec("ahorro",r.h,`<p class="lead">${r.p}</p><div class="calc"><div class="fields">${r.f.map((f,i)=>`<label>${f[0]}<small>${f[1]}</small><input type="number" min="0" ${i===2||i===3?'max="100"':""} id="v${i}" data-i="${i}" value="${V[i]}" inputmode="numeric"></label>`).join("")}</div><div class="res" id="res" aria-live="polite"></div></div><details><summary>${r.how}</summary><p>${r.howP}</p></details>`);roi();
@@ -958,6 +1198,7 @@ sec("faq",t.faq.h,`<div>${t.faq.items.map(q=>`<details><summary>${q[0]}</summary
 sec("end",t.end.h,`<p class="lead">${t.end.p}</p>`);
 $("srcH").textContent=t.srcH;$("sources").innerHTML=D.sources.map(s=>`<li><a href="${s[2]}" rel="noopener noreferrer">${s[lang==="es"?0:1]}</a></li>`).join("");$("foot").textContent=t.foot};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.i;fixed=false;demo();$("tab"+tab).focus()});
+$("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;change=+b.dataset.i;meta();$("mtab"+change).focus()});
 $("vs").addEventListener("click",e=>{if(e.target.id!=="fix")return;fixed=!fixed;demo();$("fix").focus()});
 $("ahorro").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined)return;V[i]=Math.min(Math.max(0,+e.target.value||0),i==2||i==3?100:1e9);roi()});
 $("langs").addEventListener("click",e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem("lang",l)}catch(e){}draw()});draw()}
