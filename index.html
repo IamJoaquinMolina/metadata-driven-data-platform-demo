@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bad data does not reach your reports</title>
-<meta name="description" content="A system, installed in your Snowflake account, that brings in your data every day and checks each file before it gets in.">
+<title>Know every morning if you can trust your reports</title>
+<meta name="description" content="We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page.">
 <style>
 :root{color-scheme:light;--ink:#101418;--mute:#4c5661;--line:#d9dde1;--y:#ffd84a;--bad:#c4161c;--ok:#0b7a35}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -46,264 +46,107 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
 @media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}header nav{display:none}.flow,.items,.nums,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:nth-child(2)::after{display:none}}
 @media(max-width:600px){.state,.items,.shots,.steps,.two,.flow{grid-template-columns:minmax(0,1fr)}.flow li::after{display:none!important}.cmp thead{display:none}.cmp tr{display:grid;padding:14px 0;border-bottom:1px solid #c5cacf}.cmp td,.cmp td:first-child,.cmp td:nth-child(2){border:0;padding:3px 0;width:auto}.cmp td:nth-child(n+2)::before{content:attr(data-l) ": ";font-weight:400;color:var(--mute)}.bars{gap:2px;height:160px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{header,.cta{display:none}}
+
+.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.ctas{display:flex;flex-wrap:wrap;gap:12px}.cta.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.peek{display:grid;gap:10px;text-decoration:none}.peek img{border-radius:10px;box-shadow:0 18px 40px #7a5f0040;width:100%}.peek span{text-decoration:underline;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}.tabs button{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:10px 16px;min-height:44px;font-weight:600}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.rep{border:2px solid var(--bad);border-radius:8px;padding:clamp(16px,2vw,28px);display:grid;gap:14px;align-content:start}.rep.ok{border-color:var(--ok)}
+.rep .chart{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid var(--ink)}.rep .chart i{flex:1;background:#8b949d;transition:height .35s}.rep .chart i.hot{background:var(--bad)}.rep.ok .chart i.hot{background:var(--ok)}.rep .chart i.gap{background:none;border:2px dashed #8b949d;border-bottom:0}
+.rep .lab{display:flex;gap:6px;font-size:13px;color:var(--mute)}.rep .lab span{flex:1;text-align:center}.rep .n{font-size:clamp(34px,4vw,52px)}.rep .what{min-height:78px}.fix{justify-self:start;background:var(--ok);color:#fff;border:0;border-radius:4px;padding:12px 18px;min-height:44px;font-weight:700}
+.why{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}.why .stat{display:grid;gap:10px;align-content:start}.why .stat b{font-size:clamp(72px,9vw,120px);line-height:.9;font-weight:800;letter-spacing:-.04em}.why .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+.four td:first-child{width:16%}.four td:nth-child(n+2){width:28%;font-weight:400;color:var(--mute)}.four td:last-child,.four th:last-child{background:#fff3bf;color:var(--ink);font-weight:600;padding-left:20px}.three td:nth-child(n+2){color:var(--ink);font-weight:400}.three td:first-child{width:30%}.three td:nth-child(2){width:26%}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}.fields{display:grid;gap:14px}.fields label{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:2px 16px;align-items:center;font-weight:600}.fields small{color:var(--mute);font-weight:400;grid-column:1}.fields input{grid-column:2;grid-row:1/3;font:inherit;font-weight:700;padding:10px;border:2px solid var(--ink);border-radius:4px;width:100%;text-align:right;min-height:48px}
+.res{background:var(--ink);color:#fff;border-radius:8px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.res b{display:block;font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--y);font-variant-numeric:tabular-nums}.res p:last-child{grid-column:1/-1;border-top:1px solid #56606a;padding-top:18px}
+pre{margin:0;background:var(--ink);color:#f2f3f4;border-radius:8px;padding:20px;overflow-x:auto;font:14px/1.6 Consolas,ui-monospace,Menlo,monospace}.codes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}.codes div{display:grid;gap:10px}
+footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}footer a{display:inline-block;padding:6px 0}
+@media(max-width:1020px){header nav{display:none}}
+@media(max-width:900px){.hero .in,.why,.calc,.codes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vs,.why .items{grid-template-columns:minmax(0,1fr)}.rep .what{min-height:0}.four td:last-child{background:#fff3bf;padding:8px!important}.four td:nth-child(n+2),.three td:nth-child(n+2){width:auto}.nums{grid-template-columns:minmax(0,1fr)}.fields label{grid-template-columns:minmax(0,1fr) 104px}}
+.shots{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.shots figure:first-child{grid-column:auto}.four th:last-child{font-weight:700}footer p{margin:0}
+@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.cmp.four td:first-child,.cmp.three td:first-child{width:auto}}
+@media(prefers-reduced-motion:reduce){.rep .chart i{transition:none}}
 </style>
 </head>
 <body id="top">
 <a class="skip" id="skip" href="#main">Skip to content</a>
 <header><div><b id="brand"></b><nav id="nav"></nav><span class="langs" id="langs" role="group"><button type="button" id="lang-en" data-l="en">EN</button><button type="button" id="lang-es" data-l="es">ES</button></span></div></header>
 <main id="main">
-<section class="band hero" id="demo"><div class="in"><div class="copy" id="copy"></div>
-<div class="demo"><h3 id="demoH"></h3><ol id="steps"></ol><div class="state" id="state"></div><p class="msg" id="msg" role="status"></p><p class="small" id="demoSrc"></p></div></div></section>
-<section class="band" id="compra"></section>
-<section class="band grey" id="cambia"></section>
+<section class="band hero"><div class="in" id="hero"></div></section>
+<section class="band" id="demo"><div class="in"><h2 id="demoH"></h2><p class="lead" id="demoP"></p><div class="tabs" id="tabs"></div><div class="vs" id="vs" aria-live="polite"></div><p class="small" id="demoSrc" style="max-width:95ch"></p></div></section>
+<section class="band grey" id="comprar"></section>
+<section class="band" id="comparar"></section>
+<section class="band grey" id="ahorro"></section>
+<section class="band" id="instalar"></section>
+<section class="band grey" id="ingenieros"></section>
 <section class="band" id="pruebas"></section>
-<section class="band grey" id="empezar"></section>
-<section class="band" id="faq"></section>
+<section class="band grey" id="faq"></section>
 <section class="band end" id="end"></section>
 </main>
-<footer><p class="small" id="foot"></p></footer>
+<footer><div><h3 id="srcH"></h3><ul id="sources"></ul><p class="small" id="foot"></p></div></footer>
 <script type="application/json" id="site-data">
 {
- "totals": [
-  617,
-  758,
-  758,
-  912
- ],
- "size": [
-  144,
-  141,
-  154,
-  154
- ],
- "files": [
-  [
-   [
-    "O20261206-0001",
-    "S02",
-    "6",
-    "473.21"
-   ],
-   [
-    "O20261206-0002",
-    "S07",
-    "3",
-    "243.23"
-   ],
-   [
-    "O20261206-0003",
-    "S03",
-    "6",
-    "272.25"
-   ],
-   [
-    "O20261206-0004",
-    "S01",
-    "1",
-    "34.87"
-   ],
-   [
-    "O20261205-0095",
-    "S02",
-    "8",
-    "486.26"
-   ]
-  ],
-  [
-   [
-    "O20261207-0001",
-    "S06",
-    "7",
-    "353.63"
-   ],
-   [
-    "O20261206-0109",
-    "S12",
-    "3",
-    "252.26"
-   ],
-   [
-    "O20261206-0001",
-    "S02",
-    "6",
-    "473.21"
-   ],
-   [
-    "O20261206-0016",
-    "S01",
-    "2",
-    "110.75"
-   ],
-   [
-    "O20261207-0002",
-    "S01",
-    "6",
-    "388.68"
-   ]
-  ],
-  [
-   [
-    "O20261207-0002",
-    "S01",
-    "6",
-    "388.68"
-   ],
-   [
-    "O20261207-0013",
-    "S08",
-    "1",
-    "3.17"
-   ],
-   [
-    "O20261207-0062",
-    "S09",
-    "5",
-    "289.66"
-   ],
-   [
-    "O20261208-0001",
-    "S10",
-    "1",
-    "38.19"
-   ],
-   [
-    "O20261207-0035",
-    "S04",
-    "1",
-    "-62.79"
-   ]
-  ],
-  [
-   [
-    "O20261207-0002",
-    "S01",
-    "6",
-    "388.68"
-   ],
-   [
-    "O20261207-0013",
-    "S08",
-    "1",
-    "3.17"
-   ],
-   [
-    "O20261207-0062",
-    "S09",
-    "5",
-    "289.66"
-   ],
-   [
-    "O20261208-0001",
-    "S10",
-    "1",
-    "38.19"
-   ],
-   [
-    "O20261207-0035",
-    "S04",
-    "1",
-    "62.79"
-   ]
-  ]
+ "pictures": [
+  "panel-es",
+  "panel-en",
+  "panel",
+  "prod"
  ],
  "days": [
+  27317,
+  25236,
+  21550,
+  24999,
+  34197,
+  28481,
+  25355,
+  33354
+ ],
+ "roi": [
+  3,
+  66000,
+  44,
+  30,
+  15000,
+  6000
+ ],
+ "yaml": "kind: QualityPolicy\nmetadata:\n  name: orders\nspec:\n  min_rows: 1\n  unique_key: true\n  columns:\n    status: {allowed: [placed, shipped, cancelled]}\n    item_count: {min: 1}\n    gross_amount: {min: 0}\n    discount_amount: {min: 0}",
+ "run": "make install\nmake demo\nmake panel TARGET=PROD",
+ "sources": [
   [
-   "2026-12-01",
-   27316.68
+   "Wakefield y Fivetran, 2021",
+   "Wakefield and Fivetran, 2021",
+   "https://www.fivetran.com/blog/data-management-survey"
   ],
   [
-   "2026-12-02",
-   25235.83
+   "Wakefield y Monte Carlo, 2023",
+   "Wakefield and Monte Carlo, 2023",
+   "https://tdwi.org/articles/2023/05/04/data-downtime-nearly-doubled-survey.aspx"
   ],
   [
-   "2026-12-03",
-   21550.28
+   "Vendr: Fivetran",
+   "Vendr: Fivetran",
+   "https://www.vendr.com/marketplace/fivetran"
   ],
   [
-   "2026-12-04",
-   24998.98
+   "Vendr: Monte Carlo",
+   "Vendr: Monte Carlo",
+   "https://www.vendr.com/marketplace/monte-carlo"
   ],
   [
-   "2026-12-05",
-   34196.9
+   "Precios de dbt",
+   "dbt pricing",
+   "https://www.getdbt.com/pricing"
   ],
   [
-   "2026-12-06",
-   28481.15
-  ],
-  [
-   "2026-12-07",
-   25355.01
-  ],
-  [
-   "2026-12-08",
-   33354.43
-  ],
-  [
-   "2026-12-09",
-   30437.0
-  ],
-  [
-   "2026-12-10",
-   26915.7
-  ],
-  [
-   "2026-12-11",
-   21531.59
-  ],
-  [
-   "2026-12-12",
-   30099.87
-  ],
-  [
-   "2026-12-13",
-   32152.99
-  ],
-  [
-   "2026-12-14",
-   29093.02
-  ],
-  [
-   "2026-12-15",
-   35946.39
-  ],
-  [
-   "2026-12-16",
-   32528.36
-  ],
-  [
-   "2026-12-17",
-   30409.2
-  ],
-  [
-   "2026-12-18",
-   25998.87
-  ],
-  [
-   "2026-12-19",
-   35256.95
-  ],
-  [
-   "2026-12-20",
-   31600.91
-  ],
-  [
-   "2026-12-21",
-   25960.12
-  ],
-  [
-   "2026-12-22",
-   37071.22
-  ],
-  [
-   "2026-12-23",
-   27246.57
+   "Revelo: salarios en América Latina",
+   "Revelo: salaries in Latin America",
+   "https://www.revelo.com/salaries/data-engineer-salary"
   ]
  ],
  "text": {
   "en": {
    "skip": "Skip to content",
-   "title": "Bad data does not reach your reports",
+   "title": "Know every morning if you can trust your reports",
    "brand": "Data accelerator for Snowflake",
    "lang": "Language",
    "nav": [
@@ -312,162 +155,306 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
      "Demo"
     ],
     [
-     "compra",
-     "What you buy"
+     "comparar",
+     "Compare"
     ],
     [
-     "cambia",
-     "What changes"
+     "ahorro",
+     "Savings"
+    ],
+    [
+     "instalar",
+     "Installation"
+    ],
+    [
+     "ingenieros",
+     "For engineers"
     ],
     [
      "pruebas",
      "Proof"
-    ],
-    [
-     "empezar",
-     "How to start"
     ]
    ],
    "hero": {
-    "h": "Bad data does not reach your reports",
-    "p": "We install a system in your Snowflake account that brings in your company's data every day, checks each file before it gets in, and tells you what to correct when something is wrong.",
-    "cta": "See what you get",
-    "note": "Tested on Snowflake on 24 December 2026, with sample data."
+    "h": "Know every morning if you can trust your reports",
+    "p": "We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page.",
+    "cta": "See the demo",
+    "cta2": "Work out the savings",
+    "cap": "The panel for directors, with sample data. Open it in full.",
+    "alt": "Panel that answers: Yes, every source is up to date"
    },
    "demo": {
-    "h": "Demo: a file arrives with a negative amount",
-    "hint": "Choose a step",
-    "steps": [
+    "h": "Demo: the same problem, without the system and with it",
+    "p": "Choose what goes wrong. The bars are the sales of each day in the report.",
+    "tabs": [
+     "A negative amount arrives",
+     "The file arrives twice",
+     "The file does not arrive"
+    ],
+    "without": "No control",
+    "with": "With the system",
+    "fix": [
+     "Correct line 6 and load",
+     "",
+     "It arrived: load it"
+    ],
+    "again": "Start again",
+    "bad": [
      [
-      "6 December",
-      "144 rows",
-      "Loaded"
+      "Sales of 7 December",
+      25229,
+      "126 USD are missing. The figure looks normal and nobody notices."
      ],
      [
-      "7 December",
-      "141 rows",
-      "Loaded"
+      "Sales of 8 December",
+      66709,
+      "Twice the real figure. Someone celebrates before checking."
      ],
      [
-      "8 December, with an error",
-      "154 rows",
-      "Rejected"
-     ],
-     [
-      "8 December, corrected",
-      "154 rows",
-      "Loaded"
+      "Sales of 8 December",
+      0,
+      "The report is empty. Someone asks in the middle of the morning."
      ]
     ],
-    "total": "Rows in Snowflake",
-    "cols": [
-     "Order",
-     "Store",
-     "Items",
-     "Amount (USD)"
+    "good": [
+     [
+      "File stopped",
+      null,
+      "1 of 154 rows breaks the rule for the amount, the first in line 6. No row got in."
+     ],
+     [
+      "Sales of 8 December",
+      33354,
+      "The second file is recognised as a repeat. It adds nothing."
+     ],
+     [
+      "Alert sent",
+      null,
+      "The orders of 8 December are missing. The team knows before whoever reads the report."
+     ]
     ],
-    "msg": [
-     "The file follows the rules. Its 144 rows are loaded.",
-     "The file follows the rules. Its 141 rows are loaded.",
-     "The file was not loaded. Amount column: 1 of 154 rows breaks the rule, the first in line 6.",
-     "Someone corrected line 6. The 154 rows are loaded, only once."
+    "done": [
+     [
+      "Sales of 7 December",
+      25355,
+      "Corrected and loaded only once. The figure is the real one."
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "Sales of 8 December",
+      33354,
+      "The missing day is now in the report."
+     ]
     ],
-    "after": [
-     "There were 473 before.",
-     "All is well.",
-     "Not one row got in. The reports are still right.",
-     "The reports now include 8 December."
-    ],
-    "more": "and another",
-    "rows": "rows",
-    "src": "A replay of a real load on Snowflake, with sample data. The message is shortened."
+    "src": "The rejection, the correction and the repeat ran on Snowflake with sample data. The alert for a missing file was tested on the local engine. The figures under “No control” are calculated from the same files."
    },
-   "buy": {
-    "h": "What you buy: the system, installed and working",
-    "p": "It is not a study or one more monthly licence. At the end, your team has this working in its own accounts.",
-    "flow": [
-     "Your systems",
-     "Check",
-     "Snowflake",
-     "Your reports"
-    ],
-    "flowText": [
-     "Files, databases, APIs and cloud storage",
-     "Each file is checked before it gets in",
-     "The data, in order and with its history",
-     "Tables ready for Power BI, Excel or another tool"
-    ],
-    "reject": "If something is wrong, it stays out and you are told",
+   "why": {
+    "h": "Why buy it",
+    "stat": "74%",
+    "statP": "of data professionals say the business finds the errors first, all or most of the time.",
+    "statS": "Survey of 200 professionals, Wakefield and Monte Carlo, 2023",
     "items": [
      [
-      "Your data arrives by itself",
-      "Each source has its schedule. If a day is missing, the system says so."
+      "You decide with correct figures",
+      "Bad data stays out before it reaches the report, and you know what to correct."
      ],
      [
-      "A filter that you define",
-      "For example: no negative amount, no order without a customer, no repeated order."
+      "Your team stops putting out fires",
+      "Loading, checking, alerting and repeating a lost day are already done."
      ],
      [
-      "A place to try changes",
-      "Everything is tested in two copies before it touches what the company uses. A person gives the go-ahead."
+      "No extra licence",
+      "You pay to install it. There is no fee per row, per table or per user."
      ],
      [
-      "A record of everything",
-      "What was loaded, when, under which rules, and who approved the last change."
-     ],
-     [
-      "A way back",
-      "If a change goes wrong, the previous version is installed again and the data stays."
-     ],
-     [
-      "It is yours",
-      "It runs in your accounts and your data does not leave them. You receive the code under the Apache 2.0 licence."
+      "You keep everything",
+      "It runs in your accounts, with the code in your hands. If you stop needing us, it keeps running."
      ]
     ]
    },
-   "change": {
-    "h": "What changes on a normal day",
+   "cmp": {
+    "h": "Compared with building it or renting tools",
     "head": [
-     "When…",
-     "Today, by hand",
-     "With the system"
+     "",
+     "Build it yourself",
+     "Rent several tools",
+     "This system"
     ],
     "rows": [
      [
-      "A file arrives with errors",
-      "Someone finds out in a report, days later",
-      "It is stopped before it gets in, with the line of the error"
+      "What you get",
+      "What your team finds time to build",
+      "Loading, monitoring and transformation, each from one vendor",
+      "Everything together, installed and tested in your account"
      ],
      [
-      "A file does not arrive",
-      "Someone asks why the report is empty",
-      "You are told which source and which day are missing"
+      "What it costs",
+      "Six months of one person are about 33,000 USD, and then it must be maintained",
+      "Per year, the median is 48,261 USD for Fivetran and 53,688 for Monte Carlo. dbt starts at 100 USD per user per month",
+      "The installation, with the price in writing before we start. Support is optional"
      ],
      [
-      "A load is repeated",
-      "Sales may be counted twice",
-      "Each day is loaded only once"
+      "If your data grows",
+      "More maintenance",
+      "The fee usually rises: you pay by rows, tables or users",
+      "You spend more on Snowflake and the server, not on a licence"
      ],
      [
-      "Someone asks for a new source",
-      "Almost all of it is programmed from zero",
-      "It is described in a few short files, always in the same format"
+      "If bad data arrives",
+      "It depends on what was programmed",
+      "Monitoring usually warns when the data is already loaded",
+      "It stays out, and you are told the line"
      ],
      [
-      "An auditor asks who changed what",
-      "Someone searches e-mails",
-      "It is in the history"
+      "If you stop paying",
+      "It goes on, while someone understands it",
+      "It stops",
+      "It keeps running"
      ],
      [
-      "A customer asks you to erase their data",
-      "Someone searches table by table",
-      "One command removes it and checks every table. Snowflake's recovery copies expire by themselves within days"
+      "When it is the better choice",
+      "You have a team with time and a very particular need",
+      "You need dozens of ready connectors, or a large vendor behind you",
+      "You want checked data without building it or adding fees"
+     ]
+    ],
+    "note": "Do you already pay for a loading tool? You can keep it: the system watches the data it brings. Fivetran and Monte Carlo: what their customers pay according to Vendr, many of them medium or large companies; a small company may pay much less. The six months are our own calculation with a salary of 66,000 USD a year."
+   },
+   "roi": {
+    "h": "Work out the savings with your numbers",
+    "p": "Change any figure. The result is approximate: it is not a promise, or the result of a client.",
+    "f": [
+     [
+      "People who work with data",
+      "Example: a small team"
+     ],
+     [
+      "Cost of each one per year (USD)",
+      "Median in Latin America, according to Revelo"
+     ],
+     [
+      "Time spent loading and repairing data (%)",
+      "44% in the survey by Wakefield and Fivetran"
+     ],
+     [
+      "Part of that work that is avoided (%)",
+      "Our assumption. The pilot measures it"
+     ],
+     [
+      "Installation, only once (USD)",
+      "Example figure, not our price"
+     ],
+     [
+      "Snowflake, server and support per year (USD)",
+      "Example figure"
+     ]
+    ],
+    "out": [
+     "Work avoided per year",
+     "The investment is recovered in",
+     "Net gain in three years",
+     "Return in three years"
+    ],
+    "months": "months",
+    "never": "Not recovered",
+    "even": "To lose no money in three years, it is enough to avoid {n}% of that work.",
+    "no": "With these numbers it does not suit you. Better to know now.",
+    "how": "How it is calculated",
+    "howP": "Work avoided = people × cost × time × part avoided. The yearly spending is taken from it, and what is left pays the installation. Decisions made with bad data are not counted, because nobody can put a serious price on them."
+   },
+   "inst": {
+    "h": "How it is installed",
+    "p": "The technical part is short. What takes time is getting access and agreeing on the rules, so it starts with one source.",
+    "head": [
+     "Step",
+     "Who",
+     "What is done"
+    ],
+    "rows": [
+     [
+      "Choose the source and its rules",
+      "You and us",
+      "Which columns it brings, when it must be there, and what would make it useless"
+     ],
+     [
+      "Prepare Snowflake",
+      "Your administrator, with us",
+      "Its own permissions and the spending limit you agree on. They read the file before running it. It took 19 seconds in our test"
+     ],
+     [
+      "Install the test copy",
+      "Us",
+      "Tables, checks and a report. It took 96 seconds in our test"
+     ],
+     [
+      "Start the schedule",
+      "Your systems team, with us",
+      "Airflow on a server with Docker, on Kubernetes, or the one you already have"
+     ],
+     [
+      "Try it with a bad file",
+      "You",
+      "You see it stopped, correct it and approve the step to production"
+     ],
+     [
+      "Hand it over",
+      "Your team",
+      "They do eight tasks alone: add a column, pause a source, go back to the previous version and five more"
+     ]
+    ],
+    "needH": "What you need",
+    "need": [
+     "A Snowflake account and its administrator",
+     "Access to the first source",
+     "A small server, or Airflow if you already use it",
+     "One person who knows SQL and Git"
+    ],
+    "notH": "What is not touched",
+    "not": [
+     "The tables and permissions you already have",
+     "Your reports and the tool where you see them",
+     "The loads that work today, until you decide"
+    ]
+   },
+   "eng": {
+    "h": "For engineers: you describe it, you do not program it",
+    "p": "A source is a few text files in Git. The tables, the schedule, the checks and the alerts come from them.",
+    "code": "The real rules of the demo",
+    "run": "Try it on your laptop, without a Snowflake account",
+    "items": [
+     [
+      "Tools you already know",
+      "Snowflake, Airflow and dbt, unmodified. The SQL of the reports is normal dbt."
+     ],
+     [
+      "Each change shows its effect",
+      "Before you approve it, you see which tables it changes and what it could break."
+     ],
+     [
+      "Repeating is safe",
+      "A day is loaded once. Running it again does not duplicate rows."
+     ],
+     [
+      "Going back is one command",
+      "The previous version is installed again, and the data stays."
+     ],
+     [
+      "Several kinds of source",
+      "Files, cloud storage, databases and APIs. For the rest, an adapter in Python."
+     ],
+     [
+      "More than 700 automatic tests",
+      "They run on each change, before it is installed."
      ]
     ]
    },
    "proof": {
     "h": "Proof: real screens and real numbers",
-    "p": "All of this ran in a Snowflake account on 24 December 2026, with sample sales.",
+    "p": "It ran in a Snowflake account on 24 December 2026, with sample sales.",
     "nums": [
      [
       "3,104 of 3,104",
@@ -482,90 +469,61 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
       "failures while loading 23 days of sales in production"
      ],
      [
-      "Under 4",
-      "Snowflake credits spent in the whole test"
+      "0.03",
+      "Snowflake credits to load one day of a small source"
      ]
     ],
-    "chart": "The final report: net sales per day in production",
-    "chartNote": "Sample data, read from the report's table in Snowflake. In USD, from 1 to 23 December. The highest day was the 22nd, with 37,071.",
     "shots": [
      [
       "panel",
-      "The sources, on one screen",
-      "Each bar is a load. Green: it got in. Red: it failed or was rejected. There are failures here because we caused them to test it. The screens are in Spanish."
-     ],
-     [
-      "rejected",
-      "The bad file and its correction",
-      "The second to last bar is the file with the negative amount. The last one is the same file, corrected."
+      "What the technical team sees",
+      "Each bar is a load. Green: it got in. Red: it failed or was rejected. We caused the failures to test it. The screen is in Spanish."
      ],
      [
       "prod",
       "Production, without failures",
-      "The last ten loads of the 23 days, of about 22 seconds each."
+      "The last ten loads, of about 22 seconds each."
      ]
     ],
-    "limH": "What you cannot see yet",
+    "limH": "What is not proven yet",
     "lim": [
      "No client uses it in production: yours would be one of the first.",
      "It has not been tested with large volumes or for weeks in a row.",
      "Chat alerts were tested outside Snowflake.",
      "Nobody independent has reviewed it."
     ],
-    "limEnd": "That is why it starts with a small pilot, on one source of yours."
-   },
-   "start": {
-    "h": "How to start: one source, not a huge project",
-    "steps": [
-     [
-      "Diagnosis",
-      "We look at your sources and choose the one that gives you most trouble."
-     ],
-     [
-      "Pilot",
-      "That source works in your account, with your rules and one report."
-     ],
-     [
-      "Installation",
-      "The other sources are added and your team learns to run it."
-     ],
-     [
-      "Support",
-      "Help, updates and new sources."
-     ]
-    ],
-    "ok": "The pilot succeeds if your source loads by itself, rejects a bad file, and the report matches the origin.",
-    "fitH": "It suits you if…",
-    "fit": [
-     "you use Snowflake or have decided to",
-     "you have many sources, or loads that often fail",
-     "you must show where each figure comes from"
-    ],
-    "noH": "It does not suit you if…",
-    "no": [
-     "you have two or three files a month",
-     "you need the data within seconds",
-     "you do not want to use Snowflake"
-    ]
+    "limEnd": "That is why it starts with a pilot: one source, in your account, with a result that you check."
    },
    "faq": {
-    "h": "Common questions",
+    "h": "What a director would ask",
     "items": [
      [
-      "Do I have to change what I use today?",
-      "No. If another tool already loads your data, it can stay: the system watches that it arrives on time. Your reports stay in the tool you know."
+      "You have no clients. Why take the risk?",
+      "Because you risk one source, not your company. The pilot succeeds only if that source loads by itself, rejects a bad file, and the report matches the origin. If not, you keep what you had."
+     ],
+     [
+      "Does it suit my company?",
+      "Yes, if you use Snowflake or will use it, have several sources, and care where each figure comes from. No, if you receive two files a month, need the data within seconds, or do not want Snowflake."
      ],
      [
       "What do I pay besides the service?",
-      "Snowflake, and the server that runs the scheduler of the loads (Apache Airflow). You pay them directly. In the test, loading one day of a small source and rebuilding its report used about 0.03 credits; the pilot measures it with your data."
+      "Snowflake and the server of the schedule, directly to their vendors. The system sets a spending limit in Snowflake, and the pilot measures the cost with your data."
      ],
      [
       "Who runs it afterwards?",
-      "Your data team. Someone must know SQL and Git. Monthly support is optional."
+      "Your data team. Someone must know SQL and Git. Support is optional."
      ],
      [
-      "What if I stop working with you?",
-      "It keeps running. It is in your accounts and you have the code."
+      "What if we stop working together?",
+      "It keeps running. It is in your accounts and you have the code under the Apache 2.0 licence."
+     ],
+     [
+      "We already test with dbt. What does it add?",
+      "Those tests usually run when the data is already loaded. Here the file is checked before, and you also get a schedule, alerts, permissions, approval and a way back."
+     ],
+     [
+      "Does my data leave my company?",
+      "No. It stays in your accounts. The alerts and the panel show names and counts, not the content."
      ]
     ]
    },
@@ -573,10 +531,11 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
     "h": "Which source gives you most trouble today?",
     "p": "We start with that one. Bring a sample file and we show you how it is checked."
    },
-   "foot": "Snowflake, Apache Airflow, dbt, Power BI and Excel are trademarks of their owners. This product is not affiliated with them."
+   "srcH": "Sources, consulted in December 2026",
+   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo and Kubernetes are trademarks of their owners. This product is not affiliated with them."
   },
   "es": {
-   "skip": "Saltar al contenido", "title": "Los datos malos no llegan a sus informes",
+   "skip": "Saltar al contenido", "title": "Sepa cada mañana si puede fiarse de sus informes",
    "brand": "Acelerador de datos para Snowflake",
    "lang": "Idioma",
    "nav": [
@@ -585,162 +544,306 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
      "Demo"
     ],
     [
-     "compra",
-     "Qué compra"
+     "comparar",
+     "Comparar"
     ],
     [
-     "cambia",
-     "Qué cambia"
+     "ahorro",
+     "Ahorro"
+    ],
+    [
+     "instalar",
+     "Instalación"
+    ],
+    [
+     "ingenieros",
+     "Para ingenieros"
     ],
     [
      "pruebas",
      "Pruebas"
-    ],
-    [
-     "empezar",
-     "Cómo empezar"
     ]
    ],
    "hero": {
-    "h": "Los datos malos no llegan a sus informes",
-    "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa cada día, revisa cada archivo antes de dejarlo entrar y le dice qué corregir cuando algo está mal.",
-    "cta": "Ver qué recibe",
-    "note": "Probado en Snowflake el 24 de diciembre de 2026, con datos de ejemplo."
+    "h": "Sepa cada mañana si puede fiarse de sus informes",
+    "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa, detiene los que están mal y se lo dice en una página.",
+    "cta": "Ver la demo",
+    "cta2": "Calcular el ahorro",
+    "cap": "El panel para dirección, con datos de ejemplo. Ábralo completo.",
+    "alt": "Panel que responde: Sí, todas las fuentes están al día"
    },
    "demo": {
-    "h": "Demo: llega un archivo con un importe negativo",
-    "hint": "Elija un paso",
-    "steps": [
+    "h": "Demo: el mismo problema, sin el sistema y con él",
+    "p": "Elija qué sale mal. Las barras son las ventas de cada día en el informe.",
+    "tabs": [
+     "Llega un importe negativo",
+     "El archivo llega dos veces",
+     "El archivo no llega"
+    ],
+    "without": "Sin control",
+    "with": "Con el sistema",
+    "fix": [
+     "Corregir la línea 6 y cargar",
+     "",
+     "Ya llegó: cargar"
+    ],
+    "again": "Repetir",
+    "bad": [
      [
-      "6 de diciembre",
-      "144 filas",
-      "Entra"
+      "Ventas del 7 de diciembre",
+      25229,
+      "Faltan 126 USD. La cifra parece normal y nadie lo nota."
      ],
      [
-      "7 de diciembre",
-      "141 filas",
-      "Entra"
+      "Ventas del 8 de diciembre",
+      66709,
+      "El doble de lo real. Alguien lo celebra antes de comprobarlo."
      ],
      [
-      "8 de diciembre, con un error",
-      "154 filas",
-      "Rechazado"
-     ],
-     [
-      "8 de diciembre, corregido",
-      "154 filas",
-      "Entra"
+      "Ventas del 8 de diciembre",
+      0,
+      "El informe sale vacío. Alguien pregunta a media mañana."
      ]
     ],
-    "total": "Filas en Snowflake",
-    "cols": [
-     "Pedido",
-     "Tienda",
-     "Artículos",
-     "Importe (USD)"
+    "good": [
+     [
+      "Archivo detenido",
+      null,
+      "1 de 154 filas incumple la regla del importe, la primera en la línea 6. No entró ninguna."
+     ],
+     [
+      "Ventas del 8 de diciembre",
+      33354,
+      "El segundo archivo se reconoce como repetido. No suma nada."
+     ],
+     [
+      "Aviso enviado",
+      null,
+      "Falta la fuente de pedidos del 8 de diciembre. El equipo lo sabe antes que quien lee el informe."
+     ]
     ],
-    "msg": [
-     "El archivo cumple las reglas. Entran sus 144 filas.",
-     "El archivo cumple las reglas. Entran sus 141 filas.",
-     "El archivo no se cargó. Columna del importe: 1 de 154 filas incumple la regla, la primera en la línea 6.",
-     "Alguien corrigió la línea 6. Entran las 154 filas, una sola vez."
+    "done": [
+     [
+      "Ventas del 7 de diciembre",
+      25355,
+      "Corregido y cargado una sola vez. La cifra es la real."
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "Ventas del 8 de diciembre",
+      33354,
+      "El día que faltaba ya está en el informe."
+     ]
     ],
-    "after": [
-     "Antes había 473.",
-     "Todo sigue bien.",
-     "No entró ni una fila. Los informes siguen correctos.",
-     "Los informes ya incluyen el día 8."
-    ],
-    "more": "y otras",
-    "rows": "filas",
-    "src": "Repetición de una carga real en Snowflake, con datos de ejemplo. El mensaje original está en inglés."
+    "src": "El rechazo, la corrección y la repetición se ejecutaron en Snowflake con datos de ejemplo. El aviso por falta de un archivo se probó en el motor local. Las cifras de «Sin control» son un cálculo con esos mismos archivos."
    },
-   "buy": {
-    "h": "Qué compra: el sistema instalado y funcionando",
-    "p": "No es un estudio ni otra licencia mensual. Al terminar, su equipo tiene esto trabajando en sus propias cuentas.",
-    "flow": [
-     "Sus sistemas",
-     "Revisión",
-     "Snowflake",
-     "Sus informes"
-    ],
-    "flowText": [
-     "Archivos, bases de datos, APIs y almacenamiento en la nube",
-     "Cada archivo se comprueba antes de entrar",
-     "Los datos, ordenados y con historial",
-     "Tablas listas para Power BI, Excel u otra herramienta"
-    ],
-    "reject": "Si algo está mal, no entra y se avisa",
+   "why": {
+    "h": "Por qué comprarlo",
+    "stat": "74 %",
+    "statP": "de los profesionales de datos dice que los errores los descubre primero el negocio, siempre o casi siempre.",
+    "statS": "Encuesta a 200 profesionales, de Wakefield y Monte Carlo, 2023",
     "items": [
      [
-      "Sus datos llegan solos",
-      "Cada fuente tiene su horario. Si un día falta, el sistema avisa."
+      "Decide con cifras correctas",
+      "El dato malo se queda fuera antes de llegar al informe, y sabe qué corregir."
      ],
      [
-      "Un filtro que usted define",
-      "Por ejemplo: ningún importe negativo, ningún pedido sin cliente, ningún pedido repetido."
+      "Su equipo deja de apagar fuegos",
+      "Cargar, revisar, avisar y repetir un día perdido ya viene hecho."
      ],
      [
-      "Un lugar para probar los cambios",
-      "Todo se prueba en dos copias antes de tocar lo que usa la empresa. Una persona da el visto bueno."
+      "No suma otra licencia",
+      "Paga por instalarlo. No hay cuota por fila, por tabla ni por usuario."
      ],
      [
-      "Un registro de todo",
-      "Qué se cargó, cuándo, con qué reglas y quién aprobó el último cambio."
-     ],
-     [
-      "Un botón de volver atrás",
-      "Si un cambio sale mal, se instala de nuevo la versión anterior y los datos se conservan."
-     ],
-     [
-      "Es suyo",
-      "Funciona en sus cuentas y sus datos no salen de ellas. Recibe el código con licencia Apache 2.0."
+      "Se queda con todo",
+      "Funciona en sus cuentas, con el código en sus manos. Si mañana no nos necesita, sigue funcionando."
      ]
     ]
    },
-   "change": {
-    "h": "Qué cambia en un día normal",
+   "cmp": {
+    "h": "Comparado con hacerlo usted o alquilar herramientas",
     "head": [
-     "Cuando…",
-     "Hoy, a mano",
-     "Con el sistema"
+     "",
+     "Hacerlo usted",
+     "Alquilar varias herramientas",
+     "Este sistema"
     ],
     "rows": [
      [
-      "Llega un archivo con errores",
-      "Alguien lo descubre en un informe, días después",
-      "Se detiene antes de entrar y dice en qué línea está el error"
+      "Qué recibe",
+      "Lo que su equipo alcance a construir",
+      "Carga, vigilancia y transformación, cada una de un proveedor",
+      "Todo junto, instalado y probado en su cuenta"
      ],
      [
-      "Un archivo no llega",
-      "Alguien pregunta por qué el informe está vacío",
-      "Llega un aviso con la fuente y el día que falta"
+      "Qué cuesta",
+      "Seis meses de una persona son unos 33.000 USD, y después hay que mantenerlo",
+      "Al año, la mediana es de 48.261 USD en Fivetran y 53.688 en Monte Carlo. dbt cuesta desde 100 USD por usuario al mes",
+      "La instalación, con el precio por escrito antes de empezar. El soporte es opcional"
      ],
      [
-      "Una carga se repite",
-      "Las ventas pueden salir dobles",
-      "Cada día se carga una sola vez"
+      "Si sus datos crecen",
+      "Más mantenimiento",
+      "Suele subir la cuota: se cobra por filas, tablas o usuarios",
+      "Sube lo que gasta en Snowflake y en el servidor, no una licencia"
      ],
      [
-      "Piden una fuente nueva",
-      "Se programa casi todo desde cero",
-      "Se describe en unos archivos cortos, siempre con el mismo formato"
+      "Si llega un dato malo",
+      "Depende de lo que haya programado",
+      "La vigilancia suele avisar cuando el dato ya está cargado",
+      "No entra, y le dice en qué línea está"
      ],
      [
-      "Un auditor pregunta quién cambió qué",
-      "Se busca en correos",
-      "Está en el historial"
+      "Si deja de pagar",
+      "Sigue, mientras alguien lo entienda",
+      "Se detiene",
+      "Sigue funcionando"
      ],
      [
-      "Un cliente pide borrar sus datos",
-      "Se busca tabla por tabla",
-      "Un comando lo quita y revisa todas las tablas. Las copias de recuperación de Snowflake caducan solas en unos días"
+      "Cuándo es mejor opción",
+      "Tiene un equipo con tiempo y una necesidad muy particular",
+      "Necesita decenas de conectores listos o el respaldo de un proveedor grande",
+      "Quiere datos revisados sin construirlo ni sumar cuotas"
+     ]
+    ],
+    "note": "¿Ya paga una herramienta de carga? Puede conservarla: el sistema vigila los datos que ella trae. Fivetran y Monte Carlo: lo que pagan sus clientes según Vendr, muchos de ellos empresas medianas o grandes; una empresa pequeña puede pagar bastante menos. Los seis meses son un cálculo nuestro con un salario de 66.000 USD al año."
+   },
+   "roi": {
+    "h": "Calcule el ahorro con sus números",
+    "p": "Cambie cualquier cifra. El resultado es aproximado: no es una promesa ni el resultado de un cliente.",
+    "f": [
+     [
+      "Personas que trabajan con datos",
+      "Ejemplo: un equipo pequeño"
+     ],
+     [
+      "Costo de cada una al año (USD)",
+      "Mediana en América Latina, según Revelo"
+     ],
+     [
+      "Tiempo dedicado a cargar y arreglar datos (%)",
+      "44 % en la encuesta de Wakefield y Fivetran"
+     ],
+     [
+      "Parte de ese trabajo que se evita (%)",
+      "Supuesto nuestro. El piloto lo mide"
+     ],
+     [
+      "Instalación, una sola vez (USD)",
+      "Cifra de ejemplo, no es nuestro precio"
+     ],
+     [
+      "Snowflake, servidor y soporte al año (USD)",
+      "Cifra de ejemplo"
+     ]
+    ],
+    "out": [
+     "Trabajo evitado al año",
+     "Recupera la inversión en",
+     "Ganancia neta en tres años",
+     "Retorno en tres años"
+    ],
+    "months": "meses",
+    "never": "No se recupera",
+    "even": "Para no perder dinero en tres años basta con evitar el {n} % de ese trabajo.",
+    "no": "Con estos números no le conviene. Mejor saberlo ahora.",
+    "how": "Cómo se calcula",
+    "howP": "Trabajo evitado = personas × costo × tiempo × parte evitada. A eso se le resta el gasto anual; con lo que queda se paga la instalación. No se cuentan las decisiones tomadas con un dato malo, porque nadie puede ponerles un precio serio."
+   },
+   "inst": {
+    "h": "Cómo se instala",
+    "p": "La parte técnica es corta. Lo que lleva tiempo es conseguir los accesos y acordar las reglas, y por eso se empieza con una sola fuente.",
+    "head": [
+     "Paso",
+     "Quién",
+     "Qué queda hecho"
+    ],
+    "rows": [
+     [
+      "Elegir la fuente y sus reglas",
+      "Usted y nosotros",
+      "Qué columnas trae, a qué hora debe estar y qué la haría inservible"
+     ],
+     [
+      "Preparar Snowflake",
+      "Su administrador, con nosotros",
+      "Permisos propios y el límite de gasto que acuerden. Lee el archivo antes de ejecutarlo. Tardó 19 segundos en nuestra prueba"
+     ],
+     [
+      "Instalar la copia de pruebas",
+      "Nosotros",
+      "Tablas, controles e informe. Tardó 96 segundos en nuestra prueba"
+     ],
+     [
+      "Poner en marcha el horario",
+      "Su equipo de sistemas, con nosotros",
+      "Airflow en un servidor con Docker, en Kubernetes o en el que ya tenga"
+     ],
+     [
+      "Probar con un archivo malo",
+      "Usted",
+      "Ve cómo se detiene, lo corrige y aprueba el paso a producción"
+     ],
+     [
+      "Entregar",
+      "Su equipo",
+      "Hace solo ocho tareas: añadir una columna, pausar una fuente, volver a la versión anterior y otras cinco"
+     ]
+    ],
+    "needH": "Qué necesita",
+    "need": [
+     "Una cuenta de Snowflake y a su administrador",
+     "Acceso a la primera fuente",
+     "Un servidor pequeño, o Airflow si ya lo usa",
+     "Una persona que sepa SQL y Git"
+    ],
+    "notH": "Qué no se toca",
+    "not": [
+     "Las tablas y permisos que ya existen",
+     "Sus informes y la herramienta donde los ve",
+     "Las cargas que hoy funcionan, hasta que usted decida"
+    ]
+   },
+   "eng": {
+    "h": "Para ingenieros: se describe, no se programa",
+    "p": "Una fuente son unos pocos archivos de texto en Git. De ahí salen las tablas, el horario, los controles y los avisos.",
+    "code": "Las reglas reales de la demo",
+    "run": "Pruébelo en su portátil, sin cuenta de Snowflake",
+    "items": [
+     [
+      "Herramientas que ya conoce",
+      "Snowflake, Airflow y dbt sin modificar. El SQL de los informes es dbt normal."
+     ],
+     [
+      "Cada cambio enseña su efecto",
+      "Antes de aprobarlo se ve qué tablas cambia y qué podría romper."
+     ],
+     [
+      "Repetir es seguro",
+      "Un día se carga una vez. Volver a ejecutarlo no duplica filas."
+     ],
+     [
+      "Volver atrás es un comando",
+      "Se instala otra vez la versión anterior, y los datos se conservan."
+     ],
+     [
+      "Fuentes de varios tipos",
+      "Archivos, almacenamiento en la nube, bases de datos y APIs. Para lo demás, un adaptador en Python."
+     ],
+     [
+      "Más de 700 pruebas automáticas",
+      "Se ejecutan en cada cambio, antes de instalarlo."
      ]
     ]
    },
    "proof": {
     "h": "Pruebas: pantallas y números reales",
-    "p": "Todo esto se ejecutó en una cuenta de Snowflake el 24 de diciembre de 2026, con ventas de ejemplo.",
+    "p": "Se ejecutó en una cuenta de Snowflake el 24 de diciembre de 2026, con ventas de ejemplo.",
     "nums": [
      [
       "3.104 de 3.104",
@@ -755,90 +858,61 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
       "fallos al cargar 23 días de ventas en producción"
      ],
      [
-      "Menos de 4",
-      "créditos de Snowflake gastados en toda la prueba"
+      "0,03",
+      "créditos de Snowflake por cargar un día de una fuente pequeña"
      ]
     ],
-    "chart": "El informe final: ventas netas por día en producción",
-    "chartNote": "Datos de ejemplo, leídos de la tabla del informe en Snowflake. En USD, del 1 al 23 de diciembre. El día más alto fue el 22, con 37.071.",
     "shots": [
      [
       "panel",
-      "Las fuentes, en una sola pantalla",
-      "Cada barra es una carga. Verde: entró. Rojo: falló o se rechazó. Aquí hay fallos porque los provocamos para probarlo."
-     ],
-     [
-      "rejected",
-      "El archivo malo y su corrección",
-      "La penúltima barra es el archivo con el importe negativo. La última es el mismo archivo, corregido."
+      "Lo que ve el equipo técnico",
+      "Cada barra es una carga. Verde: entró. Rojo: falló o se rechazó. Los fallos los provocamos para probarlo."
      ],
      [
       "prod",
       "Producción, sin fallos",
-      "Las últimas diez cargas de los 23 días, de unos 22 segundos cada una."
+      "Las últimas diez cargas, de unos 22 segundos cada una."
      ]
     ],
-    "limH": "Lo que todavía no puede ver",
+    "limH": "Lo que todavía no está demostrado",
     "lim": [
      "No hay clientes usándolo en producción: el suyo sería de los primeros.",
      "No se ha probado con volúmenes grandes ni durante semanas seguidas.",
      "Los avisos por chat se probaron fuera de Snowflake.",
      "Nadie independiente lo ha revisado."
     ],
-    "limEnd": "Por eso se empieza con un piloto pequeño, sobre una sola fuente suya."
-   },
-   "start": {
-    "h": "Cómo empezar: una fuente, no un proyecto enorme",
-    "steps": [
-     [
-      "Diagnóstico",
-      "Vemos sus fuentes y elegimos la que más problemas le da."
-     ],
-     [
-      "Piloto",
-      "Esa fuente funciona en su cuenta, con sus reglas y un informe."
-     ],
-     [
-      "Instalación",
-      "Se suman las demás fuentes y su equipo aprende a manejarlo."
-     ],
-     [
-      "Soporte",
-      "Ayuda, actualizaciones y fuentes nuevas."
-     ]
-    ],
-    "ok": "El piloto termina bien si su fuente carga sola, rechaza un archivo malo y el informe coincide con el origen.",
-    "fitH": "Le conviene si…",
-    "fit": [
-     "usa Snowflake o ya decidió usarlo",
-     "tiene muchas fuentes o las cargas le fallan a menudo",
-     "necesita demostrar de dónde sale cada cifra"
-    ],
-    "noH": "No le conviene si…",
-    "no": [
-     "tiene dos o tres archivos al mes",
-     "necesita los datos en segundos",
-     "no quiere usar Snowflake"
-    ]
+    "limEnd": "Por eso se empieza con un piloto: una fuente, en su cuenta, con un resultado que usted comprueba."
    },
    "faq": {
-    "h": "Preguntas habituales",
+    "h": "Lo que preguntaría un director",
     "items": [
      [
-      "¿Tengo que cambiar lo que ya uso?",
-      "No. Si otra herramienta ya carga sus datos, puede seguir: el sistema vigila que lleguen a tiempo. Sus informes siguen en la herramienta de siempre."
+      "No tienen clientes. ¿Por qué arriesgarme?",
+      "Porque arriesga una fuente, no su empresa. El piloto termina bien solo si esa fuente carga sola, rechaza un archivo malo y el informe coincide con el origen. Si no, conserva lo que tenía."
      ],
      [
-      "¿Qué costos hay aparte del servicio?",
-      "Snowflake y el servidor donde corre el programador de cargas (Apache Airflow). Los paga usted directamente. En la prueba, cargar un día de una fuente pequeña y rehacer su informe gastó unos 0,03 créditos; con sus datos se mide en el piloto."
+      "¿Le conviene a mi empresa?",
+      "Sí, si usa Snowflake o va a usarlo, tiene varias fuentes y le importa de dónde sale cada cifra. No, si recibe dos archivos al mes, necesita los datos en segundos o no quiere Snowflake."
+     ],
+     [
+      "¿Qué pago además del servicio?",
+      "Snowflake y el servidor del horario, directamente a sus proveedores. El sistema pone un límite de gasto en Snowflake, y el piloto mide el costo con sus datos."
      ],
      [
       "¿Quién lo maneja después?",
-      "Su equipo de datos. Hace falta alguien que sepa SQL y Git. El soporte mensual es opcional."
+      "Su equipo de datos. Hace falta alguien que sepa SQL y Git. El soporte es opcional."
      ],
      [
-      "¿Y si dejo de contratarlos?",
-      "Sigue funcionando. Está en sus cuentas y usted tiene el código."
+      "¿Y si dejamos de trabajar juntos?",
+      "Sigue funcionando. Está en sus cuentas y tiene el código con licencia Apache 2.0."
+     ],
+     [
+      "Ya hacemos pruebas con dbt. ¿Qué añade?",
+      "Esas pruebas suelen correr cuando el dato ya está cargado. Aquí el archivo se revisa antes, y además tiene horario, avisos, permisos, aprobación y vuelta atrás."
+     ],
+     [
+      "¿Mis datos salen de mi empresa?",
+      "No. Se quedan en sus cuentas. Los avisos y el panel muestran nombres y cantidades, no el contenido."
      ]
     ]
    },
@@ -846,33 +920,46 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
     "h": "¿Qué fuente le da más problemas hoy?",
     "p": "Con esa empezamos. Traiga un archivo de ejemplo y le mostramos cómo se revisa."
    },
-   "foot": "Snowflake, Apache Airflow, dbt, Power BI y Excel son marcas de sus titulares. Este producto no está afiliado a ellos."
+   "srcH": "Fuentes, consultadas en diciembre de 2026",
+   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo y Kubernetes son marcas de sus titulares. Este producto no está afiliado a ellos."
   }
  }
 }
 </script>
 <script>
-{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let step=2,lang="en";
-try{lang=localStorage.getItem("lang")||""}catch(e){lang=""}
+{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let tab=0,fixed=false,lang="";const V=[...D.roi];
+try{lang=localStorage.getItem("lang")||""}catch(e){}
 if(!D.text[lang])lang=(navigator.language||"en").toLowerCase().startsWith("es")?"es":"en";
-const num=n=>lang==="es"?String(n):String(n);
-const demo=()=>{const t=D.text[lang].demo,no=step===2;
-$("steps").innerHTML=t.steps.map((s,i)=>`<li><button type="button" id="step${i}" aria-pressed="${i===step}" data-i="${i}"><span>${s[0]} · ${s[1]}</span><span class="tag${i===2?" no":""}">${s[2]}</span></button></li>`).join("");
-$("state").innerHTML=`<div><p class="small">${t.total}</p><p class="n">${num(D.totals[step])}</p><p class="small">${t.after[step]}</p></div><div><table><thead><tr>${t.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${D.files[step].map(r=>`<tr class="${r[3][0]==="-"?"x":""}">${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="small">… ${t.more} ${D.size[step]-5} ${t.rows}</p></div>`;
-$("msg").className="msg"+(no?" no":"");$("msg").textContent=t.msg[step]};
-const draw=()=>{const t=D.text[lang],m=Math.max(...D.days.map(d=>d[1])),ul=a=>`<ul class="l">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,lang==="es"?".":",");
+const ul=a=>`<ul class="l">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`,items=a=>`<div class="items">${a.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div>`;
+const table=(t,c)=>`<table class="cmp ${c}"><thead><tr>${t.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${t.head[i]}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const sec=(id,h,body)=>{$(id).innerHTML=`<div class="in"><h2>${h}</h2>${body}</div>`};
+const rep=(ok,name,m,vals,hot,extra)=>`<div class="rep${ok?" ok":""}"><h3>${name}</h3><div><div class="chart" aria-hidden="true">${vals.map((v,i)=>`<i class="${v===null?"gap":i===hot?"hot":""}" style="height:${v===null?50:v/66709*100}%"></i>`).join("")}</div><div class="lab" aria-hidden="true">${vals.map((v,i)=>`<span>${i+1}</span>`).join("")}</div></div><div class="what">${m[1]===null?`<p class="n">${m[0]}</p>`:`<p>${m[0]}</p><p class="n">${num(m[1])}</p>`}</div><p>${m[2]}</p>${extra||""}</div>`;
+const demo=()=>{const t=D.text[lang].demo,d=D.days;
+$("tabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="tab${i}" data-i="${i}" aria-pressed="${i===tab}">${x}</button>`).join("");
+const bad=[...d];if(tab===0)bad[6]=25229;if(tab===1)bad[7]=66709;if(tab===2)bad[7]=0;
+const wait=tab!==1&&!fixed,good=[...d];if(wait)good[7]=null;const m=fixed?t.done[tab]:t.good[tab];
+$("vs").innerHTML=rep(false,t.without,t.bad[tab],bad,tab===0?6:7)+rep(true,t.with,m,good,wait?-1:tab===0?6:7,tab===1?"":`<button type="button" class="fix" id="fix">${fixed?t.again:t.fix[tab]}</button>`)};
+const roi=()=>{const t=D.text[lang].roi,[p,c,h,a,once,year]=V,work=p*c*h/100,save=work*a/100,net=save-year,cost=once+3*year,gain=3*save-cost,even=work?Math.ceil(cost/3/work*100):0;
+const vals=[num(save)+" USD",net>0?num(Math.max(1,Math.ceil(once/net*12)))+" "+t.months:t.never,(gain<0?"−":"")+num(Math.abs(gain))+" USD",cost?(gain<0?"−":"")+num(Math.abs(gain/cost*100))+(lang==="es"?" %":"%"):"–"];
+$("res").innerHTML=t.out.map((o,i)=>`<p>${o}<b>${vals[i]}</b></p>`).join("")+`<p>${gain>0?t.even.replace("{n}",even):t.no}</p>`};
+const draw=()=>{const t=D.text[lang];
 document.documentElement.lang=lang;document.title=t.title;$("skip").textContent=t.skip;$("brand").textContent=t.brand;$("langs").setAttribute("aria-label",t.lang);
-$("nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
-for(const b of $("langs").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
-$("copy").innerHTML=`<h1>${t.hero.h}</h1><p class="lead">${t.hero.p}</p><a class="cta" href="#compra">${t.hero.cta}</a><p class="small">${t.hero.note}</p>`;
-$("demoH").textContent=t.demo.h;$("demoSrc").textContent=t.demo.src;$("steps").setAttribute("aria-label",t.demo.hint);
-$("compra").innerHTML=`<div class="in"><h2>${t.buy.h}</h2><p class="lead">${t.buy.p}</p><ol class="flow">${t.buy.flow.map((f,i)=>`<li class="${i===1?"key":""}"><h3>${f}</h3><p>${t.buy.flowText[i]}</p>${i===1?`<p class="rej">${t.buy.reject}</p>`:""}</li>`).join("")}</ol><div class="items">${t.buy.items.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div>`;
-$("cambia").innerHTML=`<div class="in"><h2>${t.change.h}</h2><table class="cmp"><thead><tr>${t.change.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${t.change.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${t.change.head[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const p=t.proof;$("pruebas").innerHTML=`<div class="in"><h2>${p.h}</h2><p class="lead">${p.p}</p><div class="nums">${p.nums.map(n=>`<p><b>${n[0]}</b>${n[1]}</p>`).join("")}</div><div class="shots">${p.shots.map(s=>`<figure><img src="img/${s[0]}.webp" alt="${s[1]}"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join("")}</div><div><h3>${p.chart}</h3><p class="small" style="margin:4px 0 20px">${p.chartNote}</p><div class="bars" role="img" aria-label="${p.chart}">${D.days.map(d=>`<i style="height:${d[1]/m*100}%" title="${d[0]}: ${Math.round(d[1])} USD"></i>`).join("")}</div><p class="axis"><span>1</span><span>12</span><span>23</span></p></div><div class="lim"><h3>${p.limH}</h3>${ul(p.lim)}<p><b>${p.limEnd}</b></p></div></div>`;
-const s=t.start;$("empezar").innerHTML=`<div class="in"><h2>${s.h}</h2><ol class="steps">${s.steps.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join("")}</ol><p class="lead">${s.ok}</p><div class="two"><div><h3>${s.fitH}</h3>${ul(s.fit)}</div><div><h3>${s.noH}</h3>${ul(s.no)}</div></div></div>`;
-$("faq").innerHTML=`<div class="in"><h2>${t.faq.h}</h2><div>${t.faq.items.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div></div>`;
-$("end").innerHTML=`<div class="in"><h2>${t.end.h}</h2><p class="lead">${t.end.p}</p></div>`;$("foot").textContent=t.foot;demo()};
-$("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;step=+b.dataset.i;demo();$("step"+step).focus()});
+$("nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");for(const b of $("langs").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
+const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="#ahorro">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a>`;
+$("demoH").textContent=t.demo.h;$("demoP").textContent=t.demo.p;$("demoSrc").textContent=t.demo.src;demo();
+const w=t.why;sec("comprar",w.h,`<div class="why"><p class="stat"><b>${w.stat}</b><span>${w.statP}</span><span class="small">${w.statS}</span></p>${items(w.items)}</div>`);
+sec("comparar",t.cmp.h,table(t.cmp,"four")+`<p class="small" style="max-width:95ch">${t.cmp.note}</p>`);
+const r=t.roi;sec("ahorro",r.h,`<p class="lead">${r.p}</p><div class="calc"><div class="fields">${r.f.map((f,i)=>`<label>${f[0]}<small>${f[1]}</small><input type="number" min="0" ${i===2||i===3?'max="100"':""} id="v${i}" data-i="${i}" value="${V[i]}" inputmode="numeric"></label>`).join("")}</div><div class="res" id="res" aria-live="polite"></div></div><details><summary>${r.how}</summary><p>${r.howP}</p></details>`);roi();
+const n=t.inst;sec("instalar",n.h,`<p class="lead">${n.p}</p>${table(n,"three")}<div class="two"><div><h3>${n.needH}</h3>${ul(n.need)}</div><div><h3>${n.notH}</h3>${ul(n.not)}</div></div>`);
+const g=t.eng;sec("ingenieros",g.h,`<p class="lead">${g.p}</p><div class="codes"><div><h3>${g.code}</h3><pre tabindex="0">${D.yaml}</pre></div><div><h3>${g.run}</h3><pre tabindex="0">${D.run}</pre></div></div>${items(g.items)}`);
+const p=t.proof;sec("pruebas",p.h,`<p class="lead">${p.p}</p><div class="nums">${p.nums.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join("")}</div><div class="shots">${p.shots.map(s=>`<figure><img src="img/${s[0]}.webp" loading="lazy" alt="${s[1]}"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join("")}</div><div class="lim"><h3>${p.limH}</h3>${ul(p.lim)}<p><b>${p.limEnd}</b></p></div>`);
+sec("faq",t.faq.h,`<div>${t.faq.items.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>`);
+sec("end",t.end.h,`<p class="lead">${t.end.p}</p>`);
+$("srcH").textContent=t.srcH;$("sources").innerHTML=D.sources.map(s=>`<li><a href="${s[2]}" rel="noopener noreferrer">${s[lang==="es"?0:1]}</a></li>`).join("");$("foot").textContent=t.foot};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.i;fixed=false;demo();$("tab"+tab).focus()});
+$("vs").addEventListener("click",e=>{if(e.target.id!=="fix")return;fixed=!fixed;demo();$("fix").focus()});
+$("ahorro").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined)return;V[i]=Math.min(Math.max(0,+e.target.value||0),i==2||i==3?100:1e9);roi()});
 $("langs").addEventListener("click",e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem("lang",l)}catch(e){}draw()});draw()}
 </script>
 </body>
