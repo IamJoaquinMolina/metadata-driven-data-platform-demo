@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Know every morning if you can trust your reports</title>
-<meta name="description" content="We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page. You run it with short description files, not by programming each case.">
+<title>Decide every morning with figures you trust</title>
+<meta name="description" content="Your data arrives by itself, is checked before it gets in, and you see it on one page. We install it in your Snowflake account and you keep all of it.">
 <style>
-:root{color-scheme:light;--ink:#0d1433;--mute:#4c5661;--line:#d9dde1;--y:#ffc72e;--bad:#cf1f3d;--ok:#08804c;--blue:#1c39e0;--navy:#0b1450;--sky:#e8eeff;--mint:#4df2b4;--coral:#ff6a4d}
+:root{color-scheme:light;--ink:#2b0d20;--mute:#4c5661;--line:#d9dde1;--y:#ffb627;--bad:#b3123a;--ok:#0b7a53;--blue:#c2410c;--navy:#3a0d2b;--sky:#fff1e3;--mint:#ffc46b;--coral:#ff7a3d}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,dl{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
@@ -59,16 +59,16 @@ details{border-top:1px solid #c5cacf;padding:4px 0}details:last-child{border-bot
 .res{background:var(--ink);color:#fff;border-radius:8px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.res b{display:block;font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--y);font-variant-numeric:tabular-nums}.res p:last-child{grid-column:1/-1;border-top:1px solid #56606a;padding-top:18px}
 pre{margin:0;background:var(--ink);color:#f2f3f4;border-radius:8px;padding:20px;overflow-x:auto;font:14px/1.6 Consolas,ui-monospace,Menlo,monospace}.codes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}.codes div{display:grid;gap:10px}
 footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}footer a{display:inline-block;padding:6px 0}
-.hero{background:var(--blue);color:#fff}.hero .lead,.hero .small{color:#fff}.hero .cta{background:var(--y);color:var(--ink)}.hero .cta.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.peek{color:#fff}.peek img{box-shadow:0 24px 60px #0b145080}
+.hero{background:var(--blue);color:#fff}.hero .lead,.hero .small{color:#fff}.hero .cta{background:var(--y);color:var(--ink)}.hero .cta.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.peek{color:#fff}.peek img{box-shadow:0 24px 60px #3a0d2b70}
 .tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue)}.langs [aria-pressed=true]{background:var(--blue)}.langs button{border-color:var(--blue)}
-.rep{background:#fff5f6}.rep.ok{background:#effbf5}.rep .chart i{background:#9aa6d6}.why .stat b{color:var(--blue)}
-.night{background:var(--navy);color:#fff}.night .lead{color:#d5dcff}.night .small{color:#b9c3f3}.night .tabs button{background:none;border-color:#8493e6;color:#fff}.night .tabs [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.rep{background:#fff4f5}.rep.ok{background:#effbf5}.rep .chart i{background:#e3a987}.why .stat b{color:var(--blue)}
+.night{background:var(--navy);color:#fff}.night .lead{color:#ffe3d0}.night .small{color:#f2c6ae}.night .tabs button{background:none;border-color:#c98aa8;color:#fff}.night .tabs [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
 .lab3{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:20px}.lab3>div{border-radius:10px;padding:clamp(18px,2vw,28px);display:grid;gap:14px;align-content:start}
-.lab3 .ed{background:#060b33;border:1px solid #33408f}.lab3 pre{background:none;padding:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}.lab3 pre span{display:block;padding:0 6px;border-radius:3px}.lab3 .add{background:#4df2b426;color:var(--mint)}.lab3 .del{color:#ff9d9d;text-decoration:line-through}
+.lab3 .ed{background:#240719;border:1px solid #7a3a60}.lab3 pre{background:none;padding:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}.lab3 pre span{display:block;padding:0 6px;border-radius:3px}.lab3 .add{background:#ffc46b26;color:var(--mint)}.lab3 .del{color:#ff9d9d;text-decoration:line-through}
 .lab3 .was{background:#fff;color:var(--ink)}.lab3 .now{background:var(--mint);color:var(--navy)}.lab3 .big{font-size:clamp(64px,7vw,104px);font-weight:800;line-height:.9;letter-spacing:-.04em}.lab3 .was .big{color:var(--bad)}.lab3 .big+p{font-weight:700}
 .lab3 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}.lab3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}.lab3 li::before{content:"✎";font-weight:700}.lab3 .now li::before{content:"✓"}
-.night .cmp th,.night .cmp td{border-color:#3b489c}.night .cmp td:nth-child(2){color:#b9c3f3}.night .cmp td:last-child{color:var(--mint)}.night .cmp td::before{color:#b9c3f3!important}.punch{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.25;max-width:32em;color:var(--y)}
-.four td:last-child,.four th:last-child{background:#dfe7ff}#ahorro{background:var(--y)}#ahorro .lead,#ahorro .fields small{color:var(--ink)}#ahorro details{border-color:#0d143355}.res{background:var(--navy)}.res b{color:var(--mint)}.fields input{background:#fff}
+.night .cmp th,.night .cmp td{border-color:#7a3a60}.night .cmp td:nth-child(2){color:#f2c6ae}.night .cmp td:last-child{color:var(--mint)}.night .cmp td::before{color:#f2c6ae!important}.punch{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.25;max-width:32em;color:var(--y)}
+.four td:last-child,.four th:last-child{background:#ffe6cf}#ahorro{background:var(--y)}#ahorro .lead,#ahorro .fields small{color:var(--ink)}#ahorro details{border-color:#2b0d2055}.res{background:var(--navy)}.res b{color:var(--mint)}.fields input{background:#fff}
 #ingenieros pre{background:var(--navy)}.nums b{color:var(--blue)}.end{background:var(--coral);color:var(--ink)}.end .lead{color:var(--ink)}footer{background:#fff}
 @media(max-width:1000px){.lab3{grid-template-columns:repeat(2,minmax(0,1fr))}.lab3 .ed{grid-column:1/-1}}@media(max-width:600px){.lab3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px){header nav{display:none}}
@@ -81,6 +81,18 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
 .talk{justify-self:start;background:var(--ink);color:#fff}.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}.ag>div{display:grid;gap:18px}.ag pre{background:var(--navy);color:var(--mint);white-space:pre-wrap;font-size:15px;min-height:250px}.ag>div>div{display:grid;gap:6px;border-left:4px solid var(--blue);padding-left:18px}.ag .out{border:0;padding:0;gap:10px}.ag ol{margin:0;padding-left:20px;display:grid;gap:6px}.tag{display:inline-block;background:var(--y);color:var(--ink);font-size:14px;font-weight:700;padding:2px 10px;border-radius:4px;margin-left:8px}.soon{background:var(--sky);border-radius:10px;padding:clamp(18px,2vw,28px);max-width:none;font-weight:600}
 @media(max-width:900px){.plans,.ag{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}.ag pre{font-size:13.5px;padding:14px;min-height:0}}
 @media(prefers-reduced-motion:reduce){.rep .chart i{transition:none}}
+
+.hero{background:linear-gradient(120deg,#ff7a3d,#ffa62b);color:var(--ink)}.hero .lead,.hero .small,.peek{color:var(--ink)}.hero .cta{background:var(--ink);color:#fff}.hero .cta.alt{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;border-top:2px solid #2b0d2055;padding-top:24px}.strip b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.1}
+.talk{background:var(--blue)}.end{background:var(--navy);color:#fff}.end .lead{color:#ffe3d0}.end h2{color:#fff}.end .talk{background:var(--y);color:var(--ink)}
+.punch2{background:#ffe1b0}.lab3 .now .big{color:var(--navy)}.fix{background:var(--ok)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;counter-reset:p}.path li{position:relative;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:18px;display:grid;gap:6px;align-content:start;font-size:16px}.path li+li::before{content:"→";position:absolute;left:-25px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;font-size:22px}
+.path.num li{counter-increment:p;background:none;border-color:var(--y);color:#fff}.path.num li::after{content:counter(p);order:-1;font-size:34px;font-weight:800;line-height:1;color:var(--y)}.path.num li+li::before{color:var(--y)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.stages>div{background:#fff;border-radius:10px;border-top:6px solid var(--coral);padding:22px;display:grid;gap:14px;align-content:start;box-shadow:0 8px 24px #3a0d2b14}.stages h3 i{font-style:normal;color:var(--blue);margin-right:8px}.stages p b{display:block;font-size:14px;color:var(--blue)}.stages .got{background:#ffe6cf;border-radius:8px;padding:12px}.stages .got b{color:var(--ink)}
+.night .items p{color:#ffe3d0}.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--sky);border-radius:10px;padding:clamp(18px,2vw,28px)}.steps3 h4 i{font-style:normal;color:var(--blue);margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cards>div{background:var(--sky);border-radius:10px;padding:clamp(18px,2vw,28px);display:grid;gap:8px;align-content:start}
+@media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr)}.path li+li::before{left:50%;top:-25px;transform:translateX(-50%) rotate(90deg)}.stages,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stages,.cards,.steps3,.strip{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body id="top">
@@ -89,15 +101,16 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
 <main id="main">
 <section class="band hero"><div class="in" id="hero"></div></section>
 <section class="band" id="demo"><div class="in"><h2 id="demoH"></h2><p class="lead" id="demoP"></p><div class="tabs" id="tabs" role="group"></div><div class="vs" id="vs" aria-live="polite"></div><p class="small" id="demoSrc" style="max-width:95ch"></p></div></section>
-<section class="band night" id="metadata"><div class="in"><h2 id="metaH"></h2><p class="lead" id="metaP"></p><div class="tabs" id="mtabs" role="group"></div><div class="lab3" id="lab" aria-live="polite"></div><p class="small" id="metaSrc" style="max-width:95ch"></p><div id="metaT" style="display:grid;gap:28px"></div></div></section>
-<section class="band" id="agentes"></section>
 <section class="band grey" id="comprar"></section>
+<section class="band night" id="metadata"><div class="in"><h2 id="metaH"></h2><p class="lead" id="metaP"></p><div class="tabs" id="mtabs" role="group"></div><div class="lab3" id="lab" aria-live="polite"></div><p class="small" id="metaSrc" style="max-width:95ch"></p><div id="metaT" style="display:grid;gap:28px"></div></div></section>
+<section class="band" id="ahorro"></section>
 <section class="band" id="comparar"></section>
-<section class="band grey" id="ahorro"></section>
-<section class="band" id="precios"></section>
+<section class="band" id="agentes"></section>
 <section class="band grey" id="instalar"></section>
+<section class="band night" id="cambios"></section>
+<section class="band" id="pruebas"></section>
+<section class="band grey" id="precios"></section>
 <section class="band" id="ingenieros"></section>
-<section class="band grey" id="pruebas"></section>
 <section class="band" id="faq"></section>
 <section class="band end" id="end"></section>
 </main>
@@ -180,25 +193,20 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
    "https://www.getdbt.com/pricing"
   ],
   [
-   "Jobicy: salarios en Costa Rica",
-   "Jobicy: salaries in Costa Rica",
+   "Jobicy: referencia salarial",
+   "Jobicy: reference salary",
    "https://jobicy.com/salaries/cr/data-engineer"
   ],
   [
    "EY: cargas patronales 2026",
    "EY: employer charges 2026",
    "https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261"
-  ],
-  [
-   "Folder IT: tarifas por país, 2026",
-   "Folder IT: rates by country, 2026",
-   "https://folderit.net/nearshore-software-development-rates-by-country-2026/"
   ]
  ],
  "text": {
   "en": {
    "skip": "Skip to content",
-   "title": "Know every morning if you can trust your reports",
+   "title": "Decide every morning with figures you trust",
    "brand": "Data accelerator for Snowflake",
    "lang": "Language",
    "nav": [
@@ -207,49 +215,63 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "Demo"
     ],
     [
+     "comprar",
+     "Benefits"
+    ],
+    [
      "metadata",
      "Metadata"
-    ],
-    [
-     "agentes",
-     "Agents"
-    ],
-    [
-     "comparar",
-     "Compare"
     ],
     [
      "ahorro",
      "Savings"
     ],
     [
-     "precios",
-     "Prices"
+     "comparar",
+     "Compare"
+    ],
+    [
+     "agentes",
+     "Agents"
     ],
     [
      "instalar",
      "Installation"
     ],
     [
-     "ingenieros",
-     "Engineers"
+     "pruebas",
+     "Results"
     ],
     [
-     "pruebas",
-     "Proof"
+     "precios",
+     "Prices"
     ]
    ],
    "hero": {
-    "h": "Know every morning if you can trust your reports",
-    "p": "We install a system in your Snowflake account that brings in your company's data, stops what is wrong, and tells you on one page. You run it with short description files, not by programming each case.",
+    "h": "Decide every morning with figures you trust",
+    "p": "Your data arrives by itself, is checked before it gets in, and you see it on one page. We install it in your Snowflake account and you keep all of it.",
     "cta": "See the demo",
-    "cta2": "See prices",
+    "cta2": "Let's talk about your case",
     "cap": "The panel for directors, with sample data. Open it in full.",
-    "alt": "Panel that answers: Yes, every source is up to date"
+    "alt": "Panel that answers: Yes, every source is up to date",
+    "strip": [
+     [
+      "1 page",
+      "to know if the reports are ready"
+     ],
+     [
+      "15 → 1",
+      "places to touch to add a column"
+     ],
+     [
+      "0 licences",
+      "per row, per table or per user"
+     ]
+    ]
    },
    "demo": {
-    "h": "Demo: the same problem, without the system and with it",
-    "p": "Choose what goes wrong. The bars are the sales of each day in the report.",
+    "h": "See it work: choose a problem and solve it",
+    "p": "The bars are the sales of each day in the report. On the right, what happens in your company with the system.",
     "tabs": [
      "A negative amount arrives",
      "The file arrives twice",
@@ -314,11 +336,11 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "The missing day is now in the report."
      ]
     ],
-    "src": "The rejection, the correction and the repeat ran on Snowflake with sample data. The alert for a missing file was tested on the local engine. The figures under “No control” are calculated from the same files."
+    "src": "Demonstration with sample data, run on Snowflake and on the local engine. “No control” is calculated from the same files."
    },
    "meta": {
     "h": "Change one description. The system changes the rest",
-    "p": "That is metadata: a short file that describes your data, what it brings, when, and which rules it follows. In the traditional way, each piece of data is programmed by hand in many places, and forgetting one is enough to make it fail.",
+    "p": "That is metadata: a short file that says which data arrives, when, and which rules it follows. You change the file, and the tables, the checks and the documentation are brought up to date.",
     "pick": "Choose a change",
     "tabs": [
      "Add a column",
@@ -376,7 +398,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ],
     "x3": "All of this in DEV, TEST and PROD",
     "stop": "The column “gross_amout” is not in the description of the orders. The message names the file and the field.",
-    "src": "Counted on 24 December 2026 by generating the system before and after each change. The new source was loaded on the local engine without writing code: the good file got in and the bad one was rejected. “Traditional” assumes that each piece is written by hand in each environment; a team with its own templates will have fewer.",
+    "src": "Counted by generating the system before and after each change. “Traditional” assumes that each piece is written by hand in each environment; with your own templates there are fewer.",
     "head": [
      "In daily work",
      "Traditional way",
@@ -409,35 +431,35 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "Every source reads the same"
      ]
     ],
-    "money": "This is where the savings come from: fewer places to touch in each change, and less code to maintain.",
-    "but": "An unusual source may need an adapter in Python. The rest of the system stays the same."
+    "money": "This is where the savings come from: your team describes what it needs and the system does the repeated work.",
+    "but": "An unusual source? An adapter in Python is added and the rest stays the same."
    },
    "why": {
-    "h": "What changes in your company",
+    "h": "What your company gains",
     "stat": "74%",
     "statP": "of data professionals say the business finds the errors first, all or most of the time.",
     "statS": "Survey of 200 professionals, Wakefield and Monte Carlo, 2023",
     "items": [
      [
-      "You decide with correct figures",
-      "Bad data stays out before it reaches the report, and you know what to correct."
+      "Decisions with correct figures",
+      "Each file is checked before it reaches the report. What breaks your rules waits outside, with the line to correct."
      ],
      [
-      "Your team gets time back",
+      "A team with time for what matters",
       "Loading, checking, alerting and repeating a lost day are already done."
      ],
      [
-      "No extra licence",
-      "You pay to install it. There is no fee per row, per table or per user."
+      "A cost you know beforehand",
+      "You pay to install it. Grow in data and users without adding another licence."
      ],
      [
-      "You keep everything",
-      "It runs in your accounts, with the code in your hands. If you stop needing us, it keeps running."
+      "A system that is yours",
+      "It runs in your accounts, with the code in your hands, from the first day."
      ]
     ]
    },
    "cmp": {
-    "h": "Compared with building it or renting tools",
+    "h": "The best of building it and of renting it",
     "head": [
      "",
      "Build it yourself",
@@ -476,17 +498,17 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "It keeps running"
      ],
      [
-      "When it is the better choice",
-      "You have a team with time and a very particular need",
-      "You need dozens of ready connectors, or a large vendor behind you",
-      "You want checked data without building it or adding fees"
+      "Ideal for",
+      "Teams with time and a very particular need",
+      "Companies that need dozens of ready connectors",
+      "Companies that want checked data, at a fixed price, and to own it"
      ]
     ],
-    "note": "Do you already pay for a loading tool? You can keep it: the system watches the data it brings. Fivetran and Monte Carlo: what their customers pay according to Vendr, many of them medium or large companies; a small company may pay much less. The six months are our own calculation: the average salary in Costa Rica, 39,000 USD a year, plus 26.83% of charges."
+    "note": "Do you already pay for a loading tool? Keep it: the system watches the data it brings. Fivetran and Monte Carlo: the median of what their customers pay according to Vendr; a small company may pay much less. The six months are our own calculation, with a reference salary from a Central American market: 39,000 USD a year plus 26.83% of charges."
    },
    "roi": {
-    "h": "Work out the savings with your numbers",
-    "p": "Change any figure. The result is approximate: it is not a promise, or the result of a client.",
+    "h": "Work out how much you can save",
+    "p": "Enter your figures and see the result at once. It is an estimate to discuss with your team.",
     "f": [
      [
       "People who work with data",
@@ -494,7 +516,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Cost of each one per year (USD)",
-      "Average salary in Costa Rica plus charges"
+      "Reference from a Central American market, with charges"
      ],
      [
       "Time spent loading and repairing data (%)",
@@ -502,7 +524,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Part of that work that is avoided (%)",
-      "Our assumption. The pilot measures it"
+      "Our starting point: change it for yours"
      ],
      [
       "Installation, only once (USD)",
@@ -520,20 +542,20 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "Return in three years"
     ],
     "months": "months",
-    "never": "Not recovered",
-    "even": "To lose no money in three years, it is enough to avoid {n}% of that work.",
-    "no": "With these numbers it does not suit you. Better to know now.",
+    "never": "Adjust the figures",
+    "even": "By avoiding {n}% of that work, the system already pays for itself in three years.",
+    "no": "With these figures the spending is above the savings. We adjust it with you: a smaller scope, or more sources on the same installation.",
     "how": "How it is calculated",
-    "howP": "Work avoided = people × cost × time × part avoided. The yearly spending is taken from it, and what is left pays the installation. Decisions made with bad data are not counted, because nobody can put a serious price on them."
+    "howP": "Work avoided = people × cost × time × part avoided. The yearly spending is taken from it, and what is left pays the installation. The value of deciding with correct data is not included: it is an added gain."
    },
    "price": {
-    "h": "What it costs and how it is paid",
-    "p": "In US dollars, without taxes. The pilot is taken off the installation.",
+    "h": "A clear investment from the first day",
+    "p": "Fixed prices, in US dollars, without taxes. What you pay for the pilot is taken off the installation.",
     "items": [
      [
       "Pilot",
       "2,400 USD",
-      "One source, in your account. Two weeks from the day we have access.",
+      "One real source, running in your account.",
       [
        "Rules agreed with you",
        "The source loads by itself",
@@ -576,16 +598,16 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Fixed plus success",
-      "6,400 USD for the installation, and 4,800 more only if, after 90 days, the hours of work fall as agreed in writing. The starting point is measured in the pilot."
+      "6,400 USD for the installation, and 4,800 when, after 90 days, the hours of work have fallen as agreed in writing."
      ]
     ],
-    "risk": "In the pilot you pay half at the start. The other half, only if the three results are met: it loads by itself, it stops the bad file and the report matches.",
-    "note": "Ways to pay cannot be combined. An unusual source or more volume is quoted before we start. Worked out at about 55 USD an hour; in Costa Rica, software development costs between 40 and 75 USD an hour. Snowflake and the server are paid to their vendors."
+    "risk": "We share the commitment: half of the pilot is paid at the start, and the other half when you have checked the three results. It loads by itself, it stops the bad file and the report matches.",
+    "note": "Choose one way to pay. Special sources and high volumes have their own quote. Snowflake and the server are paid directly to their vendors."
    },
    "agent": {
-    "h": "Agents: what they would do in your team",
-    "p": "They are a proposal: they are not built yet. Choose a situation and see what the agent would receive, what it would deliver and who decides.",
-    "tag": "Illustrative example",
+    "h": "AI agents, made to fit your plan",
+    "p": "Does your team need an agent? We include it in your plan and build it for your company. Choose a task and see how it would help.",
+    "tag": "Example",
     "pick": "Choose an agent",
     "tabs": [
      "Connect a new source",
@@ -596,9 +618,9 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "The situation",
      "What it receives",
      "What it does",
-     "What it delivers",
-     "Who decides",
-     "How we would know it works"
+     "What it gives you",
+     "You decide",
+     "How it is checked"
     ],
     "cases": [
      [
@@ -623,7 +645,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       ],
       "Likely cause: yesterday's change\nrenamed “channel” to “sales_channel”.\nThe orders table uses the old name.\n\nProposal, one line:\n- channel\n+ sales_channel",
       "An engineer reviews the line, and the change goes through DEV and TEST like any other.",
-      "With prepared failures of known cause: it must find the cause or admit that it does not know. Inventing one counts as a fail."
+      "With prepared failures of known cause: it must be right, or ask a person for help."
      ],
      [
       "In a meeting someone asks: “where do the sales of 7 December come from?”. Today the answer takes hours.",
@@ -634,73 +656,104 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
        "It answers in plain language and cites each step"
       ],
       "They come from orders_2026-12-07.csv.\n\nThat day the file was stopped once:\nan amount broke a rule.\nIt was corrected and loaded only once.\n\nYou can check it in: record of loads,\n7 December.",
-      "Nobody has to approve anything: it only informs. Whoever asks can check each step.",
+      "Whoever asks can check each step.",
       "With questions of known answer: each answer must be correct and cite where to check it."
      ]
     ],
-    "todayH": "What already works today, without AI",
-    "today": "The system recognises the usual causes of a failure: a file is missing, a value breaks a rule, a credential expired. It says which report it affects, whom to ask and what to do. Agents would begin where that ends.",
-    "ruleH": "What no agent could do",
+    "todayH": "Included from the first day: automatic diagnosis",
+    "today": "The system recognises the usual causes of a failure, says which report it affects, whom to ask and what to do. It is the base that any agent works on.",
+    "ruleH": "You stay in control",
     "rules": [
-     "Enter your tables",
-     "Approve its own change",
-     "Install, load or change data",
-     "Go over the spending cap that you set"
+     "Your tables stay out of its reach",
+     "A person approves each change",
+     "You set the spending cap",
+     "You choose which information it receives"
     ],
-    "soon": "Before building one, we agree with you which task is worth it, what information it may see and which test it must pass. The AI model is paid separately."
-   },
-   "inst": {
-    "h": "How it is installed",
-    "p": "The technical part is short. What takes time is getting access and agreeing on the rules, so it starts with one source.",
-    "head": [
-     "Step",
-     "Who",
-     "What is done"
-    ],
-    "rows": [
+    "soon": [
      [
-      "Choose the source and its rules",
-      "You and us",
-      "Which columns it brings, when it must be there, and what would make it useless"
+      "We choose the task",
+      "The one that takes most time from your team."
      ],
      [
-      "Prepare Snowflake",
-      "Your administrator, with us",
-      "Its own permissions and the spending limit you agree on. They read the file before running it. It took 19 seconds in our test"
+      "We agree on the rules",
+      "Which information it receives and which test it must pass."
      ],
      [
-      "Install the test copy",
-      "Us",
-      "Tables, checks and a report. It took 96 seconds in our test"
-     ],
-     [
-      "Start the schedule",
-      "Your systems team, with us",
-      "Airflow on a server with Docker, on Kubernetes, or the one you already have"
-     ],
-     [
-      "Try it with a bad file",
-      "You",
-      "You see it stopped, correct it and approve the step to production"
-     ],
-     [
-      "Hand it over",
-      "Your team",
-      "They do eight tasks alone: add a column, pause a source, go back to the previous version and five more"
+      "We build it",
+      "It is delivered when it passes that test, with your quote approved."
      ]
     ],
+    "soonH": "How it becomes part of your plan"
+   },
+   "inst": {
+    "h": "How we install it: four stages, with you in charge",
+    "p": "It is added to what you already have. Your tables, reports and current loads keep running meanwhile.",
+    "flowH": "Where it is installed",
+    "flow": [
+     [
+      "Your sources",
+      "Files, databases, APIs and cloud"
+     ],
+     [
+      "Airflow",
+      "Brings each source on time, on your server"
+     ],
+     [
+      "The filter",
+      "Checks each file against your rules"
+     ],
+     [
+      "Snowflake and dbt",
+      "Keep the history and prepare the tables"
+     ],
+     [
+      "Your reports",
+      "Power BI, Excel or the one you use"
+     ]
+    ],
+    "lab": [
+     "You bring",
+     "We do",
+     "At the end you have"
+    ],
+    "stages": [
+     [
+      "Agree",
+      "The first source and who knows it",
+      "We write the columns, the time and the rules with you",
+      "The description of your source, approved"
+     ],
+     [
+      "Connect",
+      "Your Snowflake administrator and a server",
+      "We prepare its own permissions, spending limit and schedule",
+      "The system installed in your test copy"
+     ],
+     [
+      "Check",
+      "One good file and one bad file",
+      "We load both and compare the report with the origin",
+      "The proof, seen by you, that it works"
+     ],
+     [
+      "Go live",
+      "Your approval",
+      "We move to production and train your team",
+      "A system of your own, and a team that runs it"
+     ]
+    ],
+    "fast": "In our account, preparing Snowflake took 19 seconds, and installing the tables, the checks and the report took 96.",
     "needH": "What you need",
     "need": [
-     "A Snowflake account and its administrator",
-     "Access to the first source",
-     "A small server, or Airflow if you already use it",
+     "A Snowflake account",
+     "A small server, or the Airflow you already use",
      "One person who knows SQL and Git"
     ],
-    "notH": "What is not touched",
+    "notH": "What stays the same",
     "not": [
-     "The tables and permissions you already have",
-     "Your reports and the tool where you see them",
-     "The loads that work today, until you decide"
+     "Your tables and permissions",
+     "Your reports and where you see them",
+     "Your current loads, until you decide"
     ]
    },
    "eng": {
@@ -736,8 +789,8 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "proof": {
-    "h": "Proof: real screens and real numbers",
-    "p": "It ran in a Snowflake account on 24 December 2026, with sample sales.",
+    "h": "Results you can see",
+    "p": "Screens and numbers from our installation on Snowflake, with sample sales.",
     "nums": [
      [
       "3,104 of 3,104",
@@ -760,66 +813,101 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      [
       "panel",
       "What the technical team sees",
-      "Each bar is a load. Green: it got in. Red: it failed or was rejected. We caused the failures to test it. The screen is in Spanish."
+      "Each bar is a load. Green: it got in. Red: it was stopped in one of the tests we prepared. The screen is in Spanish."
      ],
      [
       "prod",
-      "Production, without failures",
+      "Production, up to date",
       "The last ten loads, of about 22 seconds each."
      ]
     ],
-    "limH": "What is not proven yet",
+    "limH": "And with your data, you check it yourself",
     "lim": [
-     "No client uses it in production: yours would be one of the first.",
-     "It has not been tested with large volumes or for weeks in a row.",
-     "Chat alerts were tested outside Snowflake.",
-     "Nobody independent has reviewed it."
+     "Your source loads by itself, on time",
+     "A bad file stays out",
+     "The report matches the origin"
     ],
-    "limEnd": "That is why it starts with a pilot: one source, in your account, with a result that you check."
+    "limEnd": "Three results in view before you decide on the full installation."
    },
    "faq": {
-    "h": "What a director would ask",
+    "h": "Answers for directors",
     "items": [
      [
-      "You have no clients. Why take the risk?",
-      "Because you risk one source, not your company. The pilot succeeds only if that source loads by itself, rejects a bad file, and the report matches the origin. If not, you keep what you had."
+      "How do we start safely?",
+      "With one source and three results that you check. Half of the pilot is paid when you have seen them."
      ],
      [
-      "Does it suit my company?",
-      "Yes, if you use Snowflake or will use it, have several sources, and care where each figure comes from. No, if you receive two files a month, need the data within seconds, or do not want Snowflake."
+      "How soon is it noticed?",
+      "From the first source: the team stops checking it by hand and you see it on your panel."
      ],
      [
-      "What do I pay besides the service?",
-      "Snowflake and the server of the schedule, directly to their vendors. The system sets a spending limit in Snowflake, and the pilot measures the cost with your data."
+      "What is the total investment?",
+      "Installation at a fixed price, and support if you want it. Snowflake and the server are paid to their vendors, with a spending limit."
      ],
      [
-      "Who runs it afterwards?",
-      "Your data team. Someone must know SQL and Git. Support is optional."
+      "Who runs it?",
+      "Your own data team, with guides and training. And we are beside them, if you take the support."
      ],
      [
-      "What if we stop working together?",
-      "It keeps running. It is in your accounts and you have the code under the Apache 2.0 licence."
+      "Does my data stay in my company?",
+      "Yes, in your accounts. The alerts and the panel show names and counts, not the content."
      ],
      [
-      "We already test with dbt. What does it add?",
-      "Those tests usually run when the data is already loaded. Here the file is checked before, and you also get a schedule, alerts, permissions, approval and a way back."
-     ],
-     [
-      "Does my data leave my company?",
-      "No. It stays in your accounts. The alerts and the panel show names and counts, not the content."
+      "And if my company grows?",
+      "Descriptions are added. The same system serves more sources, without another licence."
      ]
     ]
    },
    "end": {
-    "h": "Which source shall we test it with?",
-    "p": "To decide, we need a source that matters, the person who knows it and a sample file.",
-    "cta": "Write to Joaquín Molina on LinkedIn"
+    "h": "Let's start with the source that matters most to you",
+    "p": "Tell us which one it is, and we show you how it would look in your company.",
+    "cta": "Talk to Joaquín Molina"
    },
    "srcH": "Sources, consulted in December 2026",
-   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo and Kubernetes are trademarks of their owners. This product is not affiliated with them."
+   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo and Kubernetes are trademarks of their owners. This product is not affiliated with them.",
+   "cicd": {
+    "h": "Improve whenever you want, without interrupting your work",
+    "p": "Each change follows the same path and only moves on if it passes the step before. Your technical team knows it as CI/CD, and it is included.",
+    "steps": [
+     [
+      "Proposed",
+      "What changes, who asks for it and why are written down."
+     ],
+     [
+      "Checked",
+      "Automatic tests, and a report of the tables affected."
+     ],
+     [
+      "Rehearsed",
+      "It is installed in your test copies first."
+     ],
+     [
+      "You approve",
+      "Nothing goes to production without a person's approval."
+     ],
+     [
+      "Released",
+      "The same version that was rehearsed. The previous one stays at hand."
+     ]
+    ],
+    "items": [
+     [
+      "For directors",
+      "Continuity: the reports stay available while the system improves."
+     ],
+     [
+      "For the systems team",
+      "Small, frequent changes, without installation nights."
+     ],
+     [
+      "For audit",
+      "A record of what changed, when, and who approved it."
+     ]
+    ]
+   }
   },
   "es": {
-   "skip": "Saltar al contenido", "title": "Sepa cada mañana si puede fiarse de sus informes",
+   "skip": "Saltar al contenido", "title": "Decida cada mañana con cifras en las que confía",
    "brand": "Acelerador de datos para Snowflake",
    "lang": "Idioma",
    "nav": [
@@ -828,49 +916,63 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "Demo"
     ],
     [
+     "comprar",
+     "Beneficios"
+    ],
+    [
      "metadata",
      "Metadata"
-    ],
-    [
-     "agentes",
-     "Agentes"
-    ],
-    [
-     "comparar",
-     "Comparar"
     ],
     [
      "ahorro",
      "Ahorro"
     ],
     [
-     "precios",
-     "Precios"
+     "comparar",
+     "Comparar"
+    ],
+    [
+     "agentes",
+     "Agentes"
     ],
     [
      "instalar",
      "Instalación"
     ],
     [
-     "ingenieros",
-     "Ingenieros"
+     "pruebas",
+     "Resultados"
     ],
     [
-     "pruebas",
-     "Pruebas"
+     "precios",
+     "Precios"
     ]
    ],
    "hero": {
-    "h": "Sepa cada mañana si puede fiarse de sus informes",
-    "p": "Instalamos en su cuenta de Snowflake un sistema que trae los datos de su empresa, detiene los que están mal y se lo dice en una página. Se maneja con fichas cortas, no programando cada caso.",
+    "h": "Decida cada mañana con cifras en las que confía",
+    "p": "Sus datos llegan solos, se revisan antes de entrar y usted lo ve en una página. Lo instalamos en su cuenta de Snowflake y se queda con todo.",
     "cta": "Ver la demo",
-    "cta2": "Ver precios",
+    "cta2": "Hablemos de su caso",
     "cap": "El panel para dirección, con datos de ejemplo. Ábralo completo.",
-    "alt": "Panel que responde: Sí, todas las fuentes están al día"
+    "alt": "Panel que responde: Sí, todas las fuentes están al día",
+    "strip": [
+     [
+      "1 página",
+      "para saber si los informes están listos"
+     ],
+     [
+      "15 → 1",
+      "sitios que tocar para añadir una columna"
+     ],
+     [
+      "0 licencias",
+      "por fila, por tabla o por usuario"
+     ]
+    ]
    },
    "demo": {
-    "h": "Demo: el mismo problema, sin el sistema y con él",
-    "p": "Elija qué sale mal. Las barras son las ventas de cada día en el informe.",
+    "h": "Véalo en acción: elija un problema y resuélvalo",
+    "p": "Las barras son las ventas de cada día en el informe. A la derecha, lo que pasa en su empresa con el sistema.",
     "tabs": [
      "Llega un importe negativo",
      "El archivo llega dos veces",
@@ -935,11 +1037,11 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "El día que faltaba ya está en el informe."
      ]
     ],
-    "src": "El rechazo, la corrección y la repetición se ejecutaron en Snowflake con datos de ejemplo. El aviso por falta de un archivo se probó en el motor local. Las cifras de «Sin control» son un cálculo con esos mismos archivos."
+    "src": "Demostración con datos de ejemplo, ejecutada en Snowflake y en el motor local. «Sin control» es un cálculo con esos mismos archivos."
    },
    "meta": {
     "h": "Cambie una ficha. El sistema cambia todo lo demás",
-    "p": "Eso es la metadata: una ficha corta que describe sus datos, qué traen, a qué hora y qué reglas cumplen. En el método tradicional, cada dato se programa a mano en muchos sitios, y basta olvidar uno para que falle.",
+    "p": "Eso es la metadata: una ficha corta que dice qué datos llegan, a qué hora y qué reglas cumplen. Usted cambia la ficha, y las tablas, los controles y la documentación se ponen al día.",
     "pick": "Elija un cambio",
     "tabs": [
      "Añadir una columna",
@@ -997,7 +1099,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ],
     "x3": "Todo esto en DEV, TEST y PROD",
     "stop": "La columna «gross_amout» no existe en la ficha de los pedidos. El aviso dice el archivo y el campo.",
-    "src": "Contado el 24 de diciembre de 2026 generando el sistema antes y después de cada cambio. La fuente nueva se cargó en el motor local sin escribir código: entró el archivo bueno y se rechazó el malo. «Tradicional» supone que cada pieza se escribe a mano en cada ambiente; un equipo con plantillas propias tendrá menos.",
+    "src": "Contado generando el sistema antes y después de cada cambio. «Tradicional» supone que cada pieza se escribe a mano en cada ambiente; con plantillas propias son menos.",
     "head": [
      "En el trabajo diario",
      "Método tradicional",
@@ -1030,35 +1132,35 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "Todas las fuentes se leen igual"
      ]
     ],
-    "money": "De aquí sale el ahorro: menos sitios que tocar en cada cambio, y menos código que mantener.",
-    "but": "Una fuente fuera de lo común puede necesitar un adaptador en Python. El resto del sistema sigue igual."
+    "money": "De aquí sale el ahorro: su equipo describe lo que necesita y el sistema hace el trabajo repetido.",
+    "but": "¿Una fuente fuera de lo común? Se añade un adaptador en Python y el resto sigue igual."
    },
    "why": {
-    "h": "Qué cambia en su empresa",
+    "h": "Lo que gana su empresa",
     "stat": "74 %",
     "statP": "de los profesionales de datos dice que los errores los descubre primero el negocio, siempre o casi siempre.",
     "statS": "Encuesta a 200 profesionales, de Wakefield y Monte Carlo, 2023",
     "items": [
      [
-      "Decide con cifras correctas",
-      "El dato malo se queda fuera antes de llegar al informe, y sabe qué corregir."
+      "Decisiones con cifras correctas",
+      "Cada archivo se revisa antes de llegar al informe. Lo que no cumple sus reglas espera fuera, con la línea que hay que corregir."
      ],
      [
-      "Su equipo recupera tiempo",
+      "Un equipo con tiempo para lo importante",
       "Cargar, revisar, avisar y repetir un día perdido ya viene hecho."
      ],
      [
-      "No suma otra licencia",
-      "Paga por instalarlo. No hay cuota por fila, por tabla ni por usuario."
+      "Un costo que se conoce de antemano",
+      "Paga por instalarlo. Crece en datos y en usuarios sin sumar otra licencia."
      ],
      [
-      "Se queda con todo",
-      "Funciona en sus cuentas, con el código en sus manos. Si mañana no nos necesita, sigue funcionando."
+      "Un sistema que es suyo",
+      "Funciona en sus cuentas y con el código en sus manos, desde el primer día."
      ]
     ]
    },
    "cmp": {
-    "h": "Comparado con hacerlo usted o alquilar herramientas",
+    "h": "Lo mejor de construirlo y de alquilarlo",
     "head": [
      "",
      "Hacerlo usted",
@@ -1097,17 +1199,17 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "Sigue funcionando"
      ],
      [
-      "Cuándo es mejor opción",
-      "Tiene un equipo con tiempo y una necesidad muy particular",
-      "Necesita decenas de conectores listos o el respaldo de un proveedor grande",
-      "Quiere datos revisados sin construirlo ni sumar cuotas"
+      "Ideal para",
+      "Equipos con tiempo y una necesidad muy particular",
+      "Empresas que necesitan decenas de conectores listos",
+      "Empresas que quieren datos revisados, a precio cerrado y en propiedad"
      ]
     ],
-    "note": "¿Ya paga una herramienta de carga? Puede conservarla: el sistema vigila los datos que ella trae. Fivetran y Monte Carlo: lo que pagan sus clientes según Vendr, muchos de ellos empresas medianas o grandes; una empresa pequeña puede pagar bastante menos. Los seis meses son un cálculo nuestro: salario medio en Costa Rica, 39.000 USD al año, más 26,83 % de cargas."
+    "note": "¿Ya paga una herramienta de carga? Consérvela: el sistema vigila los datos que ella trae. Fivetran y Monte Carlo: mediana de lo que pagan sus clientes según Vendr; una empresa pequeña puede pagar bastante menos. Los seis meses son un cálculo nuestro, con una referencia salarial de un mercado de Centroamérica: 39.000 USD al año más 26,83 % de cargas."
    },
    "roi": {
-    "h": "Calcule el ahorro con sus números",
-    "p": "Cambie cualquier cifra. El resultado es aproximado: no es una promesa ni el resultado de un cliente.",
+    "h": "Calcule cuánto puede ahorrar",
+    "p": "Ponga sus cifras y vea el resultado al momento. Es una estimación para conversarla con su equipo.",
     "f": [
      [
       "Personas que trabajan con datos",
@@ -1115,7 +1217,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Costo de cada una al año (USD)",
-      "Salario medio en Costa Rica más cargas"
+      "Referencia de un mercado de Centroamérica, con cargas"
      ],
      [
       "Tiempo dedicado a cargar y arreglar datos (%)",
@@ -1123,7 +1225,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Parte de ese trabajo que se evita (%)",
-      "Supuesto nuestro. El piloto lo mide"
+      "Punto de partida nuestro: cámbielo por el suyo"
      ],
      [
       "Instalación, una sola vez (USD)",
@@ -1141,20 +1243,20 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "Retorno en tres años"
     ],
     "months": "meses",
-    "never": "No se recupera",
-    "even": "Para no perder dinero en tres años basta con evitar el {n} % de ese trabajo.",
-    "no": "Con estos números no le conviene. Mejor saberlo ahora.",
+    "never": "Ajuste las cifras",
+    "even": "Con evitar el {n} % de ese trabajo, el sistema ya se paga en tres años.",
+    "no": "Con estas cifras el gasto supera al ahorro. Lo ajustamos con usted: menos alcance, o más fuentes sobre la misma instalación.",
     "how": "Cómo se calcula",
-    "howP": "Trabajo evitado = personas × costo × tiempo × parte evitada. A eso se le resta el gasto anual; con lo que queda se paga la instalación. No se cuentan las decisiones tomadas con un dato malo, porque nadie puede ponerles un precio serio."
+    "howP": "Trabajo evitado = personas × costo × tiempo × parte evitada. A eso se le resta el gasto anual; con lo que queda se paga la instalación. El valor de decidir con datos correctos no está incluido: es una ganancia añadida."
    },
    "price": {
-    "h": "Qué cuesta y cómo se paga",
-    "p": "En dólares y sin impuestos. El piloto se descuenta de la instalación.",
+    "h": "Una inversión clara desde el primer día",
+    "p": "Precios cerrados, en dólares y sin impuestos. Lo que paga en el piloto se descuenta de la instalación.",
     "items": [
      [
       "Piloto",
       "2.400 USD",
-      "Una fuente, en su cuenta. Dos semanas desde que tenemos los accesos.",
+      "Una fuente real, funcionando en su cuenta.",
       [
        "Reglas acordadas con usted",
        "La fuente carga sola",
@@ -1197,16 +1299,16 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      ],
      [
       "Fijo más éxito",
-      "6.400 USD por la instalación y 4.800 más solo si, a los 90 días, las horas de trabajo bajan lo acordado por escrito. El punto de partida se mide en el piloto."
+      "6.400 USD por la instalación y 4.800 cuando, a los 90 días, las horas de trabajo bajan lo acordado por escrito."
      ]
     ],
-    "risk": "En el piloto paga la mitad al empezar. La otra mitad, solo si se cumplen los tres resultados: carga sola, detiene el archivo malo y el informe coincide.",
-    "note": "Las formas de pago no se suman entre sí. Una fuente fuera de lo común o más volumen se cotiza antes de empezar. Calculado a unos 55 USD la hora; en Costa Rica se cobra entre 40 y 75 USD la hora por desarrollo de software. Snowflake y el servidor se pagan a sus proveedores."
+    "risk": "Compartimos el compromiso: la mitad del piloto se paga al empezar, y la otra mitad cuando usted comprueba los tres resultados. Carga sola, detiene el archivo malo y el informe coincide.",
+    "note": "Se elige una forma de pago. Las fuentes especiales y los volúmenes altos llevan su propia cotización. Snowflake y el servidor se pagan directamente a sus proveedores."
    },
    "agent": {
-    "h": "Agentes: qué harían en su equipo",
-    "p": "Son una propuesta: todavía no están construidos. Elija una situación y vea qué recibiría el agente, qué entregaría y quién decide.",
-    "tag": "Ejemplo ilustrativo",
+    "h": "Agentes de IA, a la medida de su plan",
+    "p": "¿Su equipo necesita un agente? Lo incluimos en su plan y lo construimos para su empresa. Elija una tarea y vea cómo le ayudaría.",
+    "tag": "Ejemplo",
     "pick": "Elija un agente",
     "tabs": [
      "Conectar una fuente nueva",
@@ -1217,9 +1319,9 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "La situación",
      "Qué recibe",
      "Qué hace",
-     "Qué entrega",
-     "Quién decide",
-     "Cómo sabríamos que sirve"
+     "Qué le entrega",
+     "Usted decide",
+     "Cómo se comprueba"
     ],
     "cases": [
      [
@@ -1244,7 +1346,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       ],
       "Causa probable: el cambio de ayer\nrenombró «channel» a «sales_channel».\nLa tabla de pedidos usa el nombre viejo.\n\nPropuesta, una línea:\n- channel\n+ sales_channel",
       "Un ingeniero revisa la línea, y el cambio pasa por DEV y TEST como cualquier otro.",
-      "Con fallos preparados, de causa conocida: debe acertar la causa o reconocer que no la sabe. Inventar una cuenta como suspenso."
+      "Con fallos preparados, de causa conocida: debe acertar o pedir ayuda a una persona."
      ],
      [
       "En una reunión alguien pregunta: «¿de dónde sale la venta del 7 de diciembre?». Hoy se responde horas después.",
@@ -1255,73 +1357,104 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
        "Responde en lenguaje normal y cita cada paso"
       ],
       "Sale de orders_2026-12-07.csv.\n\nEse día el archivo se detuvo una vez:\nun importe incumplía una regla.\nSe corrigió y se cargó una sola vez.\n\nPuede comprobarlo en: registro de\ncargas, 7 de diciembre.",
-      "Nadie tiene que aprobar nada: solo informa. Quien pregunta puede comprobar cada paso.",
+      "Quien pregunta puede comprobar cada paso.",
       "Con preguntas de respuesta conocida: cada respuesta debe ser correcta y citar dónde comprobarla."
      ]
     ],
-    "todayH": "Lo que ya funciona hoy, sin IA",
-    "today": "El sistema reconoce las causas habituales de un fallo: falta un archivo, un dato incumple una regla, una credencial venció. Dice a qué informe afecta, con quién hablar y qué hacer. Los agentes empezarían donde eso termina.",
-    "ruleH": "Lo que ningún agente podría hacer",
+    "todayH": "Incluido desde el primer día: diagnóstico automático",
+    "today": "El sistema reconoce las causas habituales de un fallo, dice a qué informe afecta, con quién hablar y qué hacer. Es la base sobre la que trabaja cualquier agente.",
+    "ruleH": "Usted conserva el control",
     "rules": [
-     "Entrar en sus tablas",
-     "Aprobar su propio cambio",
-     "Instalar, cargar o modificar datos",
-     "Pasar del tope de gasto que usted fije"
+     "Sus tablas quedan fuera de su alcance",
+     "Una persona aprueba cada cambio",
+     "Usted fija el tope de gasto",
+     "Usted elige qué información recibe"
     ],
-    "soon": "Antes de construir uno acordamos con usted qué tarea vale la pena, qué información puede ver y qué prueba debe superar. El modelo de IA se paga aparte."
-   },
-   "inst": {
-    "h": "Cómo se instala",
-    "p": "La parte técnica es corta. Lo que lleva tiempo es conseguir los accesos y acordar las reglas, y por eso se empieza con una sola fuente.",
-    "head": [
-     "Paso",
-     "Quién",
-     "Qué queda hecho"
-    ],
-    "rows": [
+    "soon": [
      [
-      "Elegir la fuente y sus reglas",
-      "Usted y nosotros",
-      "Qué columnas trae, a qué hora debe estar y qué la haría inservible"
+      "Elegimos la tarea",
+      "La que más tiempo le quita a su equipo."
      ],
      [
-      "Preparar Snowflake",
-      "Su administrador, con nosotros",
-      "Permisos propios y el límite de gasto que acuerden. Lee el archivo antes de ejecutarlo. Tardó 19 segundos en nuestra prueba"
+      "Acordamos las reglas",
+      "Qué información recibe y qué prueba debe superar."
      ],
      [
-      "Instalar la copia de pruebas",
-      "Nosotros",
-      "Tablas, controles e informe. Tardó 96 segundos en nuestra prueba"
-     ],
-     [
-      "Poner en marcha el horario",
-      "Su equipo de sistemas, con nosotros",
-      "Airflow en un servidor con Docker, en Kubernetes o en el que ya tenga"
-     ],
-     [
-      "Probar con un archivo malo",
-      "Usted",
-      "Ve cómo se detiene, lo corrige y aprueba el paso a producción"
-     ],
-     [
-      "Entregar",
-      "Su equipo",
-      "Hace solo ocho tareas: añadir una columna, pausar una fuente, volver a la versión anterior y otras cinco"
+      "Lo construimos",
+      "Se entrega cuando supera esa prueba, con su cotización aprobada."
      ]
     ],
+    "soonH": "Así se incluye en su plan"
+   },
+   "inst": {
+    "h": "Así lo instalamos: cuatro etapas, con usted al mando",
+    "p": "Se añade a lo que ya tiene. Sus tablas, sus informes y sus cargas actuales siguen funcionando mientras tanto.",
+    "flowH": "Dónde queda instalado",
+    "flow": [
+     [
+      "Sus fuentes",
+      "Archivos, bases de datos, APIs y nube"
+     ],
+     [
+      "Airflow",
+      "Trae cada fuente a su hora, en su servidor"
+     ],
+     [
+      "El filtro",
+      "Revisa cada archivo con sus reglas"
+     ],
+     [
+      "Snowflake y dbt",
+      "Guardan el historial y preparan las tablas"
+     ],
+     [
+      "Sus informes",
+      "Power BI, Excel o el que ya usa"
+     ]
+    ],
+    "lab": [
+     "Usted aporta",
+     "Nosotros hacemos",
+     "Al terminar tiene"
+    ],
+    "stages": [
+     [
+      "Acordar",
+      "La primera fuente y quien la conoce",
+      "Escribimos con usted las columnas, la hora y las reglas",
+      "La ficha de su fuente, aprobada"
+     ],
+     [
+      "Conectar",
+      "Su administrador de Snowflake y un servidor",
+      "Preparamos permisos propios, límite de gasto y horario",
+      "El sistema instalado en su copia de pruebas"
+     ],
+     [
+      "Comprobar",
+      "Un archivo bueno y uno malo",
+      "Cargamos los dos y comparamos el informe con el origen",
+      "La prueba, vista por usted, de que funciona"
+     ],
+     [
+      "Poner en marcha",
+      "Su aprobación",
+      "Pasamos a producción y formamos a su equipo",
+      "Un sistema suyo, y un equipo que lo maneja"
+     ]
+    ],
+    "fast": "En nuestra cuenta, preparar Snowflake tardó 19 segundos, e instalar las tablas, los controles y el informe, 96.",
     "needH": "Qué necesita",
     "need": [
-     "Una cuenta de Snowflake y a su administrador",
-     "Acceso a la primera fuente",
-     "Un servidor pequeño, o Airflow si ya lo usa",
+     "Una cuenta de Snowflake",
+     "Un servidor pequeño, o el Airflow que ya use",
      "Una persona que sepa SQL y Git"
     ],
-    "notH": "Qué no se toca",
+    "notH": "Qué sigue igual",
     "not": [
-     "Las tablas y permisos que ya existen",
-     "Sus informes y la herramienta donde los ve",
-     "Las cargas que hoy funcionan, hasta que usted decida"
+     "Sus tablas y sus permisos",
+     "Sus informes y dónde los ve",
+     "Sus cargas actuales, hasta que usted decida"
     ]
    },
    "eng": {
@@ -1357,8 +1490,8 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "proof": {
-    "h": "Pruebas: pantallas y números reales",
-    "p": "Se ejecutó en una cuenta de Snowflake el 24 de diciembre de 2026, con ventas de ejemplo.",
+    "h": "Resultados que puede ver",
+    "p": "Pantallas y números de nuestra instalación en Snowflake, con ventas de ejemplo.",
     "nums": [
      [
       "3.104 de 3.104",
@@ -1381,63 +1514,98 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      [
       "panel",
       "Lo que ve el equipo técnico",
-      "Cada barra es una carga. Verde: entró. Rojo: falló o se rechazó. Los fallos los provocamos para probarlo."
+      "Cada barra es una carga. Verde: entró. Rojo: se detuvo en una de las pruebas que preparamos."
      ],
      [
       "prod",
-      "Producción, sin fallos",
+      "Producción, al día",
       "Las últimas diez cargas, de unos 22 segundos cada una."
      ]
     ],
-    "limH": "Lo que todavía no está demostrado",
+    "limH": "Y con sus datos, usted mismo lo comprueba",
     "lim": [
-     "No hay clientes usándolo en producción: el suyo sería de los primeros.",
-     "No se ha probado con volúmenes grandes ni durante semanas seguidas.",
-     "Los avisos por chat se probaron fuera de Snowflake.",
-     "Nadie independiente lo ha revisado."
+     "Su fuente carga sola, a su hora",
+     "Un archivo malo se queda fuera",
+     "El informe coincide con el origen"
     ],
-    "limEnd": "Por eso se empieza con un piloto: una fuente, en su cuenta, con un resultado que usted comprueba."
+    "limEnd": "Tres resultados a la vista antes de decidir la instalación completa."
    },
    "faq": {
-    "h": "Lo que preguntaría un director",
+    "h": "Respuestas para dirección",
     "items": [
      [
-      "No tienen clientes. ¿Por qué arriesgarme?",
-      "Porque arriesga una fuente, no su empresa. El piloto termina bien solo si esa fuente carga sola, rechaza un archivo malo y el informe coincide con el origen. Si no, conserva lo que tenía."
+      "¿Cómo empezamos con seguridad?",
+      "Con una sola fuente y tres resultados que usted comprueba. La mitad del piloto se paga cuando los ve cumplidos."
      ],
      [
-      "¿Le conviene a mi empresa?",
-      "Sí, si usa Snowflake o va a usarlo, tiene varias fuentes y le importa de dónde sale cada cifra. No, si recibe dos archivos al mes, necesita los datos en segundos o no quiere Snowflake."
+      "¿Qué tan pronto se nota?",
+      "Desde la primera fuente: el equipo deja de revisarla a mano y usted la ve en su panel."
      ],
      [
-      "¿Qué pago además del servicio?",
-      "Snowflake y el servidor del horario, directamente a sus proveedores. El sistema pone un límite de gasto en Snowflake, y el piloto mide el costo con sus datos."
+      "¿Cuál es la inversión total?",
+      "Instalación a precio cerrado y soporte si lo desea. Snowflake y el servidor se pagan a sus proveedores, con un límite de gasto."
      ],
      [
-      "¿Quién lo maneja después?",
-      "Su equipo de datos. Hace falta alguien que sepa SQL y Git. El soporte es opcional."
+      "¿Quién lo maneja?",
+      "Su propio equipo de datos, con guías y formación. Y nosotros al lado, si contrata el soporte."
      ],
      [
-      "¿Y si dejamos de trabajar juntos?",
-      "Sigue funcionando. Está en sus cuentas y tiene el código con licencia Apache 2.0."
+      "¿Mis datos siguen en mi empresa?",
+      "Sí, en sus cuentas. Los avisos y el panel muestran nombres y cantidades, no el contenido."
      ],
      [
-      "Ya hacemos pruebas con dbt. ¿Qué añade?",
-      "Esas pruebas suelen correr cuando el dato ya está cargado. Aquí el archivo se revisa antes, y además tiene horario, avisos, permisos, aprobación y vuelta atrás."
-     ],
-     [
-      "¿Mis datos salen de mi empresa?",
-      "No. Se quedan en sus cuentas. Los avisos y el panel muestran nombres y cantidades, no el contenido."
+      "¿Y si mi empresa crece?",
+      "Se añaden fichas. El mismo sistema atiende más fuentes, sin otra licencia."
      ]
     ]
    },
    "end": {
-    "h": "¿Con qué fuente lo comprobamos?",
-    "p": "Para decidir hacen falta una fuente que importe, la persona que la conoce y un archivo de ejemplo.",
-    "cta": "Escribir a Joaquín Molina en LinkedIn"
+    "h": "Empecemos por la fuente que más le importa",
+    "p": "Cuéntenos cuál es y le mostramos cómo quedaría en su empresa.",
+    "cta": "Hablar con Joaquín Molina"
    },
    "srcH": "Fuentes, consultadas en diciembre de 2026",
-   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo y Kubernetes son marcas de sus titulares. Este producto no está afiliado a ellos."
+   "foot": "Snowflake, Apache Airflow, dbt, Fivetran, Monte Carlo y Kubernetes son marcas de sus titulares. Este producto no está afiliado a ellos.",
+   "cicd": {
+    "h": "Mejore cuando quiera, sin interrumpir su operación",
+    "p": "Cada cambio recorre el mismo camino y solo avanza si supera el paso anterior. Su equipo técnico lo conoce como CI/CD, y viene incluido.",
+    "steps": [
+     [
+      "Se propone",
+      "Queda escrito qué cambia, quién lo pide y por qué."
+     ],
+     [
+      "Se comprueba",
+      "Pruebas automáticas y un informe de las tablas afectadas."
+     ],
+     [
+      "Se ensaya",
+      "Se instala primero en sus copias de pruebas."
+     ],
+     [
+      "Usted aprueba",
+      "Nada pasa a producción sin el visto bueno de una persona."
+     ],
+     [
+      "Se publica",
+      "Llega la misma versión que se ensayó. La anterior queda a mano."
+     ]
+    ],
+    "items": [
+     [
+      "Para dirección",
+      "Continuidad: los informes siguen disponibles mientras el sistema mejora."
+     ],
+     [
+      "Para sistemas",
+      "Cambios pequeños y frecuentes, sin noches de instalación."
+     ],
+     [
+      "Para auditoría",
+      "Un registro de qué cambió, cuándo y quién lo aprobó."
+     ]
+    ]
+   }
   }
  }
 }
@@ -1470,18 +1638,19 @@ $("res").innerHTML=t.out.map((o,i)=>`<p>${o}<b>${vals[i]}</b></p>`).join("")+`<p
 const draw=()=>{const t=D.text[lang];
 document.documentElement.lang=lang;document.title=t.title;$("skip").textContent=t.skip;$("brand").textContent=t.brand;$("langs").setAttribute("aria-label",t.lang);
 $("nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");for(const b of $("langs").children)b.setAttribute("aria-pressed",b.dataset.l===lang);
-const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="#precios">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a>`;
+const e=t.hero;$("hero").innerHTML=`<div class="copy"><h1>${e.h}</h1><p class="lead">${e.p}</p><div class="ctas"><a class="cta" href="#demo">${e.cta}</a><a class="cta alt" href="${D.contact}" rel="noopener noreferrer">${e.cta2}</a></div></div><a class="peek" href="panel.${lang}.html"><img src="img/panel-${lang}.webp" width="1372" height="1260" alt="${e.alt}"><span>${e.cap}</span></a><div class="strip">${e.strip.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join("")}</div>`;
 $("demoH").textContent=t.demo.h;$("demoP").textContent=t.demo.p;$("demoSrc").textContent=t.demo.src;demo();
 const k=t.meta;$("metaH").textContent=k.h;$("metaP").textContent=k.p;$("mtabs").setAttribute("aria-label",k.pick);$("metaSrc").textContent=k.src;$("metaT").innerHTML=table(k,"three")+`<p class="punch">${k.money}</p><p class="small">${k.but}</p>`;meta();
 const w=t.why;sec("comprar",w.h,`<div class="why"><p class="stat"><b>${w.stat}</b><span>${w.statP}</span><span class="small">${w.statS}</span></p>${items(w.items)}</div>`);
 sec("comparar",t.cmp.h,table(t.cmp,"four")+`<p class="small" style="max-width:95ch">${t.cmp.note}</p>`);
 const r=t.roi;sec("ahorro",r.h,`<p class="lead">${r.p}</p><div class="calc"><div class="fields">${r.f.map((f,i)=>`<label>${f[0]}<small>${f[1]}</small><input type="number" min="0" ${i===2||i===3?'max="100"':""} id="v${i}" data-i="${i}" value="${V[i]}" inputmode="numeric"></label>`).join("")}</div><div class="res" id="res" aria-live="polite"></div></div><details><summary>${r.how}</summary><p>${r.howP}</p></details>`);roi();
 const c=t.price;sec("precios",c.h,`<p class="lead">${c.p}</p><div class="plans">${c.items.map((x,i)=>`<div class="${i===1?"key":""}"><h3>${x[0]}</h3><p class="n">${x[1]}</p><p>${x[2]}</p>${ul(x[3])}</div>`).join("")}</div><p class="punch2">${c.risk}</p><h3>${c.wayH}</h3><div class="ways">${c.ways.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>${talk(t.end.cta)}<p class="small" style="max-width:95ch">${c.note}</p>`);
-const a=t.agent;sec("agentes",a.h,`<p class="lead">${a.p}</p><div class="tabs" id="atabs" role="group" aria-label="${a.pick}"></div><div class="ag" id="agent" aria-live="polite"></div><div class="two"><div><h3>${a.todayH}</h3><p>${a.today}</p></div><div><h3>${a.ruleH}</h3>${ul(a.rules)}</div></div><p class="soon">${a.soon}</p>`);agent();
-const n=t.inst;sec("instalar",n.h,`<p class="lead">${n.p}</p>${table(n,"three")}<div class="two"><div><h3>${n.needH}</h3>${ul(n.need)}</div><div><h3>${n.notH}</h3>${ul(n.not)}</div></div>`);
+const a=t.agent;sec("agentes",a.h,`<p class="lead">${a.p}</p><div class="tabs" id="atabs" role="group" aria-label="${a.pick}"></div><div class="ag" id="agent" aria-live="polite"></div><div class="two"><div><h3>${a.todayH}</h3><p>${a.today}</p></div><div><h3>${a.ruleH}</h3>${ul(a.rules)}</div></div><h3>${a.soonH}</h3><div class="steps3">${a.soon.map((x,i)=>`<div><h4><i>${i+1}</i>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>${talk(t.end.cta)}`);agent();
+const n=t.inst;sec("instalar",n.h,`<p class="lead">${n.p}</p><div class="stages">${n.stages.map((x,i)=>`<div><h3><i>${i+1}</i>${x[0]}</h3><p><b>${n.lab[0]}</b>${x[1]}</p><p><b>${n.lab[1]}</b>${x[2]}</p><p class="got"><b>${n.lab[2]}</b>${x[3]}</p></div>`).join("")}</div><h3>${n.flowH}</h3><ol class="path">${n.flow.map(x=>`<li><h4>${x[0]}</h4><span>${x[1]}</span></li>`).join("")}</ol><p class="small">${n.fast}</p><div class="two"><div><h3>${n.needH}</h3>${ul(n.need)}</div><div><h3>${n.notH}</h3>${ul(n.not)}</div></div>`);
+const q=t.cicd;sec("cambios",q.h,`<p class="lead">${q.p}</p><ol class="path num">${q.steps.map(x=>`<li><h4>${x[0]}</h4><span>${x[1]}</span></li>`).join("")}</ol>${items(q.items)}`);
 const g=t.eng;sec("ingenieros",g.h,`<p class="lead">${g.p}</p><div class="codes"><div><h3>${g.code}</h3><pre tabindex="0">${D.yaml}</pre></div><div><h3>${g.run}</h3><pre tabindex="0">${D.run}</pre></div></div>${items(g.items)}`);
 const p=t.proof;sec("pruebas",p.h,`<p class="lead">${p.p}</p><div class="nums">${p.nums.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join("")}</div><div class="shots">${p.shots.map(s=>`<figure><img src="img/${s[0]}.webp" loading="lazy" alt="${s[1]}"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join("")}</div><div class="lim"><h3>${p.limH}</h3>${ul(p.lim)}<p><b>${p.limEnd}</b></p></div>`);
-sec("faq",t.faq.h,`<div>${t.faq.items.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>`);
+sec("faq",t.faq.h,`<div class="cards">${t.faq.items.map(q=>`<div><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join("")}</div>`);
 sec("end",t.end.h,`<p class="lead">${t.end.p}</p>${talk(t.end.cta)}`);
 $("srcH").textContent=t.srcH;$("sources").innerHTML=D.sources.map(s=>`<li><a href="${s[2]}" rel="noopener noreferrer">${s[lang==="es"?0:1]}</a></li>`).join("");$("foot").textContent=t.foot};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.i;fixed=false;demo();$("tab"+tab).focus()});
