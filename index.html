@@ -77,9 +77,9 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:12px}footer ul{list-sty
 .shots{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.shots figure:first-child{grid-column:auto}.four th:last-child{font-weight:700}footer p{margin:0}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.cmp.four td:first-child,.cmp.three td:first-child{width:auto}}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}.plans>div{border:2px solid var(--blue);border-radius:10px;padding:clamp(18px,2vw,30px);display:grid;gap:14px;align-content:start}.plans .key{background:var(--blue);color:#fff}.plans .n{font-size:clamp(30px,3.2vw,42px);font-weight:800;line-height:1.1}
-h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color:var(--navy);border-radius:10px;padding:clamp(18px,2vw,28px);font-weight:700;font-size:clamp(18px,1.8vw,22px);max-width:none}.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}.ways>div{border-top:4px solid var(--y);padding-top:14px;display:grid;gap:6px;align-content:start}
-.talk{justify-self:start;background:var(--ink);color:#fff}.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}.ag>div{display:grid;gap:18px}.ag pre{background:#060b33;border:1px solid #33408f;color:var(--mint)}.ag>div>div{display:grid;gap:4px;border-left:4px solid var(--mint);padding-left:16px}.soon{color:var(--y);font-weight:700;max-width:none}.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}.rules li{border-top:1px solid #3b489c;padding-top:12px}
-@media(max-width:900px){.plans,.ag{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ways,.rules{grid-template-columns:minmax(0,1fr)}.ag pre{font-size:12.5px;padding:14px}}
+h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color:var(--navy);border-radius:10px;padding:clamp(18px,2vw,28px);font-weight:700;font-size:clamp(18px,1.8vw,22px);max-width:none}.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}.ways>div{border-top:4px solid var(--y);padding-top:14px;display:grid;gap:6px;align-content:start}
+.talk{justify-self:start;background:var(--ink);color:#fff}.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}.ag>div{display:grid;gap:18px}.ag pre{background:var(--navy);color:var(--mint);white-space:pre-wrap;font-size:15px;min-height:250px}.ag>div>div{display:grid;gap:6px;border-left:4px solid var(--blue);padding-left:18px}.ag .out{border:0;padding:0;gap:10px}.ag ol{margin:0;padding-left:20px;display:grid;gap:6px}.tag{display:inline-block;background:var(--y);color:var(--ink);font-size:14px;font-weight:700;padding:2px 10px;border-radius:4px;margin-left:8px}.soon{background:var(--sky);border-radius:10px;padding:clamp(18px,2vw,28px);max-width:none;font-weight:600}
+@media(max-width:900px){.plans,.ag{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}.ag pre{font-size:13.5px;padding:14px;min-height:0}}
 @media(prefers-reduced-motion:reduce){.rep .chart i{transition:none}}
 </style>
 </head>
@@ -90,15 +90,15 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
 <section class="band hero"><div class="in" id="hero"></div></section>
 <section class="band" id="demo"><div class="in"><h2 id="demoH"></h2><p class="lead" id="demoP"></p><div class="tabs" id="tabs" role="group"></div><div class="vs" id="vs" aria-live="polite"></div><p class="small" id="demoSrc" style="max-width:95ch"></p></div></section>
 <section class="band night" id="metadata"><div class="in"><h2 id="metaH"></h2><p class="lead" id="metaP"></p><div class="tabs" id="mtabs" role="group"></div><div class="lab3" id="lab" aria-live="polite"></div><p class="small" id="metaSrc" style="max-width:95ch"></p><div id="metaT" style="display:grid;gap:28px"></div></div></section>
+<section class="band" id="agentes"></section>
 <section class="band grey" id="comprar"></section>
 <section class="band" id="comparar"></section>
 <section class="band grey" id="ahorro"></section>
 <section class="band" id="precios"></section>
 <section class="band grey" id="instalar"></section>
 <section class="band" id="ingenieros"></section>
-<section class="band night" id="agentes"></section>
-<section class="band" id="pruebas"></section>
-<section class="band grey" id="faq"></section>
+<section class="band grey" id="pruebas"></section>
+<section class="band" id="faq"></section>
 <section class="band end" id="end"></section>
 </main>
 <footer><div><h3 id="srcH"></h3><ul id="sources"></ul><p class="small" id="foot"></p></div></footer>
@@ -211,6 +211,10 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      "Metadata"
     ],
     [
+     "agentes",
+     "Agents"
+    ],
+    [
      "comparar",
      "Compare"
     ],
@@ -229,10 +233,6 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     [
      "ingenieros",
      "Engineers"
-    ],
-    [
-     "agentes",
-     "Agents"
     ],
     [
      "pruebas",
@@ -413,7 +413,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     "but": "An unusual source may need an adapter in Python. The rest of the system stays the same."
    },
    "why": {
-    "h": "Why buy it",
+    "h": "What changes in your company",
     "stat": "74%",
     "statP": "of data professionals say the business finds the errors first, all or most of the time.",
     "statS": "Survey of 200 professionals, Wakefield and Monte Carlo, 2023",
@@ -423,7 +423,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "Bad data stays out before it reaches the report, and you know what to correct."
      ],
      [
-      "Your team stops putting out fires",
+      "Your team gets time back",
       "Loading, checking, alerting and repeating a lost day are already done."
      ],
      [
@@ -527,7 +527,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     "howP": "Work avoided = people × cost × time × part avoided. The yearly spending is taken from it, and what is left pays the installation. Decisions made with bad data are not counted, because nobody can put a serious price on them."
    },
    "price": {
-    "h": "Clear prices, before the first meeting",
+    "h": "What it costs and how it is paid",
     "p": "In US dollars, without taxes. The pilot is taken off the installation.",
     "items": [
      [
@@ -564,7 +564,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       ]
      ]
     ],
-    "wayH": "Choose how to pay",
+    "wayH": "Ways to pay the installation",
     "ways": [
      [
       "By results",
@@ -577,44 +577,77 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      [
       "Fixed plus success",
       "6,400 USD for the installation, and 4,800 more only if, after 90 days, the hours of work fall as agreed in writing. The starting point is measured in the pilot."
-     ],
-     [
-      "First three companies",
-      "20% less: 7,680 USD. In return, if you are satisfied, you tell your case under your name."
      ]
     ],
     "risk": "In the pilot you pay half at the start. The other half, only if the three results are met: it loads by itself, it stops the bad file and the report matches.",
     "note": "Ways to pay cannot be combined. An unusual source or more volume is quoted before we start. Worked out at about 55 USD an hour; in Costa Rica, software development costs between 40 and 75 USD an hour. Snowflake and the server are paid to their vendors."
    },
    "agent": {
-    "h": "Agents: the exact cause first, AI second",
-    "p": "When something fails, the system already says why, which report it affects, whom to ask and what to do. It uses no artificial intelligence: you pay for no model and get no invented causes.",
-    "outH": "Today: diagnosis included",
-    "out": "orders-files, day 2026-12-21\nThe data breaks a rule, so it was\nkept out of the reports\n\nDetail   gross_amount: 1 of 154 rows,\n         the first in line 6\nAffects  Daily store sales report\nAsk      Sales data team\nNext     Correct that line and load\n         the day again",
-    "cap": "Summary of a failure that we caused in Airflow, with sample data.",
-    "nextH": "Next step: agents with AI, made to measure",
-    "next": [
+    "h": "Agents: what they would do in your team",
+    "p": "They are a proposal: they are not built yet. Choose a situation and see what the agent would receive, what it would deliver and who decides.",
+    "tag": "Illustrative example",
+    "pick": "Choose an agent",
+    "tabs": [
+     "Connect a new source",
+     "Explain a difficult failure",
+     "Say where a figure comes from"
+    ],
+    "lab": [
+     "The situation",
+     "What it receives",
+     "What it does",
+     "What it delivers",
+     "Who decides",
+     "How we would know it works"
+    ],
+    "cases": [
      [
-      "Connect a new source",
-      "It reads the sample file that you give it and writes the description. The system checks it and a person approves it."
+      "Sales wants to see the returns in the report. Today someone must study the file and write its description.",
+      "A sample file that you choose, without personal data.",
+      [
+       "It works out the columns, their types and the one that identifies each row",
+       "It proposes rules and asks what it cannot know",
+       "It puts the description through the same check that a person uses"
+      ],
+      "Proposed description: returns-files\n  identifies each row: return_id\n  rule: amount, minimum 0\n\nPlease confirm:\n  1. At what time does the file arrive?\n  2. Can the reason be missing?",
+      "The owner of the source answers, and a person of the team approves the change.",
+      "With sources we already know: its description must load the good file, stop the bad one and resemble the one a person wrote."
      ],
      [
-      "Solve what the diagnosis does not know",
-      "It looks into the failure and proposes the correction for someone to approve."
+      "A table has failed since yesterday. The diagnosis says which one, but not why.",
+      "The diagnosis, the latest approved changes and the guides. It receives no rows of your tables.",
+      [
+       "It compares when the failure began with the changes of those days",
+       "It looks for the most likely cause and shows what it is based on",
+       "If it is not sure, it says so and proposes nothing"
+      ],
+      "Likely cause: yesterday's change\nrenamed “channel” to “sales_channel”.\nThe orders table uses the old name.\n\nProposal, one line:\n- channel\n+ sales_channel",
+      "An engineer reviews the line, and the change goes through DEV and TEST like any other.",
+      "With prepared failures of known cause: it must find the cause or admit that it does not know. Inventing one counts as a fail."
      ],
      [
-      "Answer questions",
-      "“Where does this figure come from?” or “what breaks if I change this?”."
+      "In a meeting someone asks: “where do the sales of 7 December come from?”. Today the answer takes hours.",
+      "The path of each table and the record of loads. It does not receive the amounts.",
+      [
+       "It follows the figure from the report to the file",
+       "It looks at what happened with the load that day",
+       "It answers in plain language and cites each step"
+      ],
+      "They come from orders_2026-12-07.csv.\n\nThat day the file was stopped once:\nan amount broke a rule.\nIt was corrected and loaded only once.\n\nYou can check it in: record of loads,\n7 December.",
+      "Nobody has to approve anything: it only informs. Whoever asks can check each step.",
+      "With questions of known answer: each answer must be correct and cite where to check it."
      ]
     ],
-    "state": "They are not built yet. They are quoted after the pilot, and delivered when they pass a test with prepared failures in your account.",
-    "ruleH": "Limits that are not negotiable",
+    "todayH": "What already works today, without AI",
+    "today": "The system recognises the usual causes of a failure: a file is missing, a value breaks a rule, a credential expired. It says which report it affects, whom to ask and what to do. Agents would begin where that ends.",
+    "ruleH": "What no agent could do",
     "rules": [
-     "It has no access to your tables",
-     "It proposes; a person approves",
-     "It does not install, load or change data",
-     "It has a spending cap and can be turned off"
-    ]
+     "Enter your tables",
+     "Approve its own change",
+     "Install, load or change data",
+     "Go over the spending cap that you set"
+    ],
+    "soon": "Before building one, we agree with you which task is worth it, what information it may see and which test it must pass. The AI model is paid separately."
    },
    "inst": {
     "h": "How it is installed",
@@ -671,7 +704,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "eng": {
-    "h": "For engineers: try it before you judge it",
+    "h": "For engineers: run it on your laptop",
     "p": "A source is a few text files in Git. The tables, the schedule, the checks and the alerts come from them.",
     "code": "The real rules of the demo",
     "run": "Try it on your laptop, without a Snowflake account",
@@ -778,8 +811,8 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "end": {
-    "h": "Which source gives you most trouble today?",
-    "p": "We start with that one. Bring a sample file and we show you how it is checked.",
+    "h": "Which source shall we test it with?",
+    "p": "To decide, we need a source that matters, the person who knows it and a sample file.",
     "cta": "Write to Joaquín Molina on LinkedIn"
    },
    "srcH": "Sources, consulted in December 2026",
@@ -797,6 +830,10 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     [
      "metadata",
      "Metadata"
+    ],
+    [
+     "agentes",
+     "Agentes"
     ],
     [
      "comparar",
@@ -817,10 +854,6 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     [
      "ingenieros",
      "Ingenieros"
-    ],
-    [
-     "agentes",
-     "Agentes"
     ],
     [
      "pruebas",
@@ -1001,7 +1034,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     "but": "Una fuente fuera de lo común puede necesitar un adaptador en Python. El resto del sistema sigue igual."
    },
    "why": {
-    "h": "Por qué comprarlo",
+    "h": "Qué cambia en su empresa",
     "stat": "74 %",
     "statP": "de los profesionales de datos dice que los errores los descubre primero el negocio, siempre o casi siempre.",
     "statS": "Encuesta a 200 profesionales, de Wakefield y Monte Carlo, 2023",
@@ -1011,7 +1044,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       "El dato malo se queda fuera antes de llegar al informe, y sabe qué corregir."
      ],
      [
-      "Su equipo deja de apagar fuegos",
+      "Su equipo recupera tiempo",
       "Cargar, revisar, avisar y repetir un día perdido ya viene hecho."
      ],
      [
@@ -1115,7 +1148,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     "howP": "Trabajo evitado = personas × costo × tiempo × parte evitada. A eso se le resta el gasto anual; con lo que queda se paga la instalación. No se cuentan las decisiones tomadas con un dato malo, porque nadie puede ponerles un precio serio."
    },
    "price": {
-    "h": "Precios claros, antes de la primera reunión",
+    "h": "Qué cuesta y cómo se paga",
     "p": "En dólares y sin impuestos. El piloto se descuenta de la instalación.",
     "items": [
      [
@@ -1152,7 +1185,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
       ]
      ]
     ],
-    "wayH": "Elija cómo pagar",
+    "wayH": "Formas de pagar la instalación",
     "ways": [
      [
       "Por resultados",
@@ -1165,44 +1198,77 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
      [
       "Fijo más éxito",
       "6.400 USD por la instalación y 4.800 más solo si, a los 90 días, las horas de trabajo bajan lo acordado por escrito. El punto de partida se mide en el piloto."
-     ],
-     [
-      "Primeras tres empresas",
-      "20 % menos: 7.680 USD. A cambio, si queda satisfecha, cuenta su caso con su nombre."
      ]
     ],
     "risk": "En el piloto paga la mitad al empezar. La otra mitad, solo si se cumplen los tres resultados: carga sola, detiene el archivo malo y el informe coincide.",
     "note": "Las formas de pago no se suman entre sí. Una fuente fuera de lo común o más volumen se cotiza antes de empezar. Calculado a unos 55 USD la hora; en Costa Rica se cobra entre 40 y 75 USD la hora por desarrollo de software. Snowflake y el servidor se pagan a sus proveedores."
    },
    "agent": {
-    "h": "Agentes: primero la causa exacta, después la IA",
-    "p": "Cuando algo falla, el sistema ya dice por qué, a qué informe afecta, con quién hablar y qué hacer. No usa inteligencia artificial: no paga por un modelo ni recibe causas inventadas.",
-    "outH": "Hoy: diagnóstico incluido",
-    "out": "orders-files, día 2026-12-21\nLos datos incumplen una regla y se\nquedaron fuera de los informes\n\nDetalle    gross_amount: 1 de 154 filas,\n           la primera en la línea 6\nAfecta a   Informe diario de ventas\nHable con  Equipo de datos de ventas\nSiguiente  Corrija esa línea y cargue\n           el día otra vez",
-    "cap": "Resumen de un fallo que provocamos en Airflow, con datos de ejemplo.",
-    "nextH": "Siguiente paso: agentes con IA, a medida",
-    "next": [
+    "h": "Agentes: qué harían en su equipo",
+    "p": "Son una propuesta: todavía no están construidos. Elija una situación y vea qué recibiría el agente, qué entregaría y quién decide.",
+    "tag": "Ejemplo ilustrativo",
+    "pick": "Elija un agente",
+    "tabs": [
+     "Conectar una fuente nueva",
+     "Explicar un fallo difícil",
+     "Decir de dónde sale una cifra"
+    ],
+    "lab": [
+     "La situación",
+     "Qué recibe",
+     "Qué hace",
+     "Qué entrega",
+     "Quién decide",
+     "Cómo sabríamos que sirve"
+    ],
+    "cases": [
      [
-      "Conectar una fuente nueva",
-      "Lee el archivo de ejemplo que usted le dé y escribe la ficha. El sistema la comprueba y una persona la aprueba."
+      "Ventas quiere ver las devoluciones en el informe. Hoy alguien debe estudiar el archivo y escribir su ficha.",
+      "Un archivo de ejemplo que usted elige, sin datos personales.",
+      [
+       "Deduce las columnas, sus tipos y la que identifica cada fila",
+       "Propone reglas y pregunta lo que no puede saber",
+       "Pasa la ficha por el mismo control que usa una persona"
+      ],
+      "Ficha propuesta: returns-files\n  identifica cada fila: return_id\n  regla: amount, mínimo 0\n\nNecesito que me confirme:\n  1. ¿A qué hora llega el archivo?\n  2. ¿Puede faltar el motivo?",
+      "El dueño de la fuente responde y una persona del equipo aprueba el cambio.",
+      "Con fuentes que ya conocemos: su ficha debe cargar el archivo bueno, detener el malo y parecerse a la que escribió una persona."
      ],
      [
-      "Resolver lo que el diagnóstico no conoce",
-      "Investiga el fallo y propone la corrección para que alguien la apruebe."
+      "Una tabla falla desde ayer. El diagnóstico dice cuál, pero no por qué.",
+      "El diagnóstico, los últimos cambios aprobados y las guías. No recibe filas de sus tablas.",
+      [
+       "Compara cuándo empezó el fallo con los cambios de esos días",
+       "Busca la causa más probable y muestra en qué se basa",
+       "Si no está seguro, lo dice y no propone nada"
+      ],
+      "Causa probable: el cambio de ayer\nrenombró «channel» a «sales_channel».\nLa tabla de pedidos usa el nombre viejo.\n\nPropuesta, una línea:\n- channel\n+ sales_channel",
+      "Un ingeniero revisa la línea, y el cambio pasa por DEV y TEST como cualquier otro.",
+      "Con fallos preparados, de causa conocida: debe acertar la causa o reconocer que no la sabe. Inventar una cuenta como suspenso."
      ],
      [
-      "Responder preguntas",
-      "«¿De dónde sale esta cifra?» o «¿qué se rompe si cambio esto?»."
+      "En una reunión alguien pregunta: «¿de dónde sale la venta del 7 de diciembre?». Hoy se responde horas después.",
+      "El recorrido de cada tabla y el registro de cargas. No recibe los importes.",
+      [
+       "Sigue la cifra desde el informe hasta el archivo",
+       "Mira qué pasó ese día con la carga",
+       "Responde en lenguaje normal y cita cada paso"
+      ],
+      "Sale de orders_2026-12-07.csv.\n\nEse día el archivo se detuvo una vez:\nun importe incumplía una regla.\nSe corrigió y se cargó una sola vez.\n\nPuede comprobarlo en: registro de\ncargas, 7 de diciembre.",
+      "Nadie tiene que aprobar nada: solo informa. Quien pregunta puede comprobar cada paso.",
+      "Con preguntas de respuesta conocida: cada respuesta debe ser correcta y citar dónde comprobarla."
      ]
     ],
-    "state": "Todavía no están construidos. Se cotizan después del piloto y se entregan cuando pasan una prueba con fallos preparados en su cuenta.",
-    "ruleH": "Límites que no se negocian",
+    "todayH": "Lo que ya funciona hoy, sin IA",
+    "today": "El sistema reconoce las causas habituales de un fallo: falta un archivo, un dato incumple una regla, una credencial venció. Dice a qué informe afecta, con quién hablar y qué hacer. Los agentes empezarían donde eso termina.",
+    "ruleH": "Lo que ningún agente podría hacer",
     "rules": [
-     "No entra en sus tablas",
-     "Propone; una persona aprueba",
-     "No instala, no carga y no cambia datos",
-     "Tiene un tope de gasto y se puede apagar"
-    ]
+     "Entrar en sus tablas",
+     "Aprobar su propio cambio",
+     "Instalar, cargar o modificar datos",
+     "Pasar del tope de gasto que usted fije"
+    ],
+    "soon": "Antes de construir uno acordamos con usted qué tarea vale la pena, qué información puede ver y qué prueba debe superar. El modelo de IA se paga aparte."
    },
    "inst": {
     "h": "Cómo se instala",
@@ -1259,7 +1325,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "eng": {
-    "h": "Para ingenieros: pruébelo antes de opinar",
+    "h": "Para ingenieros: ejecútelo en su portátil",
     "p": "Una fuente son unos pocos archivos de texto en Git. De ahí salen las tablas, el horario, los controles y los avisos.",
     "code": "Las reglas reales de la demo",
     "run": "Pruébelo en su portátil, sin cuenta de Snowflake",
@@ -1366,8 +1432,8 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
     ]
    },
    "end": {
-    "h": "¿Qué fuente le da más problemas hoy?",
-    "p": "Con esa empezamos. Traiga un archivo de ejemplo y le mostramos cómo se revisa.",
+    "h": "¿Con qué fuente lo comprobamos?",
+    "p": "Para decidir hacen falta una fuente que importe, la persona que la conoce y un archivo de ejemplo.",
     "cta": "Escribir a Joaquín Molina en LinkedIn"
    },
    "srcH": "Fuentes, consultadas en diciembre de 2026",
@@ -1377,7 +1443,7 @@ h4{margin:0;font-size:20px;line-height:1.25}.punch2{background:var(--mint);color
 }
 </script>
 <script>
-{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let tab=0,fixed=false,change=0,lang="";const V=[...D.roi];
+{const D=JSON.parse(document.getElementById("site-data").textContent),$=id=>document.getElementById(id);let tab=0,fixed=false,change=0,who=0,lang="";const V=[...D.roi];
 try{lang=localStorage.getItem("lang")||""}catch(e){}
 if(!D.text[lang])lang=(navigator.language||"en").toLowerCase().startsWith("es")?"es":"en";
 const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,lang==="es"?".":",");
@@ -1394,6 +1460,9 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const meta=()=>{const t=D.text[lang].meta,c=D.changes[change],bad=change===3,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 $("mtabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="mtab${i}" data-i="${i}" aria-pressed="${i===change}">${x}</button>`).join("");
 $("lab").innerHTML=`<div class="ed"><p class="small">${t.file[change]}</p><pre>${c.code.split("\n").map(l=>`<span class="${l[0]==="+"?"add":l[0]==="-"?"del":""}">${esc(l)}</span>`).join("")}</pre></div><div class="was"><h3>${t.old}</h3><p class="big">${c.old}</p><p>${t.unitOld[change]}</p>${li(t.pieces[change])}${bad?"":`<p class="small" style="color:var(--mute)">${t.x3}</p>`}</div><div class="now"><h3>${t.new}</h3><p class="big">${c.new}</p><p>${t.unitNew[change]}</p>${bad?`<p><b>${t.auto[3]}.</b> ${t.stop}</p>`:`<p><b>${t.auto[change]}:</b></p>${li(t.pieces[change])}<p style="font-size:14px">${t.x3}</p>`}</div>`};
+const agent=()=>{const t=D.text[lang].agent,c=t.cases[who],l=t.lab,row=(i,x)=>`<div><h4>${l[i]}</h4>${x}</div>`;
+$("atabs").innerHTML=t.tabs.map((x,i)=>`<button type="button" id="atab${i}" data-i="${i}" aria-pressed="${i===who}">${x}</button>`).join("");
+$("agent").innerHTML=`<div>${row(0,`<p>${c[0]}</p>`)}${row(1,`<p>${c[1]}</p>`)}${row(2,`<ol>${c[2].map(x=>`<li>${x}</li>`).join("")}</ol>`)}${row(4,`<p>${c[4]}</p>`)}</div><div><div class="out"><h4>${l[3]} <span class="tag">${t.tag}</span></h4><pre tabindex="0">${esc(c[3])}</pre></div>${row(5,`<p>${c[5]}</p>`)}</div>`};
 const talk=x=>`<a class="cta talk" href="${D.contact}" rel="noopener noreferrer">${x}</a>`;
 const roi=()=>{const t=D.text[lang].roi,[p,c,h,a,once,year]=V,work=p*c*h/100,save=work*a/100,net=save-year,cost=once+3*year,gain=3*save-cost,even=work?Math.ceil(cost/3/work*100):0;
 const vals=[num(save)+" USD",net>0?num(Math.max(1,Math.ceil(once/net*12)))+" "+t.months:t.never,(gain<0?"−":"")+num(Math.abs(gain))+" USD",cost?(gain<0?"−":"")+num(Math.abs(gain/cost*100))+(lang==="es"?" %":"%"):"–"];
@@ -1408,7 +1477,7 @@ const w=t.why;sec("comprar",w.h,`<div class="why"><p class="stat"><b>${w.stat}</
 sec("comparar",t.cmp.h,table(t.cmp,"four")+`<p class="small" style="max-width:95ch">${t.cmp.note}</p>`);
 const r=t.roi;sec("ahorro",r.h,`<p class="lead">${r.p}</p><div class="calc"><div class="fields">${r.f.map((f,i)=>`<label>${f[0]}<small>${f[1]}</small><input type="number" min="0" ${i===2||i===3?'max="100"':""} id="v${i}" data-i="${i}" value="${V[i]}" inputmode="numeric"></label>`).join("")}</div><div class="res" id="res" aria-live="polite"></div></div><details><summary>${r.how}</summary><p>${r.howP}</p></details>`);roi();
 const c=t.price;sec("precios",c.h,`<p class="lead">${c.p}</p><div class="plans">${c.items.map((x,i)=>`<div class="${i===1?"key":""}"><h3>${x[0]}</h3><p class="n">${x[1]}</p><p>${x[2]}</p>${ul(x[3])}</div>`).join("")}</div><p class="punch2">${c.risk}</p><h3>${c.wayH}</h3><div class="ways">${c.ways.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>${talk(t.end.cta)}<p class="small" style="max-width:95ch">${c.note}</p>`);
-const a=t.agent;sec("agentes",a.h,`<p class="lead">${a.p}</p><div class="ag"><div><h3>${a.outH}</h3><pre tabindex="0">${a.out}</pre><p class="small">${a.cap}</p></div><div><h3>${a.nextH}</h3>${a.next.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}<p class="soon">${a.state}</p></div></div><h3>${a.ruleH}</h3><ul class="rules">${a.rules.map(x=>`<li>${x}</li>`).join("")}</ul>`);
+const a=t.agent;sec("agentes",a.h,`<p class="lead">${a.p}</p><div class="tabs" id="atabs" role="group" aria-label="${a.pick}"></div><div class="ag" id="agent" aria-live="polite"></div><div class="two"><div><h3>${a.todayH}</h3><p>${a.today}</p></div><div><h3>${a.ruleH}</h3>${ul(a.rules)}</div></div><p class="soon">${a.soon}</p>`);agent();
 const n=t.inst;sec("instalar",n.h,`<p class="lead">${n.p}</p>${table(n,"three")}<div class="two"><div><h3>${n.needH}</h3>${ul(n.need)}</div><div><h3>${n.notH}</h3>${ul(n.not)}</div></div>`);
 const g=t.eng;sec("ingenieros",g.h,`<p class="lead">${g.p}</p><div class="codes"><div><h3>${g.code}</h3><pre tabindex="0">${D.yaml}</pre></div><div><h3>${g.run}</h3><pre tabindex="0">${D.run}</pre></div></div>${items(g.items)}`);
 const p=t.proof;sec("pruebas",p.h,`<p class="lead">${p.p}</p><div class="nums">${p.nums.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join("")}</div><div class="shots">${p.shots.map(s=>`<figure><img src="img/${s[0]}.webp" loading="lazy" alt="${s[1]}"><figcaption><h3>${s[1]}</h3><p>${s[2]}</p></figcaption></figure>`).join("")}</div><div class="lim"><h3>${p.limH}</h3>${ul(p.lim)}<p><b>${p.limEnd}</b></p></div>`);
@@ -1417,6 +1486,7 @@ sec("end",t.end.h,`<p class="lead">${t.end.p}</p>${talk(t.end.cta)}`);
 $("srcH").textContent=t.srcH;$("sources").innerHTML=D.sources.map(s=>`<li><a href="${s[2]}" rel="noopener noreferrer">${s[lang==="es"?0:1]}</a></li>`).join("");$("foot").textContent=t.foot};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.i;fixed=false;demo();$("tab"+tab).focus()});
 $("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;change=+b.dataset.i;meta();$("mtab"+change).focus()});
+$("agentes").addEventListener("click",e=>{const b=e.target.closest("#atabs button");if(!b)return;who=+b.dataset.i;agent();$("atab"+who).focus()});
 $("vs").addEventListener("click",e=>{if(e.target.id!=="fix")return;fixed=!fixed;demo();$("fix").focus()});
 $("ahorro").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined)return;V[i]=Math.min(Math.max(0,+e.target.value||0),i==2||i==3?100:1e9);roi()});
 $("langs").addEventListener("click",e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem("lang",l)}catch(e){}draw()});draw()}
