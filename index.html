@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Metadata-Driven Data Platform Accelerator for Snowflake</title>
+<meta name="description" content="Declare sources, contracts, schedules and quality rules as reviewed code. Plan, promote and audit data pipelines across DEV, TEST and PROD with Snowflake, Apache Airflow and dbt.">
+<meta property="og:title" content="Metadata-Driven Data Platform Accelerator for Snowflake">
+<meta property="og:description" content="Declare your data platform. Review every change. Audit every run.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 10h22' stroke='%236A2C91' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M27 10v12H9' fill='none' stroke='%230B7A55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='10' r='3.5' fill='%23fff' stroke='%2317202A' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3F5F7;--surface:#FFFFFF;--ink:#17202A;--ink-2:#4A5765;--ink-3:#5F6B79;
+  --rule:#CDD5DD;--rule-2:#E3E8ED;
+  --change:#6A2C91;--change-soft:#EFE6F6;--on-change:#FFFFFF;
+  --run:#0B7A55;--run-soft:#E3F3EC;--on-run:#FFFFFF;
+  --feedback:#8995A2;--focus:#6A2C91;
+  --font-sign:"Bahnschrift","DIN Alternate","DIN Next LT Pro","D-DIN","Barlow","Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif;
+  --font-read:"Charter","Bitstream Charter","Sitka Text","Cambria","Georgia",serif;
+  --wrap:1160px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#11161C;--surface:#182029;--ink:#E7ECF1;--ink-2:#AEB9C5;--ink-3:#8D99A6;
+    --rule:#33404D;--rule-2:#263039;
+    --change:#A879D6;--change-soft:#2A2235;--on-change:#11161C;
+    --run:#38B083;--run-soft:#152E26;--on-run:#11161C;
+    --feedback:#7F8C99;--focus:#A879D6;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font-read);font-kerning:normal;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-sign);font-stretch:94%;color:var(--ink);margin:0}
+p{margin:0}
+a{color:var(--change);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:8px;font-family:var(--font-sign)}
+.skip:focus{left:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.muted{color:var(--ink-2)}
+.sign{font-family:var(--font-sign)}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--rule-2)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-top:9px}
+.brand{display:block;flex:1 1 0;min-width:0;font-family:var(--font-sign);font-weight:600;font-size:.9375rem;line-height:1.25;color:var(--ink);text-decoration:none;padding:4px 0}
+.brand small{font-weight:400;font-size:inherit;color:var(--ink-2)}
+.nav{order:3;flex-basis:100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;margin:0 -9px;padding-bottom:5px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--font-sign);font-size:.875rem;color:var(--ink-2);text-decoration:none;padding:6px 9px;border-radius:6px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--paper)}
+.nav a[aria-current="true"]{color:var(--ink);background:var(--change-soft)}
+.tools{display:flex;align-items:center;gap:14px;flex:none;margin-left:auto}
+.lang{display:inline-flex;border:1px solid var(--ink-3);border-radius:8px;overflow:hidden}
+.lang button{font:600 .8125rem/1 var(--font-sign);padding:7px 10px;background:transparent;color:var(--ink-2);border:0;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.repo{font-family:var(--font-sign);font-size:.875rem;white-space:nowrap}
+.progress{height:3px;background:var(--change);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:520px){.repo{display:none}.brand{font-size:.875rem}}
+
+/* Hero */
+.hero{padding:clamp(36px,6vw,72px) 0 32px}
+.hero h1{font-size:clamp(2.125rem,1.1rem + 3.8vw,3.625rem);line-height:1.04;letter-spacing:-.012em;font-weight:650;margin-bottom:22px}
+.hero h1 span{display:block}
+.lead{font-size:1.1875rem;line-height:1.55;color:var(--ink-2);max-width:62ch;margin-bottom:26px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:28px;font-family:var(--font-sign)}
+.status>div{flex:1 1 280px}
+.status strong{display:block;font-weight:600;font-size:1rem}
+.status span{display:block;color:var(--ink-2);font-size:.875rem}
+.mini{flex:none}
+.mini-ln{stroke:var(--ink-3);stroke-width:2}
+.mini-done{fill:var(--ink)}
+.mini-next{fill:var(--surface);stroke:var(--change);stroke-width:2.5}
+.mini-planned{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.btn{display:inline-block;font:600 1rem/1.2 var(--font-sign);padding:12px 18px;border-radius:10px;text-decoration:none;border:2px solid transparent}
+.btn-primary{background:var(--change);color:var(--on-change)}
+.btn-primary:hover{text-decoration:underline}
+.btn-secondary{border-color:var(--ink-3);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--ink)}
+
+/* Route map */
+.map{background:var(--surface);border:1px solid var(--rule-2);border-radius:18px;padding:22px clamp(14px,2.4vw,28px) 18px}
+.map-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:6px}
+.map-head h2{font-size:1.1875rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font:400 .8125rem var(--font-sign);color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:8px}
+.key{display:inline-block;width:24px;height:0;border-top:5px solid;border-radius:3px}
+.key-change{border-color:var(--change)}.key-run{border-color:var(--run)}
+.key-fb{border-top:3px dashed var(--feedback);border-radius:0}
+.key-gate{width:10px;height:10px;border:0;background:var(--ink);transform:rotate(45deg);border-radius:1px}
+#route svg{display:block;width:100%;height:auto;margin:6px auto 0}
+#route svg.v{max-width:420px}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ln-change{stroke:var(--change);stroke-width:10}
+.ln-run{stroke:var(--run);stroke-width:10}
+.ln-fb{stroke:var(--feedback);stroke-width:4;stroke-dasharray:9 9;stroke-linecap:butt}
+.pill-bg{fill:var(--change-soft);stroke:var(--change);stroke-width:2}
+.pill-bg.on{stroke-width:4}
+.stop{cursor:pointer;outline:none}
+.stop .hit{fill:transparent}
+.stop .ring{fill:none;stroke:var(--focus);stroke-width:3;opacity:0}
+.stop:focus-visible .ring{opacity:1}
+.stop .dot{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.stop:hover .dot{stroke-width:4.5}
+.stop .num{font:700 12px var(--font-sign);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.stop .lbl{font:600 14px var(--font-sign);fill:var(--ink)}
+.stop[aria-pressed="true"][data-path="change"] .dot{fill:var(--change);stroke:var(--change)}
+.stop[aria-pressed="true"][data-path="run"] .dot{fill:var(--run);stroke:var(--run)}
+.stop[aria-pressed="true"][data-path="change"] .num{fill:var(--on-change)}
+.stop[aria-pressed="true"][data-path="run"] .num{fill:var(--on-run)}
+.env-dot{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.deploy[aria-pressed="true"] .env-dot{fill:var(--change);stroke:var(--change)}
+.env-lbl{font:600 12px var(--font-sign);fill:var(--ink-2)}
+.gate{fill:var(--ink)}
+.cap{margin-top:12px;min-height:3.3em;font-size:1rem;line-height:1.5}
+.cap strong{font-family:var(--font-sign);font-weight:600}
+
+/* Sections */
+.sec{padding:clamp(56px,8vw,96px) 0 0}
+.sec-head{max-width:68ch;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.75rem,1.2rem + 1.9vw,2.375rem);line-height:1.12;font-weight:650;margin-bottom:14px;letter-spacing:-.005em}
+.sec-head p{font-size:1.125rem;color:var(--ink-2)}
+.more{margin-top:26px;font-family:var(--font-sign);font-size:.9375rem}
+h3.sub{font-size:1.3125rem;font-weight:600;margin:44px 0 16px}
+
+/* Problem */
+.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;list-style:none;margin:0;padding:0}
+.questions li{border-top:3px solid var(--ink);padding-top:14px}
+.questions h3{font-size:clamp(1.25rem,1rem + .8vw,1.5rem);line-height:1.2;font-weight:600;margin-bottom:8px}
+.questions p{color:var(--ink-2);max-width:52ch}
+.closing{margin-top:34px;font-family:var(--font-sign);font-size:1.125rem;font-weight:600;max-width:60ch}
+@media (max-width:760px){.questions{grid-template-columns:1fr}}
+
+/* Sequences */
+.seq{--gap:28px;list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);position:relative}
+.seq>li{position:relative;padding-top:48px}
+.seq>li:not(:last-child)::after{content:"";position:absolute;top:15px;left:33px;right:calc(-1 * var(--gap));height:3px;background:var(--ink-3)}
+.mk{position:absolute;top:0;left:0;width:33px;height:33px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);display:grid;place-items:center;font:700 .8125rem/1 var(--font-sign);color:var(--ink)}
+.mk[data-path="change"]{border-color:var(--change)}
+.mk[data-path="run"]{border-color:var(--run)}
+.seq h3{font-size:1.1875rem;font-weight:600;margin-bottom:6px}
+.seq p{font-size:1rem;color:var(--ink-2)}
+@media (max-width:860px){
+  .seq{--gap:22px;grid-auto-flow:row}
+  .seq>li{padding:3px 0 0 52px;min-height:36px}
+  .seq>li:not(:last-child)::after{top:33px;bottom:calc(-1 * var(--gap));left:15px;right:auto;width:3px;height:auto}
+}
+.not{margin-top:30px;padding-top:16px;border-top:1px solid var(--rule);max-width:68ch;color:var(--ink-2)}
+
+/* Architecture */
+.panel{background:var(--surface);border:1px solid var(--rule-2);border-radius:18px;padding:18px clamp(14px,2.4vw,26px) 22px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px;font-family:var(--font-sign)}
+.toolbar .tl{font-size:.875rem;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--ink-3);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 12px;font:600 .875rem/1.1 var(--font-sign);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.seg button+button{border-left:1px solid var(--ink-3)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg i{display:inline-block;width:14px;height:0;border-top:4px solid;border-radius:2px}
+@media (max-width:520px){.seg{display:flex;width:100%}.seg button{flex:1;justify-content:center;padding:7px 6px;font-size:.8125rem}}
+.arch-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;font-family:var(--font-sign);font-size:.8125rem;color:var(--ink-2);margin:0 0 6px}
+@media (max-width:940px){.swipe{display:block}}
+#arch svg{display:block;width:100%;min-width:860px;height:auto}
+.zone{fill:none;stroke:var(--rule);stroke-width:1.5}
+.zone-t{font:600 15px var(--font-sign);fill:var(--ink)}
+.zone-n{font:400 12.5px var(--font-sign);fill:var(--ink-2)}
+.edge{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.halo{fill:none;stroke:var(--surface);stroke-width:9}
+.e-change{stroke:var(--change)}
+.e-run{stroke:var(--run)}
+.ah-change{fill:var(--change)}
+.ah-run{fill:var(--run)}
+.elbl{font:500 12px var(--font-sign);fill:var(--ink-2);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.g-change,.g-run,.node{transition:opacity .2s ease}
+svg[data-view="change"] .g-run,svg[data-view="change"] .node.p-run{opacity:.16}
+svg[data-view="run"] .g-change,svg[data-view="run"] .node.p-change{opacity:.16}
+.node{cursor:pointer;outline:none}
+.node .box{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.5}
+.node:hover .box{stroke:var(--ink)}
+.node[aria-pressed="true"] .box{stroke:var(--ink);stroke-width:3.5}
+.node .ring{fill:none;stroke:var(--focus);stroke-width:3;opacity:0}
+.node:focus-visible .ring{opacity:1}
+.node .t{font:600 14px var(--font-sign);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips button{border:1px solid var(--ink-3);background:var(--surface);border-radius:999px;padding:6px 12px;font:500 .875rem/1.1 var(--font-sign);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+@media (max-width:760px){.chips{display:flex}}
+.ap{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule-2)}
+.ap h3{font-size:1.3125rem;font-weight:600}
+.ap h3 span{display:block;font-size:.875rem;font-weight:400;color:var(--ink-2);margin-top:2px}
+.facts{display:grid;grid-template-columns:2fr 1.3fr 1.5fr .9fr;gap:18px 28px;margin:14px 0 0}
+.facts dt{font:600 .8125rem var(--font-sign);color:var(--ink-2);margin-bottom:4px}
+.facts dd{margin:0;font-size:1rem}
+.facts dd a{font-family:var(--font-sign);margin-right:10px;white-space:nowrap}
+.arch-hint{font-family:var(--font-sign);font-size:.875rem;color:var(--ink-2);margin-top:10px}
+@media (max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}}
+
+/* Control plane */
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;list-style:none;margin:0;padding:0}
+.planes li{border-top:4px solid var(--ink-3);padding-top:12px}
+.planes li[data-path="change"]{border-color:var(--change)}
+.planes li[data-path="run"]{border-color:var(--run)}
+.planes li[data-path="control"]{border-color:var(--ink)}
+.planes h3{font-size:1.1875rem;font-weight:600}
+.planes .where{font-family:var(--font-sign);font-size:.875rem;color:var(--ink-2);margin:2px 0 8px}
+.planes p{font-size:1rem}
+@media (max-width:760px){.planes{grid-template-columns:1fr}}
+.loop{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:24px 36px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:4px 8px}
+.step-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:6px 10px;cursor:pointer;font:500 1rem/1.2 var(--font-sign);color:var(--ink)}
+.step-btn:hover{background:var(--surface);border-color:var(--rule-2)}
+.step-btn[aria-pressed="true"]{background:var(--surface);border-color:var(--ink-3);font-weight:600}
+.step-btn .n{flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--change);display:grid;place-items:center;font:700 .75rem/1 var(--font-sign)}
+.step-btn[data-path="run"] .n{border-color:var(--run)}
+.step-btn[aria-pressed="true"][data-path="change"] .n{background:var(--change);color:var(--on-change)}
+.step-btn[aria-pressed="true"][data-path="run"] .n{background:var(--run);color:var(--on-run)}
+.step-panel{background:var(--surface);border:1px solid var(--rule-2);border-radius:18px;padding:22px clamp(16px,2.6vw,30px)}
+.step-h{font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-h .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 .9375rem/1 var(--font-sign);background:var(--change);color:var(--on-change)}
+.step-h .n[data-path="run"]{background:var(--run);color:var(--on-run)}
+.step-text{font-size:1.125rem;max-width:60ch}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:18px 0 0}
+.kv dt{font:600 .8125rem var(--font-sign);color:var(--ink-2);margin-bottom:3px}
+.kv dd{margin:0}
+.step-nav{display:flex;gap:10px;margin-top:22px}
+.btn-sm{font:600 .9375rem/1.1 var(--font-sign);padding:9px 14px;border-radius:9px;border:1.5px solid var(--ink-3);background:transparent;color:var(--ink);cursor:pointer}
+.btn-sm:hover:not(:disabled){border-color:var(--ink)}
+.btn-sm:disabled{opacity:.45;cursor:default}
+@media (max-width:900px){.loop{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+.tag{display:inline-block;font:600 .75rem/1.4 var(--font-sign);color:var(--ink-2);border:1px solid var(--ink-3);border-radius:4px;padding:1px 7px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.45}
+.tbl caption{text-align:left;margin-bottom:10px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid var(--rule-2)}
+.tbl thead th{font:600 .8125rem/1.3 var(--font-sign);color:var(--ink-2);border-bottom:2px solid var(--ink-3)}
+.tbl tbody th{font:600 .9375rem/1.35 var(--font-sign);color:var(--ink);white-space:nowrap}
+.tbl.env td,.tbl.env thead th{min-width:150px}
+.spec td:first-child{border-left:4px solid var(--change);padding-left:12px}
+.spec td:last-child{border-left:4px solid var(--run);padding-left:12px}
+.spec thead th:first-child,.spec thead th:last-child{padding-left:16px}
+
+/* Lifecycle */
+.stage-dl{margin:6px 0 0}
+.stage-dl dt{font:600 .75rem var(--font-sign);color:var(--ink-3);margin-top:8px}
+.stage-dl dd{margin:0;font-size:.9375rem;line-height:1.45}
+.rule{margin-top:30px;font-family:var(--font-sign);font-size:1.125rem;font-weight:600;max-width:64ch;padding-left:16px;border-left:4px solid var(--ink)}
+
+/* Environments */
+.pipe .gate-n{display:inline-flex;align-items:center;gap:7px;font:600 .8125rem var(--font-sign);color:var(--ink-2);margin-top:6px}
+.pipe .gate-n i{width:9px;height:9px;background:var(--ink);transform:rotate(45deg);display:inline-block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:34px}
+.two h3{font-size:1.125rem;font-weight:600;margin-bottom:8px}
+.two ul{margin:0;padding-left:1.1em}
+.two li{margin:3px 0}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+
+/* Benefits */
+.aud{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);margin:0;max-width:980px}
+.aud dt,.aud dd{padding:12px 0;border-bottom:1px solid var(--rule-2);margin:0}
+.aud dt{font:600 1rem/1.4 var(--font-sign);padding-right:24px}
+@media (max-width:640px){.aud{grid-template-columns:1fr}.aud dt{border-bottom:0;padding-bottom:0}}
+.kpis{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px 28px}
+.kpi{border-top:3px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.kpi .lb{font:500 .9375rem/1.3 var(--font-sign);color:var(--ink-2);min-height:2.6em}
+.kpi .vl{font:650 2.125rem/1.1 var(--font-sign);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi .nt{font-size:.875rem;color:var(--ink-2)}
+.kpi .tag{align-self:flex-start;margin-top:auto}
+.kpi .nt+.tag{margin-top:auto}
+@media (max-width:420px){.kpi .lb{min-height:0}}
+.note{margin-top:20px;font-size:.9375rem;color:var(--ink-2);max-width:72ch}
+
+/* Roadmap: a timetable, one row per phase */
+.phases{display:block;max-width:980px}
+.phases>li{display:grid;grid-template-columns:76px minmax(180px,250px) minmax(0,1fr) 100px;gap:2px 20px;align-items:baseline;padding:13px 0 13px 52px;border-bottom:1px solid var(--rule-2)}
+.phases>li:not(:last-child)::after{top:43px;bottom:-12px;left:14px;right:auto;width:3px;height:auto}
+.phases .mk{top:10px;width:30px;height:30px}
+.phases .mk.done{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.phases .mk.next{border-color:var(--change);box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 12px var(--change)}
+.phases .mk.planned{border-color:var(--ink-3);border-width:2px}
+.phases .ph{font:500 .875rem var(--font-sign);color:var(--ink-2)}
+.phases h3{font-size:1.0625rem;font-weight:600}
+.phases p{font-size:.9375rem;color:var(--ink-2)}
+.st{font:600 .875rem var(--font-sign);color:var(--ink-2);text-align:right}
+.st.next{color:var(--change)}
+@media (max-width:720px){
+  .phases>li{grid-template-columns:1fr;padding:10px 0 12px 52px}
+  .st{text-align:left}
+}
+
+/* Canvas */
+.canvas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.canvas section{padding:16px 18px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.canvas section:nth-child(4n){border-right:0}
+.canvas section:nth-last-child(-n+4){border-bottom:0}
+.canvas h3{font-size:1.0625rem;font-weight:600;margin-bottom:8px}
+.canvas ul{margin:0;padding-left:1.05em;font-size:.9375rem;line-height:1.45}
+.canvas li{margin:2px 0}
+@media (max-width:900px){
+  .canvas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .canvas section:nth-child(4n){border-right:1px solid var(--rule)}
+  .canvas section:nth-child(2n){border-right:0}
+  .canvas section:nth-last-child(-n+4){border-bottom:1px solid var(--rule)}
+  .canvas section:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:540px){
+  .canvas{grid-template-columns:1fr}
+  .canvas section,.canvas section:nth-child(4n),.canvas section:nth-child(2n){border-right:0}
+  .canvas section:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+  .canvas section:last-child{border-bottom:0}
+}
+
+/* Footer */
+.foot{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--rule);background:var(--surface);padding:34px 0 44px;font-size:.9375rem;color:var(--ink-2)}
+.foot p{max-width:80ch;margin-bottom:10px}
+.foot ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--font-sign)}
+noscript p{background:var(--surface);border:1px solid var(--rule);padding:14px 18px;border-radius:10px;margin:20px 0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  :root{--paper:#fff;--surface:#fff}
+  .bar,.skip,.cta,.toolbar,.chips,.step-nav,.progress{display:none!important}
+  .sec{padding-top:28px;break-inside:avoid-page}
+  .map,.panel,.step-panel{border-color:#999}
+  #arch svg{min-width:0}
+  .canvas{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><span data-t="brand">Metadata-Driven Data Platform Accelerator</span> <small data-t="brandSuffix">for Snowflake</small></a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#problem" data-t="nav.problem">Problem</a>
+      <a href="#solution" data-t="nav.solution">Solution</a>
+      <a href="#architecture" data-t="nav.architecture">Architecture</a>
+      <a href="#control" data-t="nav.control">Control plane</a>
+      <a href="#lifecycle" data-t="nav.lifecycle">Lifecycle</a>
+      <a href="#environments" data-t="nav.environments">Environments</a>
+      <a href="#benefits" data-t="nav.benefits">Benefits</a>
+      <a href="#roadmap" data-t="nav.roadmap">Roadmap</a>
+      <a href="#canvas" data-t="nav.canvas">Canvas</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" id="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+      </div>
+      <a class="repo" id="repo-link" href="#top" data-t="repoLink">Technical repository</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h"><span>Declare your data platform.</span><span>Review every change.</span><span>Audit every run.</span></h1>
+      <p class="lead" data-t="hero.lead">An accelerator for Snowflake that turns reviewed declarations of sources, contracts, schedules and quality rules into governed pipelines across DEV, TEST and PROD, coordinated by Apache Airflow and transformed with dbt.</p>
+      <div class="status" id="status"></div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#architecture" data-t="hero.ctaPrimary">See how it works</a>
+        <a class="btn btn-secondary" id="cta-docs" href="#top" data-t="hero.ctaSecondary">Read the technical documentation</a>
+      </div>
+      <noscript><p>This page needs JavaScript. / Esta página necesita JavaScript.</p></noscript>
+      <div class="map">
+        <div class="map-head">
+          <h2 data-t="hero.mapTitle">The route of every change and every run</h2>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <div id="route"></div>
+        <p class="cap" id="route-cap" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="problem" aria-labelledby="problem-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="problem-h" data-t="problem.title"></h2><p data-t="problem.intro"></p></header>
+      <ul class="questions" id="questions"></ul>
+      <p class="closing" data-t="problem.closing"></p>
+      <p class="more"><a data-more="problem" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="solution" aria-labelledby="solution-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="solution-h" data-t="solution.title"></h2><p data-t="solution.intro"></p></header>
+      <ol class="seq" id="solution-steps"></ol>
+      <p class="not" data-t="solution.not"></p>
+      <p class="more"><a data-more="solution" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="today" aria-labelledby="today-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="today-h" data-t="today.title"></h2><p data-t="today.intro"></p></header>
+      <dl class="aud" id="today-list"></dl>
+    </div>
+  </section>
+
+  <section class="sec" id="architecture" aria-labelledby="architecture-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="architecture-h" data-t="architecture.title"></h2><p data-t="architecture.intro"></p></header>
+      <div class="panel">
+        <div class="toolbar">
+          <span class="tl" id="view-label" data-t="architecture.viewLabel"></span>
+          <div class="seg" id="arch-view" role="group" aria-labelledby="view-label"></div>
+        </div>
+        <p class="swipe" data-t="architecture.swipe"></p>
+        <div class="arch-scroll"><div id="arch"></div></div>
+        <ul class="chips" id="arch-chips"></ul>
+        <div class="ap" id="arch-panel" aria-live="polite"></div>
+      </div>
+      <p class="more"><a data-more="architecture" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="control" aria-labelledby="control-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="control-h" data-t="control.title"></h2><p data-t="control.intro"></p></header>
+      <ul class="planes" id="planes"></ul>
+      <h3 class="sub" data-t="control.loopTitle"></h3>
+      <div class="loop">
+        <ol class="steps" id="steps"></ol>
+        <div class="step-panel" id="step-panel" aria-live="polite"></div>
+      </div>
+      <h3 class="sub" data-t="control.specTitle"></h3>
+      <p class="measure" style="max-width:68ch;margin-bottom:14px" data-t="control.specIntro"></p>
+      <div class="tbl-wrap"><table class="tbl spec" id="spec"></table></div>
+      <p class="more"><a data-more="control" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="lifecycle" aria-labelledby="lifecycle-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="lifecycle-h" data-t="lifecycle.title"></h2><p data-t="lifecycle.intro"></p></header>
+      <ol class="seq" id="stages"></ol>
+      <p class="rule" data-t="lifecycle.rule"></p>
+      <h3 class="sub" data-t="lifecycle.typesTitle"></h3>
+      <div class="tbl-wrap"><table class="tbl" id="types"></table></div>
+      <p class="more"><a data-more="lifecycle" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="environments" aria-labelledby="environments-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="environments-h" data-t="environments.title"></h2><p data-t="environments.intro"></p></header>
+      <h3 class="sub" style="margin-top:0" data-t="environments.pipelineTitle"></h3>
+      <ol class="seq pipe" id="pipe"></ol>
+      <h3 class="sub" data-t="environments.tableTitle"></h3>
+      <div class="tbl-wrap"><table class="tbl env" id="env-table"></table></div>
+      <div class="two" id="shared"></div>
+      <p class="note" data-t="environments.rollback"></p>
+      <p class="more"><a data-more="environments" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="benefits" aria-labelledby="benefits-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="benefits-h" data-t="benefits.title"></h2><p data-t="benefits.intro"></p></header>
+      <dl class="aud" id="audiences"></dl>
+      <h3 class="sub" data-t="benefits.targetsTitle"></h3>
+      <ul class="kpis" id="kpis"></ul>
+      <p class="note" data-t="benefits.targetsNote"></p>
+      <p class="more"><a data-more="benefits" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="roadmap-h" data-t="roadmap.title"></h2><p data-t="roadmap.intro"></p></header>
+      <ol class="seq phases" id="phases"></ol>
+      <p class="more"><a data-more="roadmap" href="#"></a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="canvas" aria-labelledby="canvas-h">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="canvas-h" data-t="canvas.title"></h2><p data-t="canvas.intro"></p></header>
+      <div class="canvas" id="canvas-grid"></div>
+      <p class="more"><a data-more="canvas" href="#"></a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<script type="application/json" id="site-data">{"meta": {"version": "v1", "date": "2026-12-23", "repoUrl": "", "branch": "main", "standalone": true}, "docs": {}, "adrs": {}, "archAdrs": {"repo": ["0003", "0004"], "cicd": ["0009", "0010", "0011"], "sched": ["0005", "0015", "0016"], "workers": ["0007", "0016"], "control": ["0006", "0007"], "raw": ["0016", "0012"], "dbt": ["0013", "0014"], "analytics": ["0013", "0017"], "sources": ["0016"], "channels": ["0017"], "consumers": ["0011"]}, "roadmap": [{"status": "done"}, {"status": "done"}, {"status": "next"}, {"status": "next"}, {"status": "next"}, {"status": "next"}, {"status": "next"}, {"status": "next"}, {"status": "next"}], "text": {"en": {"docTitle": "Metadata-Driven Data Platform Accelerator for Snowflake", "skip": "Skip to content", "brand": "Metadata-Driven Data Platform Accelerator", "brandSuffix": "for Snowflake", "navLabel": "Sections", "langLabel": "Language", "nav": {"problem": "Problem", "solution": "Solution", "architecture": "Architecture", "control": "Control plane", "lifecycle": "Lifecycle", "environments": "Environments", "benefits": "Benefits", "roadmap": "Roadmap", "canvas": "Canvas"}, "env": {"dev": "DEV", "test": "TEST", "prod": "PROD"}, "hero": {"titleLines": ["Declare your data platform.", "Review every change.", "Audit every run."], "lead": "An accelerator for Snowflake that turns reviewed declarations of sources, contracts, schedules and quality rules into governed pipelines across DEV, TEST and PROD, coordinated by Apache Airflow and transformed with dbt.", "status": "It works from the source to the report, in DEV, TEST and PROD, on a local engine with synthetic data.", "statusNote": "The current version has not run on Snowflake yet: an earlier one did, in a trial account. Cost control, lineage and watching data loaded by other tools are designed, not built.", "ctaPrimary": "See how it works", "mapTitle": "The route of every change and every run", "mapLabel": "Route map of the ten steps. Select a stop to read about it.", "mapHint": "Select a stop to see what happens there.", "seeAll": "See all ten steps", "legendChange": "Change path, in GitHub", "legendRun": "Run path, in every environment", "legendFeedback": "Feedback to the next change", "legendGate": "Human approval", "stepWord": "Step"}, "steps": {"declare": {"name": "Declare", "q": "What do we want?", "where": "Git, in a Pull Request", "text": "Sources, entities, contracts, schedules and quality rules are written as short YAML files and reviewed like code."}, "validate": {"name": "Validate", "q": "Is it well-formed, consistent and allowed?", "where": "CI, without any credentials", "text": "Schemas, references, naming, guardrails and contract compatibility are checked automatically on every change."}, "plan": {"name": "Plan", "q": "What will change, where, at what cost, and who must approve?", "where": "CI, with read-only access", "text": "The impact plan compares the change with what each environment runs today, and estimates its cost."}, "approve": {"name": "Approve", "q": "Did the right people agree?", "where": "The Pull Request", "text": "Approvers follow from the type of change: the domain owner, the platform team and the owners of affected consumers."}, "release": {"name": "Release", "q": "What exactly are we deploying?", "where": "CI, once per merge", "text": "One immutable release is built. It is never rebuilt for another environment."}, "deploy": {"name": "Deploy", "q": "Is each environment running what was approved?", "where": "DEV, TEST and PROD, each with its own identity", "text": "DEV and TEST are updated automatically once checks pass. PROD waits for a human approval."}, "resolve": {"name": "Resolve", "q": "What must this run do right now?", "where": "Snowflake, read once by Airflow", "text": "One query returns the run's plan, including temporary operational overrides, and confirms the deployed release."}, "execute": {"name": "Execute", "q": "Did the work happen?", "where": "Airflow workers, Snowflake and dbt", "text": "Data is extracted, loaded into RAW and transformed into marts with tests and contracts."}, "record": {"name": "Record", "q": "What happened, with which plan and version?", "where": "The ledger in Snowflake", "text": "Append-only events record every run. Watermarks advance in the same transaction as the data."}, "observe": {"name": "Observe", "q": "Does reality match what was declared?", "where": "Snowflake quality, freshness, lineage and cost", "text": "Gaps raise alerts and become the next reviewed change."}}, "problem": {"title": "Four questions most data platforms cannot answer quickly", "intro": "Platforms usually grow one hand-built pipeline at a time. Each new source brings its own code, settings, tests and alerts, so the platform's real behaviour ends up spread across tools and people.", "items": [{"q": "What exactly runs, and when?", "today": "Today the answer lives in pipeline code, tool settings and someone's memory."}, {"q": "Who approved this rule, and when did it reach production?", "today": "Approvals sit in chats and emails, and production is sometimes changed by hand."}, {"q": "Did last night's load work, and is the data complete?", "today": "Someone reads logs, or a business user notices first."}, {"q": "What does each pipeline cost, and who uses it?", "today": "Credits arrive as a single bill with no owner."}], "closing": "The result: onboarding a new source takes weeks, and every audit turns into an investigation."}, "solution": {"title": "Declare once, and let the platform do the repetitive work", "intro": "The accelerator replaces hand-built pipelines with reviewed declarations and one governed way to change and run them.", "steps": [{"name": "Declare", "path": "change", "text": "Teams describe each source and its rules in a short, reviewed file instead of writing a new pipeline."}, {"name": "Plan", "path": "change", "text": "Before approval, every change shows what will change in each environment, what it will cost and who must approve."}, {"name": "Promote", "path": "change", "text": "One tested release moves from DEV to TEST to PROD. Production always waits for a person to approve."}, {"name": "Observe", "path": "run", "text": "Every run records what it did, under which approved version, with its quality and its cost."}], "not": "It does not replace Snowflake, Airflow or dbt. It coordinates and governs them, inside the client's own accounts."}, "today": {"title": "What already works", "intro": "Built and tested with synthetic data on a local engine. Loading, transformation and promotion were also tested on Snowflake with an earlier version.", "items": [["Bring in data", "Files, buckets with the S3 interface, PostgreSQL and MySQL databases, and REST APIs, each described in a short file."], ["Stop bad data", "Rules check each day before it is loaded. If one is broken, nothing of that day gets in, and the message says which line to correct."], ["Hear about it first", "Each team receives its own alerts when a load fails or data is late, with urgent messages apart from warnings."], ["Change without surprises", "Every change shows its effect in each environment. Production changes only when a person approves a release that already passed the tests."], ["Go back", "The previous release returns with the same command, and the data stays."], ["Know your tables", "A data dictionary shows where every table comes from, and a check finds what somebody changed by hand."], ["Install it", "One command creates a working platform for a new client. Airflow runs on Docker or on Kubernetes with its official chart."]]}, "architecture": {"title": "Three systems, each the owner of one truth", "intro": "GitHub holds what should exist. Snowflake holds what is deployed, what happened and the data itself. Airflow decides when work runs. Select a component to see its role.", "viewLabel": "Highlight", "views": {"both": "Both paths", "change": "Change path", "run": "Run path"}, "zones": {"github": "GitHub", "airflow": "Apache Airflow", "snowflake": "Snowflake"}, "zoneNotes": {"github": "Intent and review", "airflow": "Coordination", "snowflake": "Deployed state, facts and data"}, "panel": {"role": "Role", "truth": "Source of truth for", "never": "Never", "decisions": "Decisions"}, "hint": "Select a component in the diagram.", "swipe": "Scroll sideways to see the whole diagram.", "chipsLabel": "Components", "diagramLabel": "Architecture diagram", "edges": {"release": "release", "deploy": "deploy", "plan": "plan", "extract": "extract", "load": "load", "same": "same transaction", "trigger": "run dbt", "alerts": "alerts"}, "nodes": {"repo": {"name": "Repository", "system": "GitHub", "role": "Holds the declared intent: metadata, product code, the dbt project, Snowflake object definitions and documentation. Every change arrives as a Pull Request.", "truth": "What should exist, and under which rules.", "never": "Contacted by running pipelines. A GitHub outage pauses changes, not data."}, "cicd": {"name": "CI/CD", "system": "GitHub Actions", "role": "Validates and plans each Pull Request, builds one release per merge and promotes it through DEV, TEST and PROD with a separate identity per environment.", "truth": "Nothing. It moves approved releases.", "never": "Deploys to PROD without a human approval, or stores Snowflake credentials."}, "sched": {"name": "Scheduler", "system": "Apache Airflow", "role": "Builds DAGs from the manifest shipped with the release and decides when each task runs. Each run starts by reading its plan from Snowflake once.", "truth": "Scheduling state only.", "never": "Queries Snowflake just to draw DAGs, or keeps business state. It can be rebuilt from a release."}, "workers": {"name": "Workers", "system": "Apache Airflow", "role": "Run connectors that extract from source systems, stage files and load them into RAW.", "truth": "Nothing. Every result is recorded in Snowflake.", "never": "Move a watermark outside the transaction that loads the data."}, "control": {"name": "Control plane", "system": "Snowflake, CONTROL database", "role": "Holds the deployed metadata, deployment records, the append-only execution ledger, watermarks, expiring overrides and the effective plan of each run.", "truth": "What is deployed, and what happened.", "never": "Edited by hand. Intent arrives only through releases; operational overrides expire on their own."}, "raw": {"name": "RAW", "system": "Snowflake", "role": "Keeps the append-only history of every source as received, with load details on every row.", "truth": "The data as it arrived.", "never": "Overwritten, or dropped by a deployment."}, "dbt": {"name": "dbt project", "system": "dbt on Snowflake", "role": "Runs the dbt project natively inside Snowflake: staging, intermediate and mart models with tests and enforced contracts.", "truth": "Transformation logic, versioned in Git.", "never": "Runs on its own schedule. Airflow triggers it once the data it needs has arrived."}, "analytics": {"name": "ANALYTICS", "system": "Snowflake", "role": "Serves business-ready marts, protected by enforced contracts and quality checks.", "truth": "The data consumers rely on.", "never": "Exposes RAW or CONTROL to consumers."}, "sources": {"name": "Source systems", "system": "Outside the platform", "role": "The business systems the platform reads: APIs, databases, files and object storage. Data loaded by other tools can be observed and governed without moving it.", "truth": "Their own data.", "never": "Overloaded. Concurrency limits and circuit breakers protect them."}, "channels": {"name": "Alert channels", "system": "Outside the platform", "role": "Chat, email and paging tools that receive alerts, routed by environment and severity.", "truth": "Nothing. They notify people.", "never": "Receive pages from DEV."}, "consumers": {"name": "Consumers", "system": "Outside the platform", "role": "BI tools, analysts and applications that read marts through reader roles.", "truth": "Nothing. They consume.", "never": "Read RAW or CONTROL directly."}}}, "control": {"title": "The control plane decides and records; the data plane does the work", "intro": "Every change and every run follows the same ten steps. The control plane sits in Snowflake next to the data, and it changes only through approved releases or expiring operational overrides.", "planes": [{"name": "Change plane", "path": "change", "where": "GitHub", "text": "Propose, review, plan, approve and release changes."}, {"name": "Control plane", "path": "control", "where": "Snowflake CONTROL database", "text": "Hold deployed intent, resolve each run's plan and record what happened."}, {"name": "Data plane", "path": "run", "where": "Airflow workers, RAW, dbt, ANALYTICS", "text": "Move and transform the data."}], "loopTitle": "The ten-step loop", "stepsLabel": "Steps", "prev": "Previous step", "next": "Next step", "qLabel": "Question it answers", "whereLabel": "Where it happens", "specTitle": "Spec and status", "specIntro": "Git states what should be true. Snowflake shows what is true. The platform makes the two converge and keeps any gap visible.", "specHead": ["Declared in Git (spec)", "Observed in Snowflake (status)"], "specRows": [["ERP orders load every hour during business hours", "Last successful run 10:05; next expected 11:00"], ["Data must be ready by 07:00", "Ready at 06:41 today; deadline met on 29 of the last 30 days"], ["Contract orders-v1: 14 columns, key order_id", "Contract enforced; no violations in 7 days"], ["Freshness within 2 hours", "Current freshness 55 minutes"], ["Release R2026.12.09.3 approved for PROD", "Deployed release matches; no drift"], ["Source active", "Paused by an override until 18:00, ticket INC-1042"]], "illustrative": "Illustrative values"}, "lifecycle": {"title": "How a declaration becomes a run", "intro": "Intent passes through five stages. Each stage has a check, so a bad declaration stops long before it reaches data.", "stageHead": {"what": "What it is", "where": "Where it exists", "guard": "What guards it"}, "stages": [{"name": "Raw", "what": "YAML as written", "where": "A Git branch", "guard": "Editor hints from the schema"}, {"name": "Validated", "what": "Passed schema, semantic and policy checks", "where": "The CI run", "guard": "Required checks on the Pull Request"}, {"name": "Enriched", "what": "Defaults and environment overlays applied; derived objects added", "where": "The release, one manifest per environment", "guard": "Deterministic build with a fingerprint (hash)"}, {"name": "Resolved", "what": "The effective plan for one run, with active overrides", "where": "Snowflake", "guard": "A consistency guard compares release fingerprints"}, {"name": "Runtime", "what": "Concrete tasks with parameters", "where": "Airflow", "guard": "Every task records ledger events"}], "rule": "Structure is fixed when a release is deployed; parameters are read when a run starts. Airflow never queries Snowflake just to draw its DAGs.", "typesTitle": "Five kinds of metadata, kept apart", "typesHead": ["Kind", "Example", "Written by", "Lives in"], "types": [["Intent", "Sources, contracts, schedules, policies", "People, through Pull Requests", "Git; deployed copy in Snowflake"], ["Derived", "Connectors, assets, dependencies", "The compiler", "The release; the Snowflake registry"], ["Deployment", "Release, fingerprint, approvers", "CI/CD", "Snowflake, append-only"], ["Operational", "Watermarks, overrides", "Load transactions and on-call procedures", "Snowflake, every change recorded"], ["Observational", "Runs, rows, quality, cost, lineage", "The running platform", "Snowflake, append-only"]]}, "environments": {"title": "DEV, TEST and PROD from the first deployment", "intro": "The three environments share one release and nothing else that can write. Each has its own data, databases, warehouses, identities, Airflow deployment, secrets and alert routes.", "pipelineTitle": "How a change reaches production", "pipeline": [{"name": "Pull Request", "note": "Validation and impact plan"}, {"name": "Release", "note": "Built once, never rebuilt"}, {"name": "DEV", "note": "Deployed, then verified", "gate": "auto"}, {"name": "TEST", "note": "Deployed, then regression tests", "gate": "auto"}, {"name": "PROD", "note": "Deployed, then verified", "gate": "human"}], "gateAuto": "Automatic", "gateHuman": "Human approval", "tableTitle": "What each environment is for", "tableHead": ["", "DEV", "TEST", "PROD"], "rows": [["Purpose", "Integrate every merged change", "Validate release candidates", "Serve the business"], ["Data", "Synthetic or small samples", "Production-like, masked", "Real"], ["Schedules", "Off; runs on demand", "Regression windows", "Full"], ["Deployed", "On every merge", "After DEV passes", "After approval"], ["Alerts", "Never page anyone", "Never page anyone", "Routed by severity"]], "sharedTitle": "Shared by all three", "shared": ["Code and definitions", "The release artifact", "Documentation"], "separateTitle": "Separate in each", "separate": ["Data and databases", "Warehouses and budgets", "Roles and service identities", "Airflow deployment", "Secrets", "Alert routes"], "rollback": "A failed release is rolled back by redeploying the previous one. Data is never deleted automatically."}, "benefits": {"title": "What changes for each team", "intro": "Value depends on who is looking. These are the gains the design aims for, by audience.", "audiences": [["IT director, CDO", "Predictable onboarding time, an audit trail from approval to production, and cost per domain."], ["Data architect", "Explicit sources of truth, 26 recorded decisions, stable contracts, and topologies from one account to three."], ["Data platform team", "One framework instead of a pipeline per source, isolated environments and drift detection."], ["Data engineers", "New sources from a reviewed file, generated boilerplate and fast feedback in every Pull Request."], ["Security and audit", "Least privilege per environment, no stored CI credentials and an append-only execution record."], ["Consultancies", "A reusable accelerator that clients upgrade by version, instead of a copy per client."]], "targetsTitle": "Targets", "targetTag": "Target", "targetsNote": "These are targets, not measurements. None has been measured yet. Results will be published with their source and date.", "kpis": [{"label": "Onboarding a compatible source", "value": "< 1 day", "note": "Under 1 hour of engineering effort"}, {"label": "Sources onboarded with metadata only", "value": "≥ 80%", "note": "On the reference implementation"}, {"label": "Change failure rate", "value": "< 10%", "note": "PROD deployments needing a fix"}, {"label": "Recovery from a failed deployment", "value": "< 1 hour", "note": "By redeploying the previous release"}, {"label": "Credits attributed to a domain", "value": "100%", "note": "Through query tags"}]}, "roadmap": {"title": "Where the project is today", "intro": "The work advances on several phases at once. A phase is done only when all of it is built and tested.", "phaseWord": "Phase", "status": {"done": "Done", "next": "In progress", "planned": "Planned"}, "phases": [{"name": "Critical assessment", "goal": "Challenge the requirements and agree the baseline"}, {"name": "Architecture and design", "goal": "Principles, recorded decisions, environments, CI/CD and this site"}, {"name": "Walking skeleton", "goal": "One source end to end, from DEV to PROD"}, {"name": "Control plane", "goal": "Plans per run, overrides, drift detection"}, {"name": "Connectors", "goal": "Files, object storage, APIs, databases, observe-only"}, {"name": "Analytics engineering", "goal": "dbt layers, contracts, data dictionary"}, {"name": "Observability and governance", "goal": "Quality, freshness, lineage, alerts, cost"}, {"name": "Delivery hardening", "goal": "Kubernetes profile, rollback, threat model, scale tests"}, {"name": "Productization", "goal": "Version 1.0 with measured results"}]}, "canvas": {"title": "Project canvas", "intro": "The whole project on one page, for sharing and printing.", "cells": [{"name": "Purpose", "items": ["Make changing a data platform as safe and verifiable as reviewing a Pull Request."]}, {"name": "Users", "items": ["Domain data owners", "Data and analytics engineers", "Platform and on-call teams", "IT leadership and auditors"]}, {"name": "Value", "items": ["Faster onboarding", "Approvals traceable to production", "Cost per domain", "Fewer production incidents"]}, {"name": "Capabilities", "items": ["Metadata-as-Code", "Impact plans", "One release for DEV, TEST and PROD", "Execution ledger", "Native quality, lineage and alerts"]}, {"name": "Technology", "items": ["Snowflake", "Apache Airflow 3", "dbt", "GitHub", "Python"]}, {"name": "Constraints", "items": ["Mandated technology stack", "Only generally available features in the core", "Runs in the client's own accounts", "Synthetic data in public"]}, {"name": "Risks", "items": ["Capacity of a small team", "Recently released platform features", "Personal-data erasure not yet designed"]}, {"name": "Success measures", "items": ["Onboarding lead time", "Change failure rate", "Freshness attainment", "Cost attribution coverage"]}]}, "footer": {"version": "Updated on 23 December 2026.", "synthetic": "The reference implementation uses synthetic data only. Values marked as targets or illustrative are not measurements.", "trademarks": "Snowflake, Apache Airflow, dbt and GitHub are trademarks of their respective owners. They are used only to describe compatibility; this project is not affiliated with or endorsed by them.", "licence": "The accelerator is licensed under the Apache License 2.0."}}, "es": {"docTitle": "Metadata-Driven Data Platform Accelerator for Snowflake", "skip": "Saltar al contenido", "brand": "Metadata-Driven Data Platform Accelerator", "brandSuffix": "for Snowflake", "navLabel": "Secciones", "langLabel": "Idioma", "nav": {"problem": "Problema", "solution": "Solución", "architecture": "Arquitectura", "control": "Plano de control", "lifecycle": "Ciclo de vida", "environments": "Ambientes", "benefits": "Beneficios", "roadmap": "Hoja de ruta", "canvas": "Canvas"}, "env": {"dev": "DEV", "test": "TEST", "prod": "PROD"}, "hero": {"titleLines": ["Declare su plataforma de datos.", "Revise cada cambio.", "Audite cada ejecución."], "lead": "Un acelerador para Snowflake que convierte declaraciones revisadas de fuentes, contratos, horarios y reglas de calidad en pipelines gobernados en DEV, TEST y PROD, coordinados por Apache Airflow y transformados con dbt.", "status": "Funciona de la fuente al informe, en DEV, TEST y PROD, en un motor local y con datos sintéticos.", "statusNote": "La versión actual aún no se ha ejecutado en Snowflake: una anterior sí, en una cuenta de prueba. El control de costos, el linaje y la supervisión de datos cargados por otras herramientas están diseñados, no construidos.", "ctaPrimary": "Ver cómo funciona", "mapTitle": "La ruta de cada cambio y de cada ejecución", "mapLabel": "Mapa de ruta de los diez pasos. Seleccione una parada para leer sobre ella.", "mapHint": "Seleccione una parada para ver qué ocurre allí.", "seeAll": "Ver los diez pasos", "legendChange": "Ruta de cambio, en GitHub", "legendRun": "Ruta de ejecución, en cada ambiente", "legendFeedback": "Retroalimentación al siguiente cambio", "legendGate": "Aprobación humana", "stepWord": "Paso"}, "steps": {"declare": {"name": "Declarar", "q": "¿Qué queremos?", "where": "Git, en un Pull Request", "text": "Fuentes, entidades, contratos, horarios y reglas de calidad se escriben en archivos YAML breves y se revisan como código."}, "validate": {"name": "Validar", "q": "¿Está bien formado, es coherente y está permitido?", "where": "CI, sin ninguna credencial", "text": "Esquemas, referencias, nombres, límites y compatibilidad de contratos se verifican automáticamente en cada cambio."}, "plan": {"name": "Planificar", "q": "¿Qué cambiará, dónde, a qué costo y quién debe aprobarlo?", "where": "CI, con acceso de solo lectura", "text": "El plan de impacto compara el cambio con lo que cada ambiente ejecuta hoy y estima su costo."}, "approve": {"name": "Aprobar", "q": "¿Estuvieron de acuerdo las personas correctas?", "where": "El Pull Request", "text": "Los aprobadores dependen del tipo de cambio: el responsable del dominio, el equipo de plataforma y los responsables de los consumidores afectados."}, "release": {"name": "Liberar", "q": "¿Qué exactamente vamos a desplegar?", "where": "CI, una vez por merge", "text": "Se construye una única versión inmutable. Nunca se reconstruye para otro ambiente."}, "deploy": {"name": "Desplegar", "q": "¿Cada ambiente ejecuta lo que se aprobó?", "where": "DEV, TEST y PROD, cada uno con su propia identidad", "text": "DEV y TEST se actualizan automáticamente cuando pasan las verificaciones. PROD espera una aprobación humana."}, "resolve": {"name": "Resolver", "q": "¿Qué debe hacer esta ejecución ahora mismo?", "where": "Snowflake, consultado una vez por Airflow", "text": "Una consulta devuelve el plan de la ejecución, con los ajustes operativos temporales, y confirma la versión desplegada."}, "execute": {"name": "Ejecutar", "q": "¿Se hizo el trabajo?", "where": "Workers de Airflow, Snowflake y dbt", "text": "Los datos se extraen, se cargan en RAW y se transforman en marts con pruebas y contratos."}, "record": {"name": "Registrar", "q": "¿Qué pasó, con qué plan y con qué versión?", "where": "El ledger en Snowflake", "text": "Eventos de solo inserción registran cada ejecución. Las marcas de agua avanzan en la misma transacción que los datos."}, "observe": {"name": "Observar", "q": "¿La realidad coincide con lo declarado?", "where": "Calidad, frescura, linaje y costo en Snowflake", "text": "Las diferencias generan alertas y se convierten en el siguiente cambio revisado."}}, "problem": {"title": "Cuatro preguntas que la mayoría de las plataformas de datos no puede responder rápido", "intro": "Las plataformas suelen crecer un pipeline hecho a mano a la vez. Cada fuente nueva trae su propio código, configuración, pruebas y alertas, y el comportamiento real termina repartido entre herramientas y personas.", "items": [{"q": "¿Qué corre exactamente y cuándo?", "today": "Hoy la respuesta está en el código de los pipelines, en la configuración de las herramientas y en la memoria de alguien."}, {"q": "¿Quién aprobó esta regla y cuándo llegó a producción?", "today": "Las aprobaciones quedan en chats y correos, y a veces producción se cambia a mano."}, {"q": "¿Funcionó la carga de anoche? ¿Están completos los datos?", "today": "Alguien revisa logs, o un usuario de negocio se da cuenta primero."}, {"q": "¿Cuánto cuesta cada pipeline y quién lo usa?", "today": "Los créditos llegan en una sola factura sin dueño."}], "closing": "Resultado: incorporar una fuente nueva toma semanas y cada auditoría se convierte en una investigación."}, "solution": {"title": "Declarar una vez y dejar el trabajo repetitivo a la plataforma", "intro": "El acelerador reemplaza los pipelines hechos a mano por declaraciones revisadas y una única forma gobernada de cambiarlos y ejecutarlos.", "steps": [{"name": "Declarar", "path": "change", "text": "Los equipos describen cada fuente y sus reglas en un archivo breve y revisado, en lugar de escribir un pipeline nuevo."}, {"name": "Planificar", "path": "change", "text": "Antes de aprobarse, cada cambio muestra qué cambiará en cada ambiente, cuánto costará y quién debe aprobarlo."}, {"name": "Promover", "path": "change", "text": "Una versión probada pasa de DEV a TEST y a PROD. Producción siempre espera la aprobación de una persona."}, {"name": "Observar", "path": "run", "text": "Cada ejecución registra qué hizo, con qué versión aprobada, con qué calidad y a qué costo."}], "not": "No reemplaza a Snowflake, Airflow ni dbt. Los coordina y los gobierna, dentro de las cuentas del propio cliente."}, "today": {"title": "Lo que ya funciona", "intro": "Construido y probado con datos sintéticos en un motor local. La carga, la transformación y la promoción también se probaron en Snowflake con una versión anterior.", "items": [["Traer los datos", "Archivos, almacenamiento con interfaz S3, bases de datos PostgreSQL y MySQL, y APIs REST, cada una descrita en un archivo breve."], ["Detener los datos malos", "Unas reglas revisan cada día antes de cargarlo. Si se incumple una, no entra nada de ese día, y el mensaje dice qué línea corregir."], ["Enterarse primero", "Cada equipo recibe sus propias alertas cuando falla una carga o se retrasa un dato, con lo urgente separado de los avisos."], ["Cambiar sin sorpresas", "Cada cambio muestra su efecto en cada ambiente. Producción cambia solo cuando una persona aprueba una versión que ya pasó las pruebas."], ["Volver atrás", "La versión anterior regresa con el mismo comando, y los datos se conservan."], ["Conocer las tablas", "Un diccionario de datos muestra de dónde sale cada tabla, y una revisión encuentra lo que alguien cambió a mano."], ["Instalarlo", "Un comando crea una plataforma funcionando para un cliente nuevo. Airflow corre en Docker o en Kubernetes con su chart oficial."]]}, "architecture": {"title": "Tres sistemas, cada uno dueño de una verdad", "intro": "GitHub guarda lo que debe existir. Snowflake guarda lo desplegado, lo ocurrido y los datos. Airflow decide cuándo corre el trabajo. Seleccione un componente para ver su función.", "viewLabel": "Resaltar", "views": {"both": "Ambas rutas", "change": "Ruta de cambio", "run": "Ruta de ejecución"}, "zones": {"github": "GitHub", "airflow": "Apache Airflow", "snowflake": "Snowflake"}, "zoneNotes": {"github": "Intención y revisión", "airflow": "Coordinación", "snowflake": "Estado desplegado, hechos y datos"}, "panel": {"role": "Función", "truth": "Fuente de verdad de", "never": "Nunca", "decisions": "Decisiones"}, "hint": "Seleccione un componente del diagrama.", "swipe": "Desplácese hacia los lados para ver todo el diagrama.", "chipsLabel": "Componentes", "diagramLabel": "Diagrama de arquitectura", "edges": {"release": "versión", "deploy": "despliegue", "plan": "plan", "extract": "extraer", "load": "cargar", "same": "misma transacción", "trigger": "ejecutar dbt", "alerts": "alertas"}, "nodes": {"repo": {"name": "Repositorio", "system": "GitHub", "role": "Guarda la intención declarada: metadata, código del producto, el proyecto dbt, las definiciones de objetos de Snowflake y la documentación. Todo cambio llega como un Pull Request.", "truth": "Lo que debe existir y con qué reglas.", "never": "Es consultado por los pipelines en ejecución. Una caída de GitHub detiene cambios, no datos."}, "cicd": {"name": "CI/CD", "system": "GitHub Actions", "role": "Valida y planifica cada Pull Request, construye una versión por merge y la promueve por DEV, TEST y PROD con una identidad distinta por ambiente.", "truth": "Nada. Mueve versiones aprobadas.", "never": "Despliega en PROD sin aprobación humana, ni guarda credenciales de Snowflake."}, "sched": {"name": "Scheduler", "system": "Apache Airflow", "role": "Construye los DAGs a partir del manifiesto incluido en la versión y decide cuándo corre cada tarea. Cada ejecución empieza leyendo su plan en Snowflake una sola vez.", "truth": "Solo el estado de la programación.", "never": "Consulta Snowflake solo para dibujar DAGs, ni guarda estado de negocio. Puede reconstruirse desde una versión."}, "workers": {"name": "Workers", "system": "Apache Airflow", "role": "Ejecutan conectores que extraen de los sistemas fuente, preparan archivos y los cargan en RAW.", "truth": "Nada. Todo resultado queda registrado en Snowflake.", "never": "Mueven una marca de agua fuera de la transacción que carga los datos."}, "control": {"name": "Plano de control", "system": "Snowflake, base de datos CONTROL", "role": "Guarda la metadata desplegada, los registros de despliegue, el ledger de ejecución de solo inserción, las marcas de agua, los ajustes temporales y el plan efectivo de cada ejecución.", "truth": "Lo que está desplegado y lo que ocurrió.", "never": "Se edita a mano. La intención llega solo con versiones; los ajustes operativos expiran solos."}, "raw": {"name": "RAW", "system": "Snowflake", "role": "Conserva el historial de solo inserción de cada fuente tal como llegó, con detalles de carga en cada fila.", "truth": "Los datos tal como llegaron.", "never": "Se sobrescribe, ni se elimina en un despliegue."}, "dbt": {"name": "Proyecto dbt", "system": "dbt en Snowflake", "role": "Ejecuta el proyecto dbt de forma nativa dentro de Snowflake: modelos staging, intermediate y marts, con pruebas y contratos obligatorios.", "truth": "La lógica de transformación, versionada en Git.", "never": "Corre con su propio horario. Airflow lo activa cuando llegan los datos que necesita."}, "analytics": {"name": "ANALYTICS", "system": "Snowflake", "role": "Sirve marts listos para el negocio, protegidos por contratos obligatorios y controles de calidad.", "truth": "Los datos de los que dependen los consumidores.", "never": "Expone RAW o CONTROL a los consumidores."}, "sources": {"name": "Sistemas fuente", "system": "Fuera de la plataforma", "role": "Los sistemas de negocio que la plataforma lee: APIs, bases de datos, archivos y almacenamiento de objetos. Los datos cargados por otras herramientas pueden observarse y gobernarse sin moverlos.", "truth": "Sus propios datos.", "never": "Se sobrecargan. Límites de concurrencia y cortacircuitos los protegen."}, "channels": {"name": "Canales de alerta", "system": "Fuera de la plataforma", "role": "Herramientas de chat, correo y guardia que reciben alertas enrutadas por ambiente y severidad.", "truth": "Nada. Notifican a las personas.", "never": "Reciben llamados de guardia desde DEV."}, "consumers": {"name": "Consumidores", "system": "Fuera de la plataforma", "role": "Herramientas de BI, analistas y aplicaciones que leen los marts mediante roles de lectura.", "truth": "Nada. Consumen.", "never": "Leen RAW o CONTROL directamente."}}}, "control": {"title": "El plano de control decide y registra; el plano de datos hace el trabajo", "intro": "Cada cambio y cada ejecución siguen los mismos diez pasos. El plano de control vive en Snowflake, junto a los datos, y solo cambia mediante versiones aprobadas o ajustes operativos que expiran.", "planes": [{"name": "Plano de cambio", "path": "change", "where": "GitHub", "text": "Proponer, revisar, planificar, aprobar y liberar cambios."}, {"name": "Plano de control", "path": "control", "where": "Base de datos CONTROL en Snowflake", "text": "Guardar la intención desplegada, resolver el plan de cada ejecución y registrar lo ocurrido."}, {"name": "Plano de datos", "path": "run", "where": "Workers de Airflow, RAW, dbt, ANALYTICS", "text": "Mover y transformar los datos."}], "loopTitle": "El ciclo de diez pasos", "stepsLabel": "Pasos", "prev": "Paso anterior", "next": "Paso siguiente", "qLabel": "Pregunta que responde", "whereLabel": "Dónde ocurre", "specTitle": "Especificación y estado", "specIntro": "Git indica lo que debe ser cierto. Snowflake muestra lo que es cierto. La plataforma hace que ambos converjan y mantiene visible cualquier diferencia.", "specHead": ["Declarado en Git (especificación)", "Observado en Snowflake (estado)"], "specRows": [["Los pedidos del ERP se cargan cada hora en horario laboral", "Última ejecución exitosa 10:05; próxima esperada 11:00"], ["Los datos deben estar listos a las 07:00", "Listos a las 06:41 hoy; plazo cumplido 29 de los últimos 30 días"], ["Contrato orders-v1: 14 columnas, clave order_id", "Contrato aplicado; sin violaciones en 7 días"], ["Frescura máxima de 2 horas", "Frescura actual: 55 minutos"], ["Versión R2026.12.09.3 aprobada para PROD", "La versión desplegada coincide; sin desviaciones"], ["Fuente activa", "En pausa por un ajuste operativo hasta las 18:00, ticket INC-1042"]], "illustrative": "Valores ilustrativos"}, "lifecycle": {"title": "Cómo una declaración se convierte en ejecución", "intro": "La intención atraviesa cinco etapas. Cada etapa tiene un control, así una declaración incorrecta se detiene mucho antes de tocar los datos.", "stageHead": {"what": "Qué es", "where": "Dónde existe", "guard": "Qué la protege"}, "stages": [{"name": "Escrita", "what": "El YAML tal como se escribió", "where": "Una rama de Git", "guard": "Sugerencias del editor basadas en el esquema"}, {"name": "Validada", "what": "Superó los controles de esquema, semántica y políticas", "where": "La ejecución de CI", "guard": "Verificaciones obligatorias en el Pull Request"}, {"name": "Enriquecida", "what": "Valores por defecto y ajustes por ambiente aplicados; objetos derivados agregados", "where": "La versión, con un manifiesto por ambiente", "guard": "Construcción determinista con huella (hash)"}, {"name": "Resuelta", "what": "El plan efectivo de una ejecución, con los ajustes activos", "where": "Snowflake", "guard": "Un control de consistencia compara las huellas de la versión"}, {"name": "En ejecución", "what": "Tareas concretas con parámetros", "where": "Airflow", "guard": "Cada tarea registra eventos en el ledger"}], "rule": "La estructura se fija al desplegar una versión; los parámetros se leen al iniciar cada ejecución. Airflow nunca consulta Snowflake solo para dibujar sus DAGs.", "typesTitle": "Cinco tipos de metadata, siempre separados", "typesHead": ["Tipo", "Ejemplo", "Quién la escribe", "Dónde vive"], "types": [["Intención", "Fuentes, contratos, horarios, políticas", "Personas, mediante Pull Requests", "Git; copia desplegada en Snowflake"], ["Derivada", "Conectores, activos, dependencias", "El compilador", "La versión; el registro en Snowflake"], ["Despliegue", "Versión, huella, aprobadores", "CI/CD", "Snowflake, solo inserción"], ["Operativa", "Marcas de agua, ajustes temporales", "Transacciones de carga y procedimientos de guardia", "Snowflake, con cada cambio registrado"], ["Observacional", "Ejecuciones, filas, calidad, costo, linaje", "La plataforma en ejecución", "Snowflake, solo inserción"]]}, "environments": {"title": "DEV, TEST y PROD desde el primer despliegue", "intro": "Los tres ambientes comparten una versión y nada más que pueda escribir. Cada uno tiene sus propios datos, bases de datos, warehouses, identidades, despliegue de Airflow, secretos y rutas de alerta.", "pipelineTitle": "Cómo llega un cambio a producción", "pipeline": [{"name": "Pull Request", "note": "Validación y plan de impacto"}, {"name": "Versión", "note": "Se construye una vez y nunca se reconstruye"}, {"name": "DEV", "note": "Se despliega y luego se verifica", "gate": "auto"}, {"name": "TEST", "note": "Se despliega y luego pruebas de regresión", "gate": "auto"}, {"name": "PROD", "note": "Se despliega y luego se verifica", "gate": "human"}], "gateAuto": "Automático", "gateHuman": "Aprobación humana", "tableTitle": "Para qué sirve cada ambiente", "tableHead": ["", "DEV", "TEST", "PROD"], "rows": [["Propósito", "Integrar cada cambio aprobado", "Validar versiones candidatas", "Servir al negocio"], ["Datos", "Sintéticos o muestras pequeñas", "Similares a producción, enmascarados", "Reales"], ["Horarios", "Apagados; corre bajo demanda", "Ventanas de regresión", "Completos"], ["Despliegue", "En cada merge", "Cuando DEV pasa", "Tras aprobación"], ["Alertas", "Nunca llaman a nadie", "Nunca llaman a nadie", "Según severidad"]], "sharedTitle": "Compartido por los tres", "shared": ["Código y definiciones", "El artefacto de versión", "Documentación"], "separateTitle": "Separado en cada uno", "separate": ["Datos y bases de datos", "Warehouses y presupuestos", "Roles e identidades de servicio", "Despliegue de Airflow", "Secretos", "Rutas de alerta"], "rollback": "Una versión fallida se revierte desplegando la anterior. Los datos nunca se eliminan automáticamente."}, "benefits": {"title": "Qué cambia para cada equipo", "intro": "El valor depende de quién mira. Estas son las ganancias que busca el diseño, por audiencia.", "audiences": [["Dirección de TI, CDO", "Tiempo de incorporación predecible, trazabilidad de la aprobación a producción y costo por dominio."], ["Arquitectura de datos", "Fuentes de verdad explícitas, 26 decisiones registradas, contratos estables y topologías de una a tres cuentas."], ["Equipo de plataforma", "Un marco en lugar de un pipeline por fuente, ambientes aislados y detección de desviaciones."], ["Ingeniería de datos", "Fuentes nuevas desde un archivo revisado, código repetitivo generado y respuesta rápida en cada Pull Request."], ["Seguridad y auditoría", "Mínimo privilegio por ambiente, sin credenciales guardadas en CI y un registro de ejecución de solo inserción."], ["Consultoras", "Un acelerador reutilizable que los clientes actualizan por versión, en lugar de una copia por cliente."]], "targetsTitle": "Metas", "targetTag": "Meta", "targetsNote": "Son metas, no mediciones. Ninguna se ha medido todavía. Los resultados se publicarán con su fuente y fecha.", "kpis": [{"label": "Incorporar una fuente compatible", "value": "< 1 día", "note": "Menos de 1 hora de esfuerzo de ingeniería"}, {"label": "Fuentes incorporadas solo con metadata", "value": "≥ 80 %", "note": "En la implementación de referencia"}, {"label": "Tasa de fallos de cambio", "value": "< 10 %", "note": "Despliegues en PROD que requieren corrección"}, {"label": "Recuperación de un despliegue fallido", "value": "< 1 hora", "note": "Desplegando la versión anterior"}, {"label": "Créditos atribuidos a un dominio", "value": "100 %", "note": "Mediante etiquetas de consulta"}]}, "roadmap": {"title": "Dónde está el proyecto hoy", "intro": "El trabajo avanza en varias fases a la vez. Una fase se completa solo cuando todo está construido y probado.", "phaseWord": "Fase", "status": {"done": "Completada", "next": "En curso", "planned": "Planificada"}, "phases": [{"name": "Evaluación crítica", "goal": "Cuestionar los requisitos y acordar la línea base"}, {"name": "Arquitectura y diseño", "goal": "Principios, decisiones registradas, ambientes, CI/CD y este sitio"}, {"name": "Esqueleto funcional", "goal": "Una fuente de punta a punta, de DEV a PROD"}, {"name": "Plano de control", "goal": "Planes por ejecución, ajustes temporales, detección de desviaciones"}, {"name": "Conectores", "goal": "Archivos, almacenamiento de objetos, APIs, bases de datos, solo observación"}, {"name": "Ingeniería analítica", "goal": "Capas dbt, contratos, diccionario de datos"}, {"name": "Observabilidad y gobierno", "goal": "Calidad, frescura, linaje, alertas, costo"}, {"name": "Endurecimiento de la entrega", "goal": "Perfil Kubernetes, reversión, modelo de amenazas, pruebas de escala"}, {"name": "Producto", "goal": "Versión 1.0 con resultados medidos"}]}, "canvas": {"title": "Canvas del proyecto", "intro": "Todo el proyecto en una página, para compartir e imprimir.", "cells": [{"name": "Propósito", "items": ["Que cambiar una plataforma de datos sea tan seguro y verificable como revisar un Pull Request."]}, {"name": "Usuarios", "items": ["Responsables de datos por dominio", "Ingeniería de datos y analítica", "Equipos de plataforma y de guardia", "Dirección de TI y auditoría"]}, {"name": "Valor", "items": ["Incorporación más rápida", "Aprobaciones trazables hasta producción", "Costo por dominio", "Menos incidentes en producción"]}, {"name": "Capacidades", "items": ["Metadata como código", "Planes de impacto", "Una versión para DEV, TEST y PROD", "Ledger de ejecución", "Calidad, linaje y alertas nativos"]}, {"name": "Tecnología", "items": ["Snowflake", "Apache Airflow 3", "dbt", "GitHub", "Python"]}, {"name": "Restricciones", "items": ["Stack tecnológico obligatorio", "Solo funciones de disponibilidad general en el núcleo", "Corre en las cuentas del propio cliente", "Datos sintéticos en público"]}, {"name": "Riesgos", "items": ["Capacidad de un equipo pequeño", "Funciones de plataforma lanzadas recientemente", "Borrado de datos personales aún sin diseñar"]}, {"name": "Medidas de éxito", "items": ["Tiempo de incorporación", "Tasa de fallos de cambio", "Cumplimiento de frescura", "Cobertura de atribución de costos"]}]}, "footer": {"version": "Actualizado el 23 de diciembre de 2026.", "synthetic": "La implementación de referencia usa solo datos sintéticos. Los valores marcados como metas o ilustrativos no son mediciones.", "trademarks": "Snowflake, Apache Airflow, dbt y GitHub son marcas de sus respectivos titulares. Se usan solo para describir compatibilidad; este proyecto no está afiliado a ellos ni cuenta con su respaldo.", "licence": "El acelerador tiene licencia Apache 2.0."}}}}</script>
+
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('site-data').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+  const STORE_KEY = 'mdpa-site-lang';
+  const STOPS = ['declare', 'validate', 'plan', 'approve', 'release', 'deploy', 'resolve', 'execute', 'record', 'observe'];
+  const RUN = new Set(['resolve', 'execute', 'record', 'observe']);
+  const pathOf = (id) => (RUN.has(id) ? 'run' : 'change');
+
+  const state = { lang: pickLang(), step: null, node: 'control', view: 'both', layout: null };
+
+  function pickLang() {
+    let saved = null;
+    try { saved = window.localStorage.getItem(STORE_KEY); } catch (e) { saved = null; }
+    if (saved === 'en' || saved === 'es') return saved;
+    return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+  }
+  function saveLang(lang) {
+    try { window.localStorage.setItem(STORE_KEY, lang); } catch (e) { /* storage unavailable: keep the choice for this visit only */ }
+  }
+  const T = () => DATA.text[state.lang];
+  const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+
+  /* Links to repository documents: explicit setting, then GitHub Pages inference, then the local checkout. */
+  function githubRepo() {
+    if (DATA.meta.repoUrl) return DATA.meta.repoUrl.replace(/\/+$/, '');
+    const host = window.location.hostname;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (/\.github\.io$/i.test(host) && parts.length) return 'https://github.com/' + host.split('.')[0] + '/' + parts[0];
+    return null;
+  }
+  function docUrl(path) {
+    const repo = githubRepo();
+    return repo ? repo + '/blob/' + DATA.meta.branch + '/' + path : '../' + path;
+  }
+  function repoHome() {
+    const repo = githubRepo();
+    return repo || '../' + DATA.docs.readme;
+  }
+
+  /* ---------- Static text ---------- */
+  function applyStatic() {
+    const t = T();
+    document.documentElement.lang = state.lang;
+    document.title = t.docTitle;
+    $$('[data-t]').forEach((el) => {
+      const v = get(t, el.getAttribute('data-t'));
+      if (typeof v === 'string') el.textContent = v;
+    });
+    $('#hero-h').innerHTML = t.hero.titleLines.map((l) => '<span>' + esc(l) + '</span>').join('');
+    $('#nav').setAttribute('aria-label', t.navLabel);
+    $('#lang').setAttribute('aria-label', t.langLabel);
+    $$('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+    if (DATA.meta.standalone) {
+      /* Published without its repository: no link may point to a document that readers cannot open. */
+      $$('#repo-link, #cta-docs, p.more').forEach((el) => el.remove());
+      return;
+    }
+    $('#repo-link').href = repoHome();
+    $('#cta-docs').href = repoHome();
+    $$('[data-more]').forEach((a) => {
+      const key = a.getAttribute('data-more');
+      a.textContent = t.more[key];
+      a.href = docUrl(DATA.docs[key]);
+    });
+  }
+
+  /* ---------- Hero ---------- */
+  function renderStatus() {
+    const t = T();
+    let svg = '<svg class="mini" width="132" height="16" viewBox="0 0 132 16" aria-hidden="true"><path class="mini-ln" d="M6,8 H126"/>';
+    DATA.roadmap.forEach((p, i) => {
+      const x = 6 + i * 15;
+      svg += '<circle class="mini-' + p.status + '" cx="' + x + '" cy="8" r="' + (p.status === 'next' ? 5 : 4) + '"/>';
+    });
+    svg += '</svg>';
+    $('#status').innerHTML = svg + '<div><strong>' + esc(t.hero.status) + '</strong><span>' + esc(t.hero.statusNote) + '</span></div>';
+    $('#legend').innerHTML =
+      '<li><i class="key key-change"></i>' + esc(t.hero.legendChange) + '</li>' +
+      '<li><i class="key key-run"></i>' + esc(t.hero.legendRun) + '</li>' +
+      '<li><i class="key key-fb"></i>' + esc(t.hero.legendFeedback) + '</li>' +
+      '<li><i class="key key-gate"></i>' + esc(t.hero.legendGate) + '</li>';
+  }
+
+  const MAPS = {
+    h: {
+      vb: '0 0 1000 300',
+      change: 'M70,96 H820',
+      run: 'M820,96 H900 Q930,96 930,126 V216 Q930,246 900,246 H320',
+      fb: 'M306,246 H100 Q70,246 70,216 V112',
+      pos: { declare: [70, 96], validate: [175, 96], plan: [280, 96], approve: [385, 96], release: [490, 96],
+        resolve: [800, 246], execute: [640, 246], record: [480, 246], observe: [320, 246] },
+      label: (id, x, y) => (RUN.has(id) ? { x, y: y + 37, a: 'middle' } : { x, y: y - 26, a: 'middle' }),
+      pill: { x: 575, y: 52, w: 280, h: 88 },
+      deployLabel: { x: 715, y: 70, a: 'middle' },
+      envs: { dev: [610, 96], test: [715, 96], prod: [820, 96] },
+      envLabel: (x, y) => ({ x, y: y + 28, a: 'middle' }),
+      gate: [767, 96]
+    },
+    v: {
+      vb: '0 0 360 530',
+      change: 'M60,44 V420',
+      run: 'M60,420 V478 Q60,504 86,504 H274 Q300,504 300,478 V176',
+      fb: 'M300,162 V40 Q300,16 276,16 H84 Q60,16 60,30',
+      pos: { declare: [60, 44], validate: [60, 96], plan: [60, 148], approve: [60, 200], release: [60, 252],
+        resolve: [300, 420], execute: [300, 340], record: [300, 258], observe: [300, 176] },
+      label: (id, x, y) => (RUN.has(id) ? { x: x - 24, y: y + 5, a: 'end' } : { x: x + 24, y: y + 5, a: 'start' }),
+      pill: { x: 38, y: 278, w: 44, h: 166 },
+      deployLabel: { x: 94, y: 300, a: 'start' },
+      envs: { dev: [60, 324], test: [60, 372], prod: [60, 420] },
+      envLabel: (x, y) => ({ x: x + 32, y: y + 5, a: 'start' }),
+      gate: [60, 396]
+    }
+  };
+
+  function stopSvg(id, L, t) {
+    const [x, y] = L.pos[id];
+    const n = STOPS.indexOf(id) + 1;
+    const lb = L.label(id, x, y);
+    const name = t.steps[id].name;
+    return '<g class="stop" data-stop="' + id + '" data-path="' + pathOf(id) + '" role="button" tabindex="0" aria-pressed="' + (state.step === id) + '" aria-label="' + esc(t.hero.stepWord + ' ' + n + ': ' + name) + '">' +
+      '<circle class="hit" cx="' + x + '" cy="' + y + '" r="24"/>' +
+      '<circle class="ring" cx="' + x + '" cy="' + y + '" r="19"/>' +
+      '<circle class="dot" cx="' + x + '" cy="' + y + '" r="13"/>' +
+      '<text class="num" x="' + x + '" y="' + (y + 4) + '">' + n + '</text>' +
+      '<text class="lbl" x="' + lb.x + '" y="' + lb.y + '" text-anchor="' + lb.a + '">' + esc(name) + '</text></g>';
+  }
+
+  function deploySvg(L, t) {
+    const p = L.pill;
+    const r = Math.min(p.w, p.h) / 2;
+    const envs = Object.keys(L.envs).map((k) => {
+      const [x, y] = L.envs[k];
+      const l = L.envLabel(x, y);
+      return '<circle class="env-dot" cx="' + x + '" cy="' + y + '" r="8"/>' +
+        '<text class="env-lbl" x="' + l.x + '" y="' + l.y + '" text-anchor="' + l.a + '">' + esc(t.env[k]) + '</text>';
+    }).join('');
+    const [gx, gy] = L.gate;
+    return '<g class="stop deploy" data-stop="deploy" data-path="change" role="button" tabindex="0" aria-pressed="' + (state.step === 'deploy') + '" aria-label="' + esc(t.hero.stepWord + ' 6: ' + t.steps.deploy.name + ' (DEV, TEST, PROD)') + '">' +
+      '<rect class="hit" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="' + r + '"/>' +
+      '<rect class="ring" x="' + (p.x - 6) + '" y="' + (p.y - 6) + '" width="' + (p.w + 12) + '" height="' + (p.h + 12) + '" rx="' + (r + 6) + '"/>' +
+      '<text class="lbl" x="' + L.deployLabel.x + '" y="' + L.deployLabel.y + '" text-anchor="' + L.deployLabel.a + '">6 ' + esc(t.steps.deploy.name) + '</text>' +
+      envs +
+      '<rect class="gate" x="' + (gx - 6) + '" y="' + (gy - 6) + '" width="12" height="12" transform="rotate(45 ' + gx + ' ' + gy + ')"><title>' + esc(t.hero.legendGate) + '</title></rect></g>';
+  }
+
+  function renderMap(force) {
+    const box = $('#route');
+    const layout = box.clientWidth >= 760 ? 'h' : 'v';
+    if (!force && layout === state.layout) return;
+    state.layout = layout;
+    const L = MAPS[layout];
+    const t = T();
+    const p = L.pill;
+    const r = Math.min(p.w, p.h) / 2;
+    box.innerHTML = '<svg class="' + layout + '" viewBox="' + L.vb + '" role="group" aria-label="' + esc(t.hero.mapLabel) + '">' +
+      '<rect class="pill-bg' + (state.step === 'deploy' ? ' on' : '') + '" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="' + r + '"/>' +
+      '<path class="ln ln-fb" d="' + L.fb + '"/>' +
+      '<path class="ln ln-run" d="' + L.run + '"/>' +
+      '<path class="ln ln-change" d="' + L.change + '"/>' +
+      deploySvg(L, t) +
+      STOPS.filter((s) => s !== 'deploy').map((s) => stopSvg(s, L, t)).join('') +
+      '</svg>';
+  }
+
+  function renderCaption() {
+    const t = T();
+    const el = $('#route-cap');
+    if (!state.step) {
+      el.innerHTML = '<span class="muted">' + esc(t.hero.mapHint) + '</span>';
+      return;
+    }
+    const s = t.steps[state.step];
+    const n = STOPS.indexOf(state.step) + 1;
+    el.innerHTML = '<strong>' + n + '. ' + esc(s.name) + '.</strong> ' + esc(s.q) + ' <span class="muted">' + esc(s.where) + '.</span> <a href="#control">' + esc(t.hero.seeAll) + '</a>';
+  }
+
+  function syncMapSelection() {
+    $$('#route .stop').forEach((g) => g.setAttribute('aria-pressed', String(g.dataset.stop === state.step)));
+    const bg = $('#route .pill-bg');
+    if (bg) bg.classList.toggle('on', state.step === 'deploy');
+  }
+
+  /* ---------- Problem and solution ---------- */
+  function renderProblem() {
+    const t = T().problem;
+    $('#questions').innerHTML = t.items.map((it) => '<li><h3>' + esc(it.q) + '</h3><p>' + esc(it.today) + '</p></li>').join('');
+  }
+  function renderSolution() {
+    const t = T().solution;
+    $('#solution-steps').innerHTML = t.steps.map((s, i) =>
+      '<li><span class="mk" data-path="' + s.path + '" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(s.name) + '</h3><p>' + esc(s.text) + '</p></li>').join('');
+  }
+
+  /* ---------- Architecture ---------- */
+  const NODES = {
+    repo: { x: 270, y: 60, w: 190, h: 52, p: 'change' },
+    cicd: { x: 540, y: 60, w: 190, h: 52, p: 'change' },
+    sched: { x: 175, y: 225, w: 200, h: 60, p: 'both' },
+    workers: { x: 175, y: 390, w: 200, h: 60, p: 'run' },
+    control: { x: 455, y: 225, w: 370, h: 60, p: 'both' },
+    raw: { x: 455, y: 390, w: 100, h: 60, p: 'run' },
+    dbt: { x: 590, y: 390, w: 100, h: 60, p: 'both' },
+    analytics: { x: 725, y: 390, w: 100, h: 60, p: 'run' },
+    sources: { x: 10, y: 390, w: 110, h: 60, p: 'run' },
+    channels: { x: 870, y: 225, w: 115, h: 60, p: 'run' },
+    consumers: { x: 870, y: 390, w: 115, h: 60, p: 'run' }
+  };
+  const ORDER = ['repo', 'cicd', 'sched', 'workers', 'control', 'raw', 'dbt', 'analytics', 'sources', 'channels', 'consumers'];
+  const EDGES = [
+    { p: 'change', d: 'M460,86 H540' },
+    { p: 'change', d: 'M600,112 V160 H290 V225', l: 'release', lx: 445, ly: 152 },
+    { p: 'change', d: 'M690,112 V225', l: 'deploy', lx: 698, ly: 160, a: 'start' },
+    { p: 'run', d: 'M375,248 H455', l: 'plan', lx: 415, ly: 240 },
+    { p: 'run', d: 'M275,285 V390' },
+    { p: 'run', d: 'M120,420 H175', l: 'extract', lx: 147, ly: 410 },
+    { p: 'run', d: 'M375,420 H455', l: 'load', lx: 415, ly: 412 },
+    { p: 'run', d: 'M505,390 V285', l: 'same', lx: 513, ly: 372, a: 'start' },
+    { p: 'run', d: 'M375,270 H425 V335 H640 V390', l: 'trigger', lx: 590, ly: 327 },
+    { p: 'run', d: 'M555,420 H590' },
+    { p: 'run', d: 'M690,420 H725' },
+    { p: 'run', d: 'M825,420 H870' },
+    { p: 'run', d: 'M825,255 H870', l: 'alerts', lx: 847, ly: 246 }
+  ];
+
+  function splitName(name, width) {
+    if (name.length * 8 <= width - 16 || name.indexOf(' ') < 0) return [name];
+    const mid = name.length / 2;
+    let best = -1;
+    let dist = Infinity;
+    for (let i = 0; i < name.length; i += 1) {
+      if (name[i] === ' ' && Math.abs(i - mid) < dist) { dist = Math.abs(i - mid); best = i; }
+    }
+    return [name.slice(0, best), name.slice(best + 1)];
+  }
+
+  function renderToday() {
+    $('#today-list').innerHTML = T().today.items.map((a) => '<dt>' + esc(a[0]) + '</dt><dd>' + esc(a[1]) + '</dd>').join('');
+  }
+
+  function renderArch() {
+    const t = T().architecture;
+    const zone = (x, y, w, h, key, noteBelow) =>
+      '<rect class="zone" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"/>' +
+      '<text class="zone-t" x="' + (x + 16) + '" y="' + (y + 24) + '">' + esc(t.zones[key]) + '</text>' +
+      (noteBelow
+        ? '<text class="zone-n" x="' + (x + 16) + '" y="' + (y + 42) + '">' + esc(t.zoneNotes[key]) + '</text>'
+        : '<text class="zone-n" x="' + (x + w - 16) + '" y="' + (y + 24) + '" text-anchor="end">' + esc(t.zoneNotes[key]) + '</text>');
+    let edges = '';
+    let labels = '';
+    EDGES.forEach((e) => {
+      edges += '<g class="g-' + e.p + '"><path class="halo" d="' + e.d + '"/><path class="edge e-' + e.p + '" d="' + e.d + '" marker-end="url(#ah-' + e.p + ')"/></g>';
+      if (e.l) labels += '<text class="elbl g-' + e.p + '" x="' + e.lx + '" y="' + e.ly + '" text-anchor="' + (e.a || 'middle') + '">' + esc(t.edges[e.l]) + '</text>';
+    });
+    const nodes = ORDER.map((id) => {
+      const n = NODES[id];
+      const name = t.nodes[id].name;
+      const lines = splitName(name, n.w);
+      const cx = n.x + n.w / 2;
+      const cy = n.y + n.h / 2;
+      const text = lines.length === 1
+        ? '<text class="t" x="' + cx + '" y="' + (cy + 5) + '">' + esc(lines[0]) + '</text>'
+        : '<text class="t" x="' + cx + '" y="' + (cy - 4) + '">' + esc(lines[0]) + '<tspan x="' + cx + '" dy="17">' + esc(lines[1]) + '</tspan></text>';
+      return '<g class="node p-' + n.p + '" data-node="' + id + '" role="button" tabindex="0" aria-pressed="' + (state.node === id) + '" aria-label="' + esc(name + ', ' + t.nodes[id].system) + '">' +
+        '<rect class="ring" x="' + (n.x - 5) + '" y="' + (n.y - 5) + '" width="' + (n.w + 10) + '" height="' + (n.h + 10) + '" rx="12"/>' +
+        '<rect class="box" x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="8"/>' + text + '</g>';
+    }).join('');
+    const marker = (p) => '<marker id="ah-' + p + '" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-' + p + '" d="M0,0 L10,5 L0,10 z"/></marker>';
+    $('#arch').innerHTML = '<svg viewBox="0 0 1000 480" data-view="' + state.view + '" role="group" aria-label="' + esc(t.diagramLabel) + '">' +
+      '<defs>' + marker('change') + marker('run') + '</defs>' +
+      zone(240, 24, 520, 112, 'github', false) + zone(150, 172, 250, 296, 'airflow', true) + zone(430, 172, 420, 296, 'snowflake', true) +
+      edges + labels + nodes + '</svg>';
+
+    $('#arch-view').innerHTML = ['both', 'change', 'run'].map((v) =>
+      '<button type="button" data-view="' + v + '" aria-pressed="' + (state.view === v) + '">' +
+      (v === 'both' ? '' : '<i style="border-color:var(--' + v + ')"></i>') + esc(t.views[v]) + '</button>').join('');
+    $('#arch-chips').setAttribute('aria-label', t.chipsLabel);
+    $('#arch-chips').innerHTML = ORDER.map((id) =>
+      '<li><button type="button" data-node="' + id + '" aria-pressed="' + (state.node === id) + '">' + esc(t.nodes[id].name) + '</button></li>').join('');
+    renderArchPanel();
+  }
+
+  function renderArchPanel() {
+    const t = T().architecture;
+    const n = t.nodes[state.node];
+    const adrs = DATA.archAdrs[state.node].map((a) => '<a href="' + esc(docUrl(DATA.adrs[a] || '')) + '">ADR-' + a + '</a>').join('');
+    $('#arch-panel').innerHTML = '<h3>' + esc(n.name) + '<span>' + esc(n.system) + '</span></h3>' +
+      '<dl class="facts">' +
+      '<div><dt>' + esc(t.panel.role) + '</dt><dd>' + esc(n.role) + '</dd></div>' +
+      '<div><dt>' + esc(t.panel.truth) + '</dt><dd>' + esc(n.truth) + '</dd></div>' +
+      '<div><dt>' + esc(t.panel.never) + '</dt><dd>' + esc(n.never) + '</dd></div>' +
+      (DATA.meta.standalone ? '' : '<div><dt>' + esc(t.panel.decisions) + '</dt><dd>' + adrs + '</dd></div>') + '</dl>' +
+      '<p class="arch-hint">' + esc(t.hint) + '</p>';
+  }
+
+  function selectNode(id) {
+    state.node = id;
+    $$('#arch .node, #arch-chips button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.node === id)));
+    renderArchPanel();
+  }
+
+  /* ---------- Control plane ---------- */
+  function renderControl() {
+    const t = T();
+    const c = t.control;
+    $('#planes').innerHTML = c.planes.map((p) =>
+      '<li data-path="' + p.path + '"><h3>' + esc(p.name) + '</h3><p class="where">' + esc(p.where) + '</p><p>' + esc(p.text) + '</p></li>').join('');
+    $('#steps').setAttribute('aria-label', c.stepsLabel);
+    renderSteps();
+    $('#spec').innerHTML = '<caption><span class="tag">' + esc(c.illustrative) + '</span></caption>' +
+      '<thead><tr><th scope="col">' + esc(c.specHead[0]) + '</th><th scope="col">' + esc(c.specHead[1]) + '</th></tr></thead><tbody>' +
+      c.specRows.map((r) => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody>';
+  }
+
+  function renderSteps() {
+    const t = T();
+    const current = state.step || STOPS[0];
+    $('#steps').innerHTML = STOPS.map((id, i) =>
+      '<li><button type="button" class="step-btn" data-stop="' + id + '" data-path="' + pathOf(id) + '" aria-pressed="' + (id === current) + '">' +
+      '<span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(t.steps[id].name) + '</span></button></li>').join('');
+    renderStepPanel();
+  }
+
+  function syncSteps() {
+    const current = state.step || STOPS[0];
+    $$('#steps .step-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stop === current)));
+    renderStepPanel();
+  }
+
+  function renderStepPanel() {
+    const t = T();
+    const current = state.step || STOPS[0];
+    const i = STOPS.indexOf(current);
+    const s = t.steps[current];
+    const c = t.control;
+    $('#step-panel').innerHTML = '<h4 class="step-h"><span class="n" data-path="' + pathOf(current) + '" aria-hidden="true">' + (i + 1) + '</span>' + esc(s.name) + '</h4>' +
+      '<p class="step-text">' + esc(s.text) + '</p>' +
+      '<dl class="kv"><div><dt>' + esc(c.qLabel) + '</dt><dd>' + esc(s.q) + '</dd></div><div><dt>' + esc(c.whereLabel) + '</dt><dd>' + esc(s.where) + '</dd></div></dl>' +
+      '<div class="step-nav"><button type="button" class="btn-sm" data-go="-1"' + (i === 0 ? ' disabled' : '') + '>' + esc(c.prev) + '</button>' +
+      '<button type="button" class="btn-sm" data-go="1"' + (i === STOPS.length - 1 ? ' disabled' : '') + '>' + esc(c.next) + '</button></div>';
+  }
+
+  function selectStep(id) {
+    state.step = id;
+    syncMapSelection();
+    renderCaption();
+    syncSteps();
+  }
+
+  /* ---------- Lifecycle, environments, benefits, roadmap, canvas ---------- */
+  function renderLifecycle() {
+    const t = T().lifecycle;
+    $('#stages').innerHTML = t.stages.map((s, i) =>
+      '<li><span class="mk" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(s.name) + '</h3><dl class="stage-dl">' +
+      '<dt>' + esc(t.stageHead.what) + '</dt><dd>' + esc(s.what) + '</dd>' +
+      '<dt>' + esc(t.stageHead.where) + '</dt><dd>' + esc(s.where) + '</dd>' +
+      '<dt>' + esc(t.stageHead.guard) + '</dt><dd>' + esc(s.guard) + '</dd></dl></li>').join('');
+    $('#types').innerHTML = '<thead><tr>' + t.typesHead.map((h) => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      t.types.map((r) => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  }
+
+  function renderEnvironments() {
+    const t = T().environments;
+    $('#pipe').innerHTML = t.pipeline.map((s) => {
+      let gate = '';
+      if (s.gate === 'auto') gate = '<span class="gate-n">' + esc(t.gateAuto) + '</span>';
+      if (s.gate === 'human') gate = '<span class="gate-n"><i aria-hidden="true"></i>' + esc(t.gateHuman) + '</span>';
+      return '<li><span class="mk" aria-hidden="true"></span><h3>' + esc(s.name) + '</h3><p>' + esc(s.note) + '</p>' + gate + '</li>';
+    }).join('');
+    $('#env-table').innerHTML = '<thead><tr>' + t.tableHead.map((h, i) => (i === 0 ? '<td></td>' : '<th scope="col">' + esc(h) + '</th>')).join('') + '</tr></thead><tbody>' +
+      t.rows.map((r) => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+    $('#shared').innerHTML =
+      '<div><h3>' + esc(t.sharedTitle) + '</h3><ul>' + t.shared.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+      '<div><h3>' + esc(t.separateTitle) + '</h3><ul>' + t.separate.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+  }
+
+  function renderBenefits() {
+    const t = T().benefits;
+    $('#audiences').innerHTML = t.audiences.map((a) => '<dt>' + esc(a[0]) + '</dt><dd>' + esc(a[1]) + '</dd>').join('');
+    $('#kpis').innerHTML = t.kpis.map((k) =>
+      '<li class="kpi"><span class="lb">' + esc(k.label) + '</span><span class="vl">' + esc(k.value) + '</span><span class="nt">' + esc(k.note) + '</span><span class="tag">' + esc(t.targetTag) + '</span></li>').join('');
+  }
+
+  function renderRoadmap() {
+    const t = T().roadmap;
+    $('#phases').innerHTML = t.phases.map((p, i) => {
+      const st = DATA.roadmap[i].status;
+      const mark = st === 'done' ? '✓' : '';
+      return '<li><span class="mk ' + st + '" aria-hidden="true">' + mark + '</span>' +
+        '<span class="ph">' + esc(t.phaseWord) + ' ' + i + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.goal) + '</p>' +
+        '<span class="st ' + st + '">' + esc(t.status[st]) + '</span></li>';
+    }).join('');
+  }
+
+  function renderCanvas() {
+    const t = T().canvas;
+    $('#canvas-grid').innerHTML = t.cells.map((c) =>
+      '<section><h3>' + esc(c.name) + '</h3><ul>' + c.items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></section>').join('');
+  }
+
+  function renderFooter() {
+    const f = T().footer;
+    $('#foot').innerHTML = '<p>' + esc(f.version) + ' ' + esc(f.synthetic) + '</p><p>' + esc(f.trademarks) + '</p><p>' + esc(f.licence) + '</p>' + (DATA.meta.standalone ? '' :
+      '<ul>' +
+      '<li><a href="' + esc(repoHome()) + '">' + esc(f.links.repo) + '</a></li>' +
+      '<li><a href="' + esc(docUrl(DATA.docs.readmeEs)) + '">' + esc(f.links.es) + '</a></li>' +
+      '<li><a href="' + esc(docUrl(DATA.docs.canvas)) + '">' + esc(f.links.review) + '</a></li>' +
+      '<li><a href="' + esc(docUrl(DATA.docs.reviewers)) + '">' + esc(f.links.reviewers) + '</a></li></ul>');
+  }
+
+  function renderAll() {
+    applyStatic();
+    renderStatus();
+    renderMap(true);
+    renderCaption();
+    renderProblem();
+    renderSolution();
+    renderToday();
+    renderArch();
+    renderControl();
+    renderLifecycle();
+    renderEnvironments();
+    renderBenefits();
+    renderRoadmap();
+    renderCanvas();
+    renderFooter();
+  }
+
+  /* ---------- Events ---------- */
+  function onStopKey(e) {
+    const g = e.target.closest('.stop');
+    if (!g) return;
+    const i = STOPS.indexOf(g.dataset.stop);
+    let next = null;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStep(g.dataset.stop); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.min(STOPS.length - 1, i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = Math.max(0, i - 1);
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = STOPS.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      const target = $('#route .stop[data-stop="' + STOPS[next] + '"]');
+      if (target) target.focus();
+    }
+  }
+
+  function bind() {
+    $('#lang').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-lang]');
+      if (!b || b.dataset.lang === state.lang) return;
+      state.lang = b.dataset.lang;
+      saveLang(state.lang);
+      renderAll();
+    });
+    const route = $('#route');
+    route.addEventListener('click', (e) => {
+      const g = e.target.closest('.stop');
+      if (g) selectStep(g.dataset.stop);
+    });
+    route.addEventListener('keydown', onStopKey);
+    $('#steps').addEventListener('click', (e) => {
+      const b = e.target.closest('.step-btn');
+      if (b) selectStep(b.dataset.stop);
+    });
+    $('#step-panel').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-go]');
+      if (!b) return;
+      const i = STOPS.indexOf(state.step || STOPS[0]) + Number(b.dataset.go);
+      if (i >= 0 && i < STOPS.length) {
+        selectStep(STOPS[i]);
+        const again = $('#step-panel button[data-go="' + b.dataset.go + '"]');
+        if (again && !again.disabled) again.focus();
+        else { const other = $('#step-panel button[data-go]:not([disabled])'); if (other) other.focus(); }
+      }
+    });
+    const arch = $('#arch');
+    arch.addEventListener('click', (e) => {
+      const g = e.target.closest('.node');
+      if (g) selectNode(g.dataset.node);
+    });
+    arch.addEventListener('keydown', (e) => {
+      const g = e.target.closest('.node');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectNode(g.dataset.node); }
+    });
+    $('#arch-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-node]');
+      if (b) selectNode(b.dataset.node);
+    });
+    $('#arch-view').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-view]');
+      if (!b) return;
+      state.view = b.dataset.view;
+      $$('#arch-view button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.view === state.view)));
+      const svg = $('#arch svg');
+      if (svg) svg.setAttribute('data-view', state.view);
+    });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => renderMap(false)).observe(route);
+    } else {
+      window.addEventListener('resize', () => renderMap(false));
+    }
+
+    const bar = $('#progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if ('IntersectionObserver' in window) {
+      const links = $$('#nav a');
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          const a = byId.get(en.target.id);
+          if (a) {
+            a.setAttribute('aria-current', 'true');
+            const nav = $('#nav');
+            if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+          }
+        });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      $$('main section[id]').forEach((s) => io.observe(s));
+    }
+  }
+
+  renderAll();
+  bind();
+})();
+</script>
+</body>
+</html>
