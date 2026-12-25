@@ -8,6 +8,7 @@ h1{font-size:20px;margin:0;font-weight:600}.answer{font-size:clamp(28px,4.4vw,46
 .num{text-align:right}.state{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:700;font-size:14px;white-space:nowrap;background:#e5e8eb}.state.ok{background:#0b7a35;color:#fff}.state.late,.state.paused{background:#ffd84a}.state.attention{background:#c4161c;color:#fff}
 .days{display:flex;gap:3px}.days i{width:16px;height:26px;border-radius:2px;background:#0b7a35}.days .corrected{background:linear-gradient(#c4161c 45%,#0b7a35 45%)}.days .stopped{background:#c4161c}.days .failed{background:#c4161c;opacity:.45}.days .paused{background:#ffd84a}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:12px}.legend span{display:flex;gap:6px;align-items:center}.legend i{height:16px}.quiet{color:#4c5661;font-size:14px;margin-top:32px}
+@media(prefers-color-scheme:dark){body{background:#121413;color:#f0f3f1}header{background:#3a3010}header.good{background:#10291d}header.good .answer{color:#3ddc91}th,td small,.quiet{color:#a3aca7}th,td{border-color:#2c312e}.state{background:#2c312e}.state.late,.state.paused,.state.missing{color:#101418}.days i{background:#2fb878}.days .corrected{background:linear-gradient(#ff7a70 45%,#2fb878 45%)}.days .stopped,.days .failed{background:#ff7a70}}
 @media(max-width:700px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><header class="good"><h1>Can we trust the reports today?</h1><p class="answer">Yes. Every source is up to date.</p>
