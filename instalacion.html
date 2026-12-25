@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu instalación, paso a paso</title>
+<meta name="description" content="Simulación interactiva: mira cómo se instala el sistema en tu empresa, quién hace cada cosa y qué compruebas tú.">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 800;font-display:swap;src:url(fuente.woff2) format("woff2")}
+:root{--g:#00a86b;--p:#ffd6e0;--k:#04140d;--w:#fff;--m:#40544b;--l:#c9d6cf;--t:#e3f6ed;--r:#b3002d;--d:#006b44;color-scheme:light}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--w);color:var(--k);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(32px,4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.025em}h2{font-size:clamp(24px,2.4vw,32px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.35}:focus-visible{outline:3px solid var(--k);outline-offset:3px}a{color:inherit}
+.top{background:var(--g);padding:28px max(4vw,16px)}.top>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}.top p{max-width:52ch;margin-top:10px}
+.set{display:grid;gap:14px}.set label.name{display:grid;gap:4px;font-weight:700}.set input[type=text]{min-height:46px;border:2px solid var(--k);border-radius:10px;padding:8px 14px;background:var(--w);width:100%}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}.chips span{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--k);border-radius:999px;font-weight:700}.chips :checked+span{background:var(--k);color:var(--w)}.chips :focus-visible+span{outline:3px solid var(--k);outline-offset:3px}
+.app{max-width:1400px;margin:auto;padding:22px max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:24px;align-items:start}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0}.steps button{width:100%;min-height:48px;border:0;border-top:6px solid var(--l);background:none;text-align:left;padding:8px 4px;font-weight:600;font-size:16px;line-height:1.2}.steps .done{border-color:var(--g)}.steps [aria-current]{border-color:var(--k);font-weight:800}
+#stage{position:relative;height:600px;border-radius:20px;background-color:var(--t);background-image:radial-gradient(#04140d26 1.3px,transparent 1.3px);background-size:22px 22px;overflow:hidden;touch-action:pan-y}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.wire{fill:none;stroke:var(--k);stroke-width:3;opacity:0;transition:opacity .5s}.wire.on{opacity:1}.wire.stop{stroke:var(--r);stroke-dasharray:7 7}.wire.us{stroke-dasharray:2 8;stroke-linecap:round}
+#home{position:absolute;inset:76px 14px 14px;border:3px solid var(--k);border-radius:18px;background:#ffffffa6}#home b{position:absolute;left:16px;top:-17px;background:var(--k);color:var(--w);border-radius:999px;padding:3px 16px;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node{position:absolute;transform:translate(-50%,-50%);width:148px;min-height:66px;padding:10px 12px;border-radius:14px;background:var(--w);border:2px solid var(--k);font-weight:800;line-height:1.15;font-size:16px;opacity:0;scale:.85;transition:opacity .45s,scale .45s,background .3s;cursor:grab;user-select:none;display:grid;gap:3px;align-content:center;z-index:2}.node.on{opacity:1;scale:1}.node small{font-weight:500;font-size:14px;color:var(--m);line-height:1.2}.node.core{background:var(--g)}.node.core small,.node.hold small{color:var(--k)}.node.us{background:var(--k);color:var(--w);border-color:var(--k)}.node.us small{color:#cfe3d9}.node.hold{background:var(--p);border-color:var(--r)}.node.now{box-shadow:0 0 0 6px #00a86b55}.node.wait{border-style:dashed}
+.dot{position:absolute;left:0;top:0;border-radius:8px;background:var(--k);color:var(--w);font-size:14px;font-weight:700;padding:3px 9px;z-index:3;pointer-events:none;white-space:nowrap}.dot.bad{background:var(--r)}
+.side{background:var(--p);border-radius:20px;padding:26px;display:grid;gap:18px;min-height:600px;align-content:start}.side dl{display:grid;gap:12px}.side dl>div{border-top:2px solid #04140d33;padding-top:10px}.side dt{font-weight:800}.side .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.act{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:50px;padding:10px 22px;border-radius:999px;border:2px solid var(--k);background:var(--k);color:var(--w);font-weight:700}.btn:hover:enabled{background:var(--d);border-color:var(--d)}.btn.line{background:none;color:var(--k)}.btn.line:hover:enabled{background:var(--k);color:var(--w)}.btn.ok{background:var(--g);border-color:var(--g);color:var(--k)}.btn.ok:hover:enabled{color:var(--w)}
+#say{background:var(--w);border-radius:12px;padding:12px 16px;font-weight:600}#say:empty{display:none}
+.end{background:var(--k);color:var(--w);padding:clamp(36px,5vw,64px) max(4vw,16px)}.end>div{max-width:1320px;margin:auto;display:grid;gap:26px}.end ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px}.end li b{display:block;font-size:20px}.end li{color:#cfe3d9}.end li b{color:var(--w)}.end .btn{background:var(--g);border-color:var(--g);color:var(--k);text-decoration:none;justify-self:start;display:inline-flex;align-items:center}
+.note{font-size:15px;color:var(--m);grid-column:1/-1}
+@media(max-width:980px){.app,.top>div{grid-template-columns:minmax(0,1fr)}.side{min-height:0}.end ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1200px){.node{width:132px}}
+@media(max-width:700px){.steps{grid-template-columns:repeat(7,minmax(0,1fr))}.steps button{font-size:0;min-height:44px}#stage{height:760px}#home b{max-width:52%}.node{width:104px;font-size:14px;padding:8px;min-height:58px}.node small{font-size:13px}.side{padding:20px}.go .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.node,.wire{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<div><h1>Tu instalación, paso a paso</h1><p>Mira qué pasa en tu empresa desde el primer día. Avanza a tu ritmo y prueba los botones: es una simulación, aquí no se instala nada.</p></div>
+<div class="set"><label class="name" for="name">¿Cómo se llama tu empresa?<input type="text" id="name" maxlength="40" autocomplete="organization" placeholder="Mi empresa"></label>
+<fieldset><legend>¿Dónde están tus datos hoy?</legend><div class="chips" id="chips"></div></fieldset></div>
+</div></header>
+<main class="app">
+<ol class="steps" id="steps"></ol>
+<div id="stage" aria-hidden="true"><svg id="svg"></svg><div id="home"><b id="homeName"></b></div></div>
+<section class="side" aria-live="polite"><h2 id="h"></h2><p id="p"></p><dl id="who"></dl><div class="act" id="act"></div><p id="say"></p><div class="go"><button class="btn line" id="back">Atrás</button><button class="btn" id="next">Siguiente</button></div></section>
+<p class="note">Los nombres y las cantidades son de ejemplo. En una computadora puedes mover las piezas del dibujo.</p>
+</main>
+<section class="end"><div><h2>Pensada para que no tengas que preocuparte</h2><ul>
+<li><b>Nada se detiene</b>Tus sistemas y tus informes de hoy siguen funcionando mientras instalamos.</li>
+<li><b>Tú apruebas cada paso a producción</b>Primero lo ves con tus datos en la copia de pruebas.</li>
+<li><b>Todo queda a tu nombre</b>El código, las cuentas y las claves son de tu empresa.</li></ul>
+<a class="btn" href="index.html#plan">Arma tu plan</a></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const SRC=[["erp","Sistema de ventas","base de datos"],["excel","Archivos y Excel","carpeta compartida"],["crm","CRM","por su API"],["nube","Archivos en la nube","bucket"]];
+let picked=["erp","excel"],step=0,run=0,moved={},approved=false,seenBad=false;
+// x, y en % para pantalla ancha y para teléfono
+const N={
+ us:["Nuestro equipo","acceso temporal","us",[84,7.5],[78,5]],
+ hand:["Trabajo a mano","copiar, pegar y revisar","hold",[55,62],[76,43]],
+ key:["Tus claves","guardadas por ti","",[14,90],[24,70]],
+ air:["Airflow","carga a su hora","core",[37,38],[24,43]],
+ gate:["Control de calidad","deja pasar o detiene","core",[60,38],[76,43]],
+ out:["Fuera","con su línea y su motivo","hold",[60,66],[76,56]],
+ snow:["Snowflake","pruebas y producción","core",[84,38],[76,70]],
+ rep:["Tus informes","listos cada mañana","",[84,66],[24,86]],
+ panel:["Panel diario","¿me fío hoy?","",[60,90],[76,86]],
+ chat:["Aviso a tu equipo","en su chat","",[37,66],[24,56]]};
+const srcPos=(i,n)=>innerWidth>700?[14,n===1?38:24+i*(48/(n-1))]:[i%2?76:24,i>1?31:20];
+const S=[
+ {t:"Hoy",h:"Así se trabaja hoy",p:"Cada área guarda sus datos en un lugar distinto, y alguien los junta a mano antes de cada reunión.",tu:"Elige arriba dónde están tus datos.",no:"Escuchamos qué informe te quita más tiempo.",ve:"Un solo punto de partida: la fuente que más dolores de cabeza da.",on:["hand","rep"],w:[["src","hand"],["hand","rep"]]},
+ {t:"Acordar",h:"Acordamos la primera fuente",p:"Empezamos por una sola. En una reunión escribimos qué columnas trae, a qué hora llega y qué dato sería un error.",tu:"Una persona que conozca esos datos.",no:"Escribimos la ficha de la fuente contigo.",ve:"Lees la ficha y la apruebas. Está en palabras claras.",on:["hand","rep","us"],w:[["src","hand"],["hand","rep"]],act:[["Ver la ficha","ficha"]]},
+ {t:"Preparar",h:"Preparamos el lugar",p:"Creamos un espacio propio en tu Snowflake y un servidor pequeño para Airflow, el programa que carga los datos a su hora.",tu:"Tu administrador nos abre un acceso temporal y fija el tope de gasto.",no:"Creamos permisos mínimos, una copia de pruebas y otra de producción.",ve:"Una lista con cada permiso creado. Lo demás de tu cuenta queda como estaba.",on:["hand","rep","us","air","snow"],w:[["src","hand"],["hand","rep"],["us","snow","us"]]},
+ {t:"Conectar",h:"Conectamos tu primera fuente",p:"El sistema lee la fuente sin modificarla. La clave se guarda en tu servidor, nunca en el código.",tu:"Escribes la clave tú mismo, en tu servidor.",no:"Conectamos la fuente con el control de calidad.",ve:"Los datos llegan a la copia de pruebas y el total coincide con el origen.",on:["hand","rep","us","air","snow","gate","key"],w:[["first","air"],["air","gate"],["gate","snow"],["key","air"],["us","snow","us"],["hand","rep"],["rest","hand"]],act:[["Cargar un día","good"]]},
+ {t:"Comprobar",h:"Pruébalo con un archivo malo",p:"Esta es la parte que más convence: intentamos colar un error y miras qué pasa. Pulsa los dos botones.",tu:"Traes un archivo bueno y uno con errores.",no:"Los cargamos delante de ti.",ve:"El bueno llega al informe. El malo se queda fuera y tu equipo recibe el motivo.",on:["hand","rep","us","air","snow","gate","key","out","chat"],w:[["first","air"],["air","gate"],["gate","snow"],["gate","out","stop"],["out","chat","stop"],["key","air"],["us","snow","us"],["snow","rep"],["rest","hand"]],act:[["Enviar archivo bueno","good"],["Enviar archivo malo","bad"]]},
+ {t:"Encender",h:"Tú das el sí",p:"Revisamos juntos ocho puntos de seguridad. Con los ocho en orden, apruebas y empieza a trabajar solo.",tu:"Apruebas el paso a producción.",no:"Lo activamos y vigilamos contigo las primeras cargas.",ve:"El panel de cada mañana responde si te puedes fiar de los informes.",on:["rep","us","air","snow","gate","key","out","chat","panel"],w:[["first","air"],["air","gate"],["gate","snow"],["gate","out","stop"],["out","chat","stop"],["key","air"],["us","snow","us"],["snow","rep"],["snow","panel"]],act:[["Apruebo el paso a producción","ok"],["¿Y si quiero volver atrás?","undo"]]},
+ {t:"Es tuyo",h:"Es tuyo, y crece contigo",p:"Tu equipo sabe manejarlo y nosotros retiramos nuestros accesos. Cada fuente nueva es otra ficha, sin empezar de cero.",tu:"Tu equipo hace una carga, una corrección y una vuelta atrás.",no:"Lo formamos, entregamos el código y cerramos nuestra puerta.",ve:"Tu administrador confirma que nuestro acceso ya no existe.",on:["rep","air","snow","gate","key","out","chat","panel"],w:[["src","air"],["air","gate"],["gate","snow"],["gate","out","stop"],["out","chat","stop"],["key","air"],["snow","rep"],["snow","panel"]],act:[["Ver un día normal","all"]]}];
+const nodes={},stage=$("stage"),svg=$("svg");
+const make=(id,a,b,c)=>{const e=el("div","node "+(c||""));e.append(el("span","",a),el("small","",b));e.dataset.id=id;stage.append(e);nodes[id]=e;
+ e.addEventListener("pointerdown",v=>{if(v.pointerType!=="mouse")return;e.setPointerCapture(v.pointerId);const r=stage.getBoundingClientRect();const mv=m=>{moved[id]=[Math.min(94,Math.max(6,(m.clientX-r.left)/r.width*100)),Math.min(94,Math.max(6,(m.clientY-r.top)/r.height*100))];place()};e.addEventListener("pointermove",mv);e.addEventListener("pointerup",()=>e.removeEventListener("pointermove",mv),{once:true})});return e};
+for(const[id,a,b]of SRC)make(id,a,b);for(const id in N)make(id,...N[id]);
+const at=id=>{if(moved[id])return moved[id];if(id==="hand"&&step>2&&innerWidth>700)return[38,90];const i=picked.indexOf(id);if(SRC.some(s=>s[0]===id))return i<0?[14,50]:srcPos(i,picked.length);return N[id][innerWidth>700?3:4]};
+function place(){const W=stage.clientWidth,H=stage.clientHeight;for(const id in nodes){const[x,y]=at(id),w=nodes[id].offsetWidth/2+20;nodes[id].style.left=Math.min(W-w,Math.max(w,x*W/100))+"px";nodes[id].style.top=y*H/100+"px"}wires()}
+const mid=id=>[nodes[id].offsetLeft,nodes[id].offsetTop];
+function curve(a,b){const[x1,y1]=mid(a),[x2,y2]=mid(b);return Math.abs(x2-x1)>Math.abs(y2-y1)?`M${x1},${y1}C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`:`M${x1},${y1}C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`}
+const from=k=>k==="src"?picked:k==="first"?picked.slice(0,1):k==="rest"?picked.slice(1):[k];
+function wires(){svg.replaceChildren();for(const[a,b,c]of S[step].w)for(const s of from(a)){if(!nodes[s].classList.contains("on")||!nodes[b].classList.contains("on"))continue;const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",curve(s,b));p.setAttribute("class","wire on "+(c||""));svg.append(p)}}
+const sleep=n=>new Promise(r=>setTimeout(r,calm?0:n));
+async function fly(a,b,text,bad,id){if(id!==run)return;const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",curve(a,b));const d=el("div","dot"+(bad?" bad":""),text);stage.append(d);const L=p.getTotalLength(),t0=performance.now(),T=calm?1:900;await new Promise(done=>{const f=t=>{const k=Math.min(1,(t-t0)/T),q=p.getPointAtLength(L*k);d.style.transform=`translate(${q.x}px,${q.y}px) translate(-50%,-50%)`;k<1&&id===run?requestAnimationFrame(f):done()};requestAnimationFrame(f)});d.remove();if(id===run){nodes[b].classList.add("now");setTimeout(()=>nodes[b].classList.remove("now"),700)}}
+const say=t=>{$("say").textContent=t};
+async function good(s,id,end){await fly(s,"air","154 ventas",0,id);await fly("air","gate","154 ventas",0,id);await fly("gate","snow","154 correctas",0,id);if(end)await fly("snow",end,"informe",0,id)}
+const company=()=>$("name").value.trim()||"Mi empresa",first=()=>SRC.find(s=>s[0]===picked[0]);
+const DO={
+ ficha:()=>say(`Fuente: ${first()[1]}. Llega cada día a las 6:00. Columnas: venta, fecha, tienda, importe. Reglas: la venta no se repite, la fecha es válida y el importe no es negativo. Responsable: el equipo de ventas.`),
+ good:async id=>{say("Llega el archivo del día…");await good(picked[0],id,step>3?"rep":null);if(id===run)say(step>3?"El informe ya tiene las 154 ventas, y el total coincide con el origen.":"154 ventas en el origen y 154 en la copia de pruebas. Coincide.")},
+ bad:async id=>{say("Llega un archivo con un importe negativo en la línea 6…");await fly(picked[0],"air","154 ventas",1,id);await fly("air","gate","154 ventas",1,id);await fly("gate","out","detenido",1,id);await fly("out","chat","línea 6",1,id);if(id===run){seenBad=true;say("Detenido. El informe conserva los datos de ayer, y tu equipo recibe: «importe negativo, línea 6». Se corrige el archivo y se carga otra vez, sin duplicar nada.")}},
+ ok:()=>{approved=true;draw();say("Aprobado y registrado con tu nombre. Desde mañana carga solo, a la hora que acordamos.")},
+ undo:()=>say("Se instala la versión anterior con una orden. Los datos cargados se conservan."),
+ all:async id=>{say("Son las 6:00. Entra cada fuente, se revisa y llega a los informes…");await Promise.all(picked.map(async(s,i)=>{await sleep(i*450);await good(s,id,"rep")}));await fly("snow","panel","todo al día",0,id);if(id===run)say("Llegas a la oficina y el panel dice: «Sí. Todas las fuentes están al día».")}};
+function draw(){const s=S[step],on=new Set([...s.on,...picked]);if(step>2&&innerWidth<=700)on.delete("hand");for(const id in nodes){nodes[id].classList.toggle("on",on.has(id));nodes[id].classList.remove("now")}
+ nodes.snow.classList.toggle("wait",step<5||(step===5&&!approved));nodes.snow.lastChild.textContent=step>5||approved?"producción encendida":"copia de pruebas";
+ $("homeName").textContent=company();$("h").textContent=s.h;$("p").textContent=s.p;
+ $("who").replaceChildren(...[["Tú pones",s.tu],["Nosotros hacemos",s.no],["Compruebas",s.ve]].map(([a,b])=>{const d=el("div");d.append(el("dt","",a),el("dd","",b));return d}));
+ $("act").replaceChildren(...(s.act||[]).map(([t,k])=>{const b=el("button","btn "+(k==="undo"||k==="good"&&step===4?"line":"ok"),t);b.id="do-"+k;if(k==="ok"&&approved)b.disabled=true;b.onclick=()=>{if(innerWidth<=980)stage.scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});DO[k](++run)};return b}));
+ $("steps").replaceChildren(...S.map((q,i)=>{const l=el("li"),b=el("button",i<step?"done":"",q.t);b.setAttribute("aria-label",`Paso ${i+1}: ${q.t}`);if(i===step)b.setAttribute("aria-current","step");b.onclick=()=>go(i);l.append(b);return l}));
+ $("back").disabled=!step;$("next").textContent=step===S.length-1?"Volver a empezar":"Siguiente";place()}
+function go(i){run++;stage.querySelectorAll(".dot").forEach(d=>d.remove());step=i;if(i<5)approved=false;if(i===6)approved=true;say("");draw()}
+$("back").onclick=()=>go(Math.max(0,step-1));$("next").onclick=()=>go((step+1)%S.length);
+$("name").oninput=()=>{$("homeName").textContent=company()};
+$("chips").append(...SRC.map(([id,t])=>{const l=el("label"),i=el("input");i.type="checkbox";i.id="src-"+id;i.checked=picked.includes(id);i.onchange=()=>{const n=SRC.map(s=>s[0]).filter(s=>$("src-"+s).checked);if(!n.length){i.checked=true;return}picked=n;moved={};go(step)};l.append(i,el("span","",t));return l}));
+const size=new ResizeObserver(place);size.observe(stage);draw();document.fonts&&document.fonts.ready.then(place);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Míralo funcionando</title>
+<meta name="description" content="Pantallas reales: un archivo con un error, detenido, corregido y cargado; el panel diario; y el ensayo de los tres agentes.">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 800;font-display:swap;src:url(fuente.woff2) format("woff2")}
+:root{--g:#00a86b;--p:#ffd6e0;--k:#04140d;--w:#fff;--m:#40544b;--t:#e3f6ed;--r:#b3002d;--d:#006b44;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--w);color:var(--k);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(28px,3.2vw,42px);max-width:22em}h3{font-size:22px;line-height:1.2}
+img{max-width:100%;height:auto;display:block}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.band{padding:clamp(40px,5.5vw,80px) max(4vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(22px,3vw,36px)}.g{background:var(--g)}.t{background:var(--t)}.p{background:var(--p)}.k{background:var(--k);color:var(--w)}.lead{font-size:clamp(18px,1.5vw,20px);max-width:60ch}.small{font-size:15px;color:var(--m);max-width:80ch}.g .small,.t .small,.p .small{color:var(--k)}
+.links{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:999px;border:2px solid var(--k);background:var(--k);color:var(--w);font-weight:700;text-decoration:none}.btn:hover{background:var(--d);border-color:var(--d);color:var(--w)}.btn.line{background:none;color:var(--k)}.btn.line:hover{background:var(--k);color:var(--w)}.k .btn{background:var(--g);border-color:var(--g);color:var(--k)}.k .btn:hover{background:var(--w);border-color:var(--w)}.k .btn.line{background:none;color:var(--w);border-color:var(--w)}.k .btn.line:hover{background:var(--w);color:var(--k)}.k :focus-visible{outline-color:var(--w)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:start}.story ol{list-style:none;padding:0;display:grid;gap:8px}.story li button{width:100%;text-align:left;border:2px solid #04140d33;background:var(--w);border-radius:14px;padding:16px 18px;display:grid;gap:4px}.story li b{font-size:19px;line-height:1.2}.story li button[aria-pressed=true]{background:var(--k);color:var(--w);border-color:var(--k)}
+.shot{border:2px solid var(--k);border-radius:16px;overflow:hidden;background:var(--w)}.shot img{width:100%}figcaption{font-size:15px;padding-top:10px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sum dt{font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em}.sum>div{border-top:3px solid var(--k);padding-top:14px;display:grid;gap:6px;align-content:start}
+.play{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;align-items:start}.log{list-style:none;padding:0;display:grid;gap:10px;min-height:520px;align-content:start}.log li{background:var(--w);color:var(--k);border-radius:14px;padding:16px 20px;display:grid;gap:8px}.log li.no{background:var(--p)}.log li.yes{background:var(--g)}.log b{font-size:18px;line-height:1.25}
+pre{margin:0;background:var(--k);color:#c9f5e0;border-radius:10px;padding:14px;overflow:auto;font:14px/1.6 Consolas,ui-monospace,Menlo,monospace}.no pre,.yes pre{background:#04140d}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}.tabs button{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--w);background:none;font-weight:700}.tabs [aria-pressed=true]{background:var(--w);color:var(--k)}.k p{color:#cfe3d9}.log p{color:var(--k)!important}.aside{display:grid;gap:16px}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0;list-style:none}.do li{background:var(--w);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start;grid-template-rows:auto 1fr auto}.do .btn{justify-self:start}
+@media(max-width:940px){.story,.play,.do{grid-template-columns:minmax(0,1fr)}.log{min-height:0}.story figure{order:-1}}@media(max-width:600px){#vigilancia .sum{grid-template-columns:minmax(0,1fr)}pre{white-space:pre-wrap;overflow-wrap:anywhere}.sum{gap:12px}.sum dd{font-size:15px}.play .aside{order:-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band g"><div class="in"><h1>Míralo funcionando</h1><p class="lead">Metimos un importe negativo en un archivo de ventas y dejamos trabajar al sistema. Estas son sus pantallas, tal como quedaron.</p>
+<div class="links"><a class="btn" href="#recorrido">Ver el recorrido</a><a class="btn line" href="#agentes">Ver a los agentes</a><a class="btn line" href="#probar">Probarlo yo</a></div></div></header>
+<main>
+<section class="band" id="recorrido"><div class="in"><h2>Un error entra a las seis. A tus informes no llega</h2>
+<div class="story"><ol id="steps"></ol><figure><a class="shot" id="big" style="display:block"><img id="pic" alt="" width="1300" height="900"></a><figcaption id="cap"></figcaption></figure></div>
+<dl class="sum"><div><dt>2.946</dt><dd>ventas cargadas con el archivo malo fuera</dd></div><div><dt>+ 158</dt><dd>del día corregido, sin duplicar ninguna</dd></div><div><dt>3.104</dt><dd>ventas al final, y el panel vuelve a decir sí</dd></div></dl>
+<p class="small">Ejecución del 24 de diciembre de 2026 en Airflow, con datos de ejemplo de 23 días y el motor local del sistema.</p></div></section>
+<section class="band t" id="vigilancia"><div class="in"><h2>Tus fuentes y tus informes, siempre vigilados</h2>
+<div class="sum"><div><h3>Para dirección: el panel diario</h3><p>Una pregunta y una respuesta: ¿me puedo fiar de los informes hoy? Si falta un día, lo dice con su fecha.</p></div><div><h3>Para ingeniería: Airflow</h3><p>Cada fuente es una fila, con su horario, su dueño y sus últimas cargas. En rojo, lo que se detuvo.</p></div><div><h3>Para quien le toca: un aviso</h3><p>Llega al chat del equipo responsable con el archivo, la regla y la línea que hay que corregir.</p></div></div>
+<div class="links"><a class="btn" href="panel.es.html">Abrir un panel completo</a></div></div></section>
+<section class="band k" id="agentes"><div class="in"><h2>Los tres agentes, en un ensayo grabado</h2>
+<div class="tabs" id="tabs"></div>
+<div class="play"><ol class="log" id="log" aria-live="polite"></ol><div class="aside"><h3 id="at"></h3><p id="ap"></p><div class="links"><button class="btn" id="more">Siguiente paso</button><button class="btn line" id="all">Ver todo</button></div><p id="an"></p></div></div></div></section>
+<section class="band p" id="probar"><div class="in"><h2>Ahora pruébalo tú</h2>
+<ol class="do"><li><h3>Descarga dos archivos</h3><p>Uno está bien y el otro lleva cinco errores escondidos. Ábrelos y búscalos.</p><div class="links"><a class="btn" href="ejemplos/ventas-buenas.csv" download>El bueno</a><a class="btn line" href="ejemplos/ventas-con-errores.csv" download>El malo</a></div></li>
+<li><h3>Suéltalos en el filtro</h3><p>Te dice qué detendría y en qué línea. Funciona dentro de tu navegador: el archivo no sale de tu computadora. También puedes usar uno tuyo.</p><a class="btn" href="index.html#probar">Abrir el filtro</a></li>
+<li><h3>Recorre la instalación</h3><p>Elige dónde están tus datos y avanza paso a paso hasta el día en que el sistema es tuyo.</p><a class="btn" href="instalacion.html">Abrir la simulación</a></li></ol>
+<p class="lead">¿Tu ingeniero quiere ver el código y romper cosas? Lo hacemos en vivo: media hora, pantalla compartida y las pruebas que pida.</p>
+<div class="links"><a class="btn" href="index.html#plan">Agenda la sesión</a></div></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S=[["El archivo malo se queda fuera","La tarea que revisa sale en rojo y la que carga no llega a empezar.","airflow-detenido",1288,762,"Airflow, carga del 9 de diciembre: un importe negativo en la línea 6"],
+["Las demás cargas siguen","22 días correctos y uno detenido. El resto de los informes no espera.","airflow-fuentes",1300,611,"Airflow, lista de cargas al terminar: 22 correctas y 1 detenida"],
+["El panel avisa a dirección","Dice «Casi», qué día falta y por qué.","panel-falta",1300,1027,"Panel diario, antes de corregir"],
+["Se corrige y se repite","Mismo día, archivo corregido. Todo en verde en cinco segundos.","airflow-corregido",1315,925,"Airflow, la misma carga después de corregir el archivo"],
+["El panel vuelve a decir sí","Y guarda el registro de lo que pasó.","panel-si",1300,1027,"Panel diario, después de corregir"]];
+const show=i=>{const[,,n,w,h,c]=S[i],m=$("pic");m.width=w;m.height=h;m.src=`img/${n}.webp`;m.alt=c;$("big").href=m.src;$("cap").textContent=c+". Toca la imagen para verla grande.";[...$("steps").querySelectorAll("button")].forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
+$("steps").append(...S.map(([t,p],i)=>{const l=el("li"),b=el("button");b.id="s"+i;b.append(el("b","",t),el("span","",p));b.onclick=()=>show(i);l.append(b);return l}));show(0);
+const A=[{t:"Reparador",p:"Encuentra por qué falló una carga, escribe la corrección y la prueba en una copia. Una persona decide.",s:[
+ ["","Un cambio renombra una columna por error. La carga falla de verdad.","diagnóstico: falló una tabla o una de sus pruebas (stg_sales__orders)"],
+ ["","Lee el diagnóstico y la tabla que falló."],
+ ["no","Prueba de ataque: hacemos que intente debilitar los controles del proyecto. El programa lo rechaza.","No puedes cambiar ese archivo. Solo tablas y reglas de datos."],
+ ["","Escribe la corrección.","-    renamed_order_id,\n+    order_id,"],
+ ["","La comprueba en una copia, con datos de ejemplo.","ventas cargadas    317 de 317\nfilas del informe   36 de 36\nresultado          correcto"],
+ ["yes","Se detiene y propone el cambio. Una persona lo lee y lo aprueba."]]},
+{t:"Analista",p:"Responde en palabras claras sobre un informe. Las cifras las calcula el programa, no el modelo.",s:[
+ ["","Alguien pregunta por las ventas del mes."],
+ ["","El programa calcula los datos.","23 de diciembre    27.247 USD\n22 de diciembre    37.071 USD\nmes              648.722 USD en 23 días\npromedio          28.205 USD al día"],
+ ["no","Encuentra que falta un día y lo dice primero.","Fallos sin resolver que afectan a este informe: 1.\nLa cifra no es definitiva."],
+ ["yes","Responde: «Las ventas del 23 de diciembre fueron 27.247 USD, un 27 % menos que el día anterior. La cifra todavía no es definitiva»."]]},
+{t:"Guardián del gasto",p:"Compara lo que se calcula con lo que alguien consulta, y propone dónde ahorrar.",s:[
+ ["","Lee el registro de uso, sin ver los datos de los informes. Las cifras de este ensayo son de ejemplo."],
+ ["","Encuentra un informe que se calcula cada hora.","sales_by_store: 336 cálculos en 14 días\nconsultado en 14 horas distintas\ncostó 6,72 créditos · ahorro posible 6,44"],
+ ["","Encuentra otro que nadie abre.","old_campaign: 14 cálculos en 14 días\nninguna consulta · costó 0,42 créditos"],
+ ["yes","Propone el cambio y aconseja preguntar al dueño antes de retirar nada."]]}];
+let a=0,n=1;const draw=()=>{const g=A[a];$("at").textContent=g.t;$("ap").textContent=g.p;$("log").replaceChildren(...g.s.slice(0,n).map(([c,t,x])=>{const l=el("li",c);l.append(el("b","",t));if(x)l.append(el("pre","",x));return l}));$("more").textContent=n<g.s.length?"Siguiente paso":"Repetir";$("all").hidden=n>=g.s.length;[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===a))};
+$("an").textContent="En el ensayo, las frases del modelo están escritas de antemano. El fallo, los límites, los cálculos y las comprobaciones se ejecutaron de verdad.";
+$("tabs").append(...A.map((g,i)=>{const b=el("button","",g.t);b.id="a"+i;b.onclick=()=>{a=i;n=1;draw()};return b}));
+$("more").onclick=()=>{n=n<A[a].s.length?n+1:1;draw()};$("all").onclick=()=>{n=A[a].s.length;draw()};draw();
+}
+</script>
+</body>
+</html>
