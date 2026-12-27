@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La demo en cinco minutos</title>
+<meta name="description" content="Un archivo con un error, el sistema que lo detiene y el informe que sale bien. Con video y una prueba para hacer tú.">
+<style>
+@font-face{font-family:Manrope;font-weight:400 800;font-display:swap;src:url(titulos.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(fuente.woff2) format("woff2")}
+:root{color-scheme:dark;--fondo:#121413;--tarjeta:#1a1d1b;--linea:#2c312e;--fuerte:#434a46;--texto:#f0f3f1;--suave:#a3aca7;--verde:#3ddc91;--claro:#5ce8a6;--vfondo:#10291d;--rojo:#ff7a70;--rfondo:#2b1b1a;--rlinea:#6b3a37}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.55 Inter,system-ui,sans-serif;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}h1,h2,h3,.cifra{font-family:Manrope,Inter,sans-serif;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,76px);line-height:1.05;max-width:16em}h2{font-size:clamp(28px,3.6vw,48px);line-height:1.1}h3{font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+h1 span,h2 span{color:var(--verde)}.gris{color:var(--suave)}.entrada{font-size:clamp(18px,1.7vw,22px);color:var(--suave);max-width:56ch}.chico{font-size:15px;color:var(--suave)}
+button,.boton{font:600 16px/1.3 Inter,sans-serif;cursor:pointer}:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--verde);color:#0b1510;text-decoration:none}.boton:hover{background:var(--claro)}
+.linea{background:none;color:var(--texto);box-shadow:inset 0 0 0 1px #6b746f}.linea:hover{background:#262b28}.boton:disabled{opacity:.35;cursor:default}
+.arriba,.abajo{padding:14px max(4vw,16px);display:flex;gap:16px;align-items:center}.pasos{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;padding:0}
+.pasos button{width:100%;padding:12px 0;border:0;background:none;display:block}.pasos i{display:block;height:4px;border-radius:4px;background:var(--linea)}.pasos .ya i{background:var(--verde)}
+#reloj{font:500 15px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--suave);min-width:92px;text-align:right}
+.abajo{justify-content:space-between}main{display:grid;padding:clamp(12px,2.4vw,32px) max(4vw,16px)}
+section{width:100%;max-width:1240px;margin:auto;display:grid;gap:clamp(20px,2.6vw,34px)}section:focus{outline:none}.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#video{gap:18px}#video>div{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:end}video{display:block;width:100%;max-height:calc(100svh - 300px);aspect-ratio:16/9;background:#0c0e0d;border:1px solid var(--fuerte);border-radius:14px}
+.dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.hoja{border:1px solid var(--linea);border-radius:14px;overflow:auto;background:var(--tarjeta);max-height:min(560px,62svh)}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 14px;border-bottom:1px solid var(--linea);white-space:nowrap}th{color:var(--suave);font-weight:500;font-size:14px;position:sticky;top:0;background:var(--tarjeta)}td:first-child,th:first-child{color:var(--suave);font-size:14px}tr:last-child td{border:0}
+tr.mal td{background:var(--rfondo);color:var(--rojo)}tr.bien td{background:var(--vfondo)}
+.caja{border:1px solid var(--linea);border-radius:14px;background:var(--tarjeta);padding:clamp(18px,2vw,26px);display:grid;gap:14px;align-content:start}.caja.mal{background:var(--rfondo);border-color:var(--rlinea)}.caja.bien{background:var(--vfondo);border-color:var(--verde)}
+.caja ul{list-style:none;padding:0;display:grid;gap:8px}.caja li b{color:var(--rojo);font-weight:600}.cifra{font-size:clamp(34px,4.4vw,60px);line-height:1.05}.verde{color:var(--verde)}
+.lista{list-style:none;padding:0;display:grid;gap:14px}.lista li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}.lista svg{width:30px;height:30px;fill:none;stroke:var(--verde);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.lista p{color:var(--suave)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}legend{padding:0;margin-bottom:12px;color:var(--suave)}.opciones{display:flex;flex-wrap:wrap;gap:10px}
+.opciones button{min-height:48px;padding:10px 18px;border:1px solid var(--fuerte);border-radius:8px;background:none;color:var(--texto);font-weight:500}.opciones button:hover{background:#262b28}.opciones [aria-pressed=true]{background:var(--vfondo);border-color:var(--verde)}
+#fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:-1;pointer-events:none}#pregunta{text-align:center;justify-items:center}#pregunta .entrada{color:#dfe6e2}#pregunta h1{font-size:clamp(38px,6.4vw,92px)}
+.mensaje{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+@media(max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}.hoja{max-height:none}#hazlo{gap:16px}#hazlo .dos{display:contents}#veredicto{order:2}#hazlo>.fila{order:1}#hazlo>.fila .chico{display:none}}
+@media(max-width:480px){.art{display:none}#reloj{min-width:0}th,td{padding:4px 10px}table{font-size:15px}#hazlo .boton{flex:1 1 100%}main{padding-top:4px}}
+</style>
+</head>
+<body>
+<canvas id="fondo" width="1920" height="1080" aria-hidden="true"></canvas>
+<header class="arriba"><ol class="pasos" id="pasos" aria-label="Partes de la demo"></ol><p id="reloj" aria-label="Tiempo de la demo">0:00 de 5:00</p></header>
+<main id="main">
+<section id="pregunta" tabindex="-1"><h1>¿Cuándo fue la última vez que una cifra <span>llegó mal a una reunión?</span></h1><p class="entrada">Casi siempre empieza igual: un archivo con un error que nadie vio. En cinco minutos lo ves entrar, lo ves detenerse y lo pruebas tú.</p></section>
+<section id="video" tabindex="-1" hidden><div><h2>Un error entra a las seis. <span>A tu informe no llega</span></h2><p class="chico">El sistema trabajando, con datos de ejemplo. Con música, y se entiende sin sonido</p></div>
+<video id="v" src="video/cinco.mp4" poster="video/cinco.webp" controls playsinline preload="auto" aria-label="Las fuentes de una empresa se conectan una por una. Llega un dato malo, el sistema lo detiene y dice la línea. Alguien la corrige, entra una sola vez y el informe queda completo."></video></section>
+<section id="hazlo" tabindex="-1" hidden><h2>Ahora tú. <span class="gris">Este archivo tiene tres errores: ¿los ves?</span></h2>
+<div class="dos"><div class="hoja" tabindex="0" role="region" aria-label="Contenido del archivo"><table><thead id="cab"></thead><tbody id="cuerpo"></tbody></table></div>
+<div class="caja" id="veredicto" aria-live="polite"></div></div>
+<div class="fila"><button type="button" class="boton" id="accion">Que lo revise el sistema</button><label class="boton linea" for="mio">Probar con un archivo mío</label><input type="file" id="mio" accept=".csv,.txt,text/csv" hidden><p class="chico">Una versión reducida del filtro. El archivo no sale de tu equipo.</p></div></section>
+<section id="empieza" tabindex="-1" hidden><h2>Empieza con una sola fuente. <span>Compruébalo y decide</span></h2>
+<div class="dos"><ul class="lista"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Carga sola</h3><p>Cada mañana, a su hora, sin que alguien la empuje.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>Detiene el archivo malo</h3><p>Y le dice a tu equipo qué línea corregir.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><h3>El informe coincide</h3><p>Lo comparas con el que usas hoy.</p></div></li></ul>
+<div class="caja bien"><p>Piloto con precio cerrado, sin impuestos</p><p class="cifra">2.400 USD</p><p>Pagas la mitad al empezar y la otra mitad cuando compruebas los tres resultados. Si sigues, se descuentan de tu plan.</p></div></div>
+<p class="entrada">Vive en tu cuenta de Snowflake y en tu servidor. Tu equipo se queda con todo, y aprende a sumar la siguiente fuente.</p></section>
+<section id="siguiente" tabindex="-1" hidden><h2>¿Qué informe te da más dolores de cabeza? <span>Veámoslo juntos, media hora</span></h2>
+<div class="dos"><div style="display:grid;gap:26px"><fieldset><legend>Empezamos por</legend><div class="opciones" id="fuente"></div></fieldset><fieldset><legend>Me viene bien</legend><div class="opciones" id="dia"></div></fieldset></div>
+<div class="caja"><p class="mensaje" id="mensaje" aria-live="polite"></p><div class="fila"><button type="button" class="boton" id="copiar">Copiar el mensaje</button><a class="boton linea" id="contacto" rel="noopener noreferrer">Escribir a Joaquín Molina</a></div><p class="chico">¿Quieres verlo con calma? <a href="index.html" style="color:var(--texto)">Abre la demo completa</a>.</p></div></div></section>
+</main>
+<footer class="abajo"><button type="button" class="boton linea" id="atras">Atrás</button><button type="button" class="boton" id="sigue">Siguiente</button></footer>
+<script>
+{const $=id=>document.getElementById(id),S=[...document.querySelectorAll("main>section")],esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const N=["La pregunta","El video","Hazlo tú","Cómo empezar","El siguiente paso"],T=["Ver qué pasa","Ahora pruébalo","Cómo empezar","El siguiente paso","Volver al inicio"];
+let en=0,inicio=0;
+$("pasos").innerHTML=N.map((n,i)=>`<li><button type="button" data-i="${i}" aria-label="${n}"><i></i></button></li>`).join("");
+const ir=(i,foco=true)=>{en=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.hidden=k!==en);[...$("pasos").children].forEach((l,k)=>{l.className=k<=en?"ya":"";l.firstChild.toggleAttribute("aria-current",k===en)});
+$("atras").style.visibility=en?"":"hidden";$("sigue").textContent=T[en];if(foco){scrollTo(0,0);S[en].focus({preventScroll:true})}
+const v=$("v");if(en===1){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();if(en>0&&!inicio)inicio=Date.now()};
+const reloj=()=>{const s=inicio?Math.min(300,Math.floor((Date.now()-inicio)/1000)):0;$("reloj").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} de 5:00`};setInterval(reloj,500);
+const sigue=()=>{if(en===S.length-1){inicio=0;reloj();paso=0;csv=MALO;pinta();ir(0)}else ir(en+1)};
+$("sigue").onclick=sigue;$("atras").onclick=()=>ir(en-1);$("pasos").onclick=e=>{const b=e.target.closest("button");if(b)ir(+b.dataset.i)};
+addEventListener("keydown",e=>{if(e.target.closest("video,input,.hoja")||e.ctrlKey||e.metaKey||e.altKey)return;if(["ArrowRight","PageDown"].includes(e.key)&&en<S.length-1){e.preventDefault();ir(en+1)}if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();ir(en-1)}});
+const split=(line,sep)=>{const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){cur+=c;i++}else q=!q}else if(c===sep&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(x=>x.trim())};
+const isNum=v=>/^-?\d+([.]\d+)?$/.test(v),isDate=v=>/^\d{4}-\d\d-\d\d([ T]\d\d:\d\d(:\d\d)?)?Z?$/.test(v)&&!isNaN(Date.parse(v.replace(" ","T")))&&new Date(v.slice(0,10)+"T00:00:00Z").toISOString().slice(0,10)===v.slice(0,10);
+const slug=(s,i,seen)=>{let n=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,50)||"column_"+(i+1);if(!/^[a-z]/.test(n))n="c_"+n;const b=n;for(let k=2;seen.has(n);k++)n=b+"_"+k;seen.add(n);return n};
+const study=text=>{const raw=text.replace(/^\ufeff/,"").split(/\r?\n/),first=raw.findIndex(x=>x.trim());if(first<0)return null;
+const sep=[",",";","\t","|"].map(s=>[split(raw[first],s).length,s]).sort((a,b)=>b[0]-a[0])[0][1],head=split(raw[first],sep),all=[];
+for(let i=first+1;i<raw.length;i++)if(raw[i].trim())all.push([i+1,split(raw[i],sep)]);
+if(!all.length)return null;const rows=all.slice(0,5000),seen=new Set(),good=rows.filter(r=>r[1].length===head.length);
+const cols=head.map((h,i)=>{const v=good.map(r=>r[1][i]).filter(x=>x!==""),share=f=>v.length?v.filter(f).length/v.length:0;let type="string";
+if(share(isDate)>=.6)type=v.some(x=>isDate(x)&&x.length>10)?"timestamp":"date";else if(share(isNum)>=.6)type=v.some(x=>isNum(x)&&x.includes("."))?"decimal":"integer";
+const nums=v.filter(isNum).map(Number);return{h,i,name:slug(h,i,seen),type,money:/amount|total|importe|monto|precio|price|venta|sales/i.test(h),pos:nums.length>0&&nums.filter(x=>x>=0).length/nums.length>=.6,holes:good.length-v.length}});
+const key=cols.find(c=>/(^|[_ ])(id|codigo|código|code|folio|sku)([_ ]|$)/i.test(c.h)&&new Set(good.map(r=>r[1][c.i])).size>=good.length*.6)||null;
+for(const c of cols)c.need=c===key||c.holes===0||c.holes<=good.length*(c.type==="string"?.15:.2);
+const found=[],bad=new Set(),had=new Set(),add=(n,why,o)=>{found.push([n,why,o]);bad.add(n)};
+for(const[n,r]of rows){if(r.length!==head.length){add(n,"cols",{v:r.length,c:head.length});continue}
+for(const c of cols){const v=r[c.i],o={c:c.h,v};if(v===""){if(c.need)add(n,"empty",o);continue}
+if((c.type==="integer"||c.type==="decimal")&&!isNum(v))add(n,"num",o);else if((c.type==="integer"||c.type==="decimal")&&c.pos&&+v<0)add(n,"neg",o);else if((c.type==="date"||c.type==="timestamp")&&!isDate(v))add(n,"date",o);
+if(c===key){if(had.has(v))add(n,"dup",o);had.add(v)}}}
+const m=cols.find(c=>c.money&&(c.type==="decimal"||c.type==="integer"));
+return{cols,key,found,bad:bad.size,n:rows.length,cut:all.length>5000,money:m?{c:m.h,v:good.reduce((a,r)=>a+(isNum(r[1][m.i])?+r[1][m.i]:0),0)}:null}};
+
+const BUENO=`id_pedido,fecha,tienda,articulos,importe
+A-1001,2026-12-08,Centro,2,120.50
+A-1002,2026-12-08,Norte,1,80.00
+A-1003,2026-12-08,Centro,3,45.25
+A-1004,2026-12-08,Sur,1,210.00
+A-1005,2026-12-08,Norte,2,64.90
+A-1006,2026-12-08,Centro,4,132.00
+A-1007,2026-12-08,Sur,1,35.00
+A-1008,2026-12-08,Norte,2,58.75
+A-1009,2026-12-08,Centro,1,94.10`;
+const MALO=BUENO.replace("2,64.90","2,-64.90").replace("A-1007,","A-1002,2026-12-08,Norte,1,80.00\nA-1007,").replace("A-1008,2026-12-08","A-1008,2026-13-08");
+let csv=MALO,paso=0,propio="";
+const num=n=>{const[a,b]=n.toFixed(2).split(".");return a.replace(/\B(?=(\d{3})+$)/g,".")+","+b},que=(k,o)=>({dup:`el pedido «${esc(o.v)}» ya apareció antes`,neg:`${esc(o.c)}: ${esc(o.v)} es negativo`,num:`${esc(o.c)}: «${esc(o.v)}» no es un número`,date:`${esc(o.c)}: «${esc(o.v)}» no es una fecha`,empty:`${esc(o.c)} está vacío`,cols:`tiene ${o.v} columnas y se esperaban ${o.c}`})[k].replace(propio?"el pedido ":"\0","");
+const pinta=()=>{const s=study(csv),v=$("veredicto"),mal=new Set(s&&paso===1?s.found.map(f=>f[0]):[]);
+if(!s){$("cab").innerHTML=$("cuerpo").innerHTML="";v.className="caja";v.innerHTML="<h3>Ese archivo no tiene filas para revisar</h3><p>Abre un CSV con una línea de títulos y al menos una fila.</p>";$("accion").textContent="Volver al ejemplo";paso=2;return}
+const lineas=csv.replace(/^\ufeff/,"").split(/\r?\n/),sep=[",",";","\t","|"].map(c=>[split(lineas.find(x=>x.trim()),c).length,c]).sort((a,b)=>b[0]-a[0])[0][1],t=lineas.map((l,i)=>[i+1,l]).filter(x=>x[1].trim()),ver=[...new Set([...t.slice(1).filter(x=>mal.has(x[0])).slice(0,8),...t.slice(1,14)])].sort((a,b)=>a[0]-b[0]).slice(0,propio?16:99);
+const celda=(x,i)=>`<td${!propio&&(i===2||i===3)?' class="art"':""}>${esc(x.slice(0,40))}</td>`;
+$("cab").innerHTML=`<tr><th scope="col">Línea</th>${split(t[0][1],sep).map((x,i)=>`<th scope="col"${!propio&&(i===2||i===3)?' class="art"':""}>${esc(x.slice(0,40))}</th>`).join("")}</tr>`;
+$("cuerpo").innerHTML=ver.map(([n,l])=>`<tr class="${mal.has(n)?"mal":paso===2&&!propio?"bien":""}"><td>${n}</td>${split(l,sep).map(celda).join("")}</tr>`).join("");
+const real=study(BUENO).money.v;
+if(paso===0){v.className="caja";v.innerHTML=`<h3>Un archivo de ventas, como los de cada día</h3><p>Se parece a los demás. Si nadie lo mira, tu informe suma:</p><p class="cifra">${num(s.money.v)}</p>`;$("accion").textContent="Que lo revise el sistema"}
+else if(s.found.length){v.className="caja mal";v.innerHTML=`<h3>El archivo espera fuera</h3><ul>${s.found.slice(0,5).map(f=>`<li><b>Línea ${f[0]}</b>, ${que(f[1],f[2])}</li>`).join("")}</ul>${s.found.length>5?`<p>y ${s.found.length-5} avisos más</p>`:""}<p>Nada entra al informe hasta corregirlo.</p>`;$("accion").textContent=propio?"Volver al ejemplo":"Corregir las tres líneas"}
+else{v.className="caja bien";v.innerHTML=`<h3>El archivo puede entrar</h3>${propio?`<p>${s.n} filas cumplen las reglas propuestas.</p>`:`<p>Tu informe suma lo correcto:</p><p class="cifra verde">${num(real)}</p><p>Antes decía ${num(study(MALO).money.v)}. Parecía normal, y nadie lo habría notado.</p>`}`;$("accion").textContent=propio?"Volver al ejemplo":"Empezar otra vez"}};
+$("accion").onclick=()=>{if(propio||paso===2){propio="";csv=MALO;paso=0}else if(paso===0)paso=1;else{paso=2;csv=BUENO}pinta();muestra()};
+const muestra=()=>{if(paso&&innerWidth<=860)$("veredicto").scrollIntoView({block:"end",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("mio").onchange=async e=>{const f=e.target.files[0];if(!f)return;propio=f.name;csv=await f.slice(0,2e6).text();paso=1;pinta();muestra();e.target.value=""};
+const F=["Ventas","Inventario","Cobros","Formularios","Otro informe"],D=["esta semana","la próxima semana","dentro de quince días"];let f=0,d=0;
+const op=(id,a,on)=>$(id).innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${x[0].toUpperCase()+x.slice(1)}</button>`).join("");
+const pide=()=>{op("fuente",F,f);op("dia",D,d);$("mensaje").textContent=`Hola, Joaquín. Vi la demo de cinco minutos y quiero revisar contigo ${f===4?"un informe":"el informe de "+F[f].toLowerCase()}. ¿Tienes media hora ${D[d]}?`;$("copiar").textContent="Copiar el mensaje"};
+const elige=(id,g)=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;g(i);pide();$(id).children[i].focus()};elige("fuente",i=>f=i);elige("dia",i=>d=i);
+$("copiar").onclick=async()=>{try{await navigator.clipboard.writeText($("mensaje").textContent);$("copiar").textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents($("mensaje"));getSelection().removeAllRanges();getSelection().addRange(r);$("copiar").textContent="Mantén pulsado para copiar"}};
+const CONTACTO="https://www.linkedin.com/in/joaqu%C3%ADn-molina-180170166";$("contacto").href=CONTACTO;
+pinta();pide();ir(0,false);
+// The network of the film stays alive behind the question and the last step
+const f0=$("fondo"),s0=document.createElement("script"),calma=matchMedia("(prefers-reduced-motion:reduce)").matches;s0.src="pelicula.es.js";s0.onload=()=>{const F=PELI.es;F.O.sin=true;F.usa(f0);F.listo.then(()=>{const q=n=>{const z=calma?3:n/1000%7;if(en===0||en===4){F.dibuja(281.6+z);f0.style.opacity=.3*Math.min(1,z*1.2,(7-z)*1.2)}else f0.style.opacity=0;requestAnimationFrame(q)};requestAnimationFrame(q)})};document.head.append(s0)}
+</script>
+</body>
+</html>
