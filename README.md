@@ -7,8 +7,7 @@ GitHub shows the code of a page, not the page. **Open it here:**
 
 | Página | Qué verás |
 |---|---|
-| [La demo en cinco minutos](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/cinco-minutos.html) | Un video del sistema trabajando y una prueba para hacer tú |
-| [La demo completa](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo) | Qué hace, cuánto ahorra y cuánto cuesta |
+| [La demo](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo) | Intenta colar un dato malo en el informe. Después, tu plan completo y cuándo se paga |
 | [El video](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/video/) · [The video, in English](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/video/en/) | Cinco minutos con música: todo conectado |
 | [La arquitectura viva](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/arquitectura.html) | Cada pieza, para quien la va a mantener |
 | [Míralo funcionando](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/prueba.html) | Airflow, el panel diario y los tres agentes, en pantallas reales con datos de ejemplo |
@@ -18,7 +17,7 @@ GitHub shows the code of a page, not the page. **Open it here:**
 ## Prueba el filtro en dos minutos
 
 1. Descarga [un archivo bueno](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/ejemplos/ventas-buenas.csv) y [uno con errores](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/ejemplos/ventas-con-errores.csv).
-2. Abre [el filtro](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/#probar) y suelta cada uno.
+2. Abre [la demo](https://iamjoaquinmolina.github.io/metadata-driven-data-platform-demo/#probar) y suelta cada uno encima.
 3. Mira qué detiene y en qué línea. El archivo no sale de tu computadora.
 
-The page is also in English: use the language button at the top.
+Every page is also in English: use the EN button at the top.
